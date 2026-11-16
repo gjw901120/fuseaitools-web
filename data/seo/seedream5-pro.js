@@ -261,6 +261,10 @@ export default {
     },
     {
       pricing: false,
+      html: '🌟 Looking for ByteDance\'s newest tier? <a href="/home/seedream/5-5-text-to-image" class="seo-inline-link">Seedream 5.5 Text to Image</a>, <a href="/home/seedream/5-5-image-to-image" class="seo-inline-link">5.5 Image to Image</a> and <a href="/home/seedream/5-5-layer-decomposition" class="seo-inline-link">5.5 Layer Decomposition</a> add background control, Max Images and text recognition to the layer workflow.'
+    },
+    {
+      pricing: false,
       html: '🎬 <strong>ByteDance video companion — Seedance</strong> Export layers or stills here, then animate them with <a href="/home/seedance/v1-lite-image-to-video" class="seo-inline-link">Seedance v1 Lite Image to Video</a> or feed first/last frames into <a href="/home/seedance/v2" class="seo-inline-link">Seedance 2</a>.'
     }
   ],

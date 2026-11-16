@@ -81,6 +81,10 @@ export default defineEventHandler(async (event) => {
     { loc: '/home/seedance', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
     { loc: '/home/happy-horse', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
     { loc: '/home/hailuo', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
+    { loc: '/home/omnihuman', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
+    { loc: '/home/gemini-omni', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
+    { loc: '/home/vidu', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
+    { loc: '/home/pixverse', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
 
     { loc: '/home/gpt/generate', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/deepseek/generate', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
@@ -198,6 +202,8 @@ export default defineEventHandler(async (event) => {
     { loc: '/home/kling/3-0-omni-image-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/kling/3-0-omni-reference-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/kling/3-0-omni-transformation', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/kling/4-0-flash-keyframe-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/kling/4-0-flash-reference-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/seedream/5-lite-text-to-image', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/seedream/5-lite-image-to-image', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/seedream/5-pro-text-to-image', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
@@ -206,6 +212,9 @@ export default defineEventHandler(async (event) => {
     { loc: '/home/seedream/5-flash-text-to-image', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/seedream/5-flash-image-to-image', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/seedream/5-flash-layer-decomposition', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/seedream/5-5-text-to-image', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/seedream/5-5-image-to-image', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/seedream/5-5-layer-decomposition', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/seedance/v1-lite-text-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/seedance/v1-lite-image-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/seedance/v1-pro-text-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
@@ -224,7 +233,20 @@ export default defineEventHandler(async (event) => {
     { loc: '/home/happy-horse/v1-1-image-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/happy-horse/v1-1-reference-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/hailuo/image-to-video-standard', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
-    { loc: '/home/hailuo/image-to-video-pro', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' }
+    { loc: '/home/hailuo/image-to-video-pro', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/omnihuman/1-5', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/omnihuman/2-0', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/gemini-omni/1-2', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/gemini-omni/extend', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/vidu/q4-image-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/vidu/q4-reference-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/pixverse/v6-text-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/pixverse/v6-image-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/pixverse/v6-transition', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/pixverse/v6-extend', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/pixverse/v6-reference-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/pixverse/v6-max-text-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/pixverse/v6-max-image-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' }
   ]
 
   const midjourneyEnabled = Boolean(useRuntimeConfig(event).public.midjourneyEnabled)

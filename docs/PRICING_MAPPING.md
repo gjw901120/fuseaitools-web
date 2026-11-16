@@ -124,11 +124,15 @@
 | 5 Flash Text to Image    | `seedream-5-flash-text-to-image`   | RULE  | 文生图：`quality`（1K/1.5K/2K，三档同价） |
 | 5 Flash Image to Image   | `seedream-5-flash-image-to-image`  | RULE  | 同上；1–10 参考图 |
 | 5 Flash Layer Decomposition | `seedream-5-flash-layer-decomposition` | RULE | 图层拆解：`quality`（1K/1.5K/2K，三档同价） |
+| 5.5 Text to Image | `seedream-5-5-text-to-image` | RULE | 文生图：`quality`（1K/1.5K/2K，来自 Resolution；1K/1.5K 同价、2K 上浮） |
+| 5.5 Image to Image | `seedream-5-5-image-to-image` | RULE | 同上；1–10 参考图（每张 ≤10MB）；aspectRatio 可选含 auto，不传不影响计价 |
+| 5.5 Layer Decomposition | `seedream-5-5-layer-decomposition` | RULE | 图层拆解：`quality`（1K/1.5K/2K）；可选 maxImages、textRecognition 不参与计价 |
 
 - **组件**：`components/tools/SeedreamTool.vue`
 - **映射**：`seedreamPriceModelKeyMap` 由 `mode` 取 modelKey。
 - **formFields**：Lite 两个 mode 传 `{ aspectRatio: formData.aspectRatio, quality: formData.quality }`；接口为 ONCE 时忽略，为 RULE 时与 rules 匹配。
-- **新家族（5 Pro / 5 Flash，共 6 mode）**：计价统一 **`resolution → quality`**：`getPrice(modelKey, { quality: formData.resolution })`，与 Qwen 新家族同款。取值与后端 DTO `@Pattern` 一致：Pro 文生图/图生图为 `1K|2K`，Pro 图层拆解与 Flash 全系为 `1K|1.5K|2K`（Flash 三档同价，但字段必传，不做隐式兜底）。字段差异：t2i/i2i 必填 `aspectRatio`（8 档，无 auto）+ 可选 `outputFormat`（png/jpeg）+ `nsfwChecker`；i2i 传 `imageUrls`（1–10）；图层拆解传 `imageUrl`（恰好 1 张）+ 可选 `prompt`（Pro ≤5000、Flash 4–5000，支持 `<bbox>` 坐标），拆解图层固定 PNG。
+- **新家族（5 Pro / 5 Flash / 5.5，共 9 mode）**：计价统一 **`resolution → quality`**：`getPrice(modelKey, { quality: formData.resolution })`，与 Qwen 新家族同款。取值与后端 DTO `@Pattern` 一致：Pro 文生图/图生图为 `1K|2K`，Pro 图层拆解与 Flash、5.5 全系为 `1K|1.5K|2K`（Flash 三档同价；**5.5 按分辨率计价，1K/1.5K 同价、2K 上浮**；字段均必传，不做隐式兜底）。字段差异：t2i/i2i 必填 `aspectRatio`（8 档，无 auto）+ 可选 `outputFormat`（png/jpeg）+ `nsfwChecker`；i2i 传 `imageUrls`（1–10）；图层拆解传 `imageUrl`（恰好 1 张）+ 可选 `prompt`（Pro ≤5000、Flash 4–5000，支持 `<bbox>` 坐标），拆解图层固定 PNG。
+- **5.5 独有字段**：t2i/i2i 增加可选 `background`（`auto|transparent|opaque`，transparent 仅 png，UI 在 outputFormat=jpeg 时禁用）；prompt 下限为 **5**（非 4）。图层拆解增加可选 `maxImages`（2–100，缺省 30，留空不透传）与 `textRecognition`（布尔，默认 false），源图 `imageUrl` 接受 jpeg/png/webp ≤10MB，prompt 可选 ≤2000。`background`、`maxImages`、`textRecognition` 均**不参与计价**；aspectRatio（i2i 可选、含 auto）也不参与。
 
 ---
 
@@ -357,6 +361,8 @@
 | 3-0-omni-image-to-video           | `kling-3.0-omni-image-to-video`         | RULE  | 同上；1 张首帧图，单/智能镜头 aspect=auto |
 | 3-0-omni-reference-to-video       | `kling-3.0-omni-reference-to-video`     | RULE  | 同上；scene 额外支持 `with_video`（存在参考视频时，此时 audio 不生效） |
 | 3-0-omni-transformation           | `kling-3.0-omni-transformation`         | RULE  | **按实际时长匹配（非每秒）**：`getPrice(modelKey, { duration: 向上取整的上传视频秒数, quality })`；无 scene；未上传视频时按 5s 展示 |
+| 4-0-flash-keyframe-to-video        | `kling-4.0-flash-keyframe-to-video`     | RULE  | **`duration: 1` = 每秒单价**：`getPrice(modelKey, { duration: 1, quality })`（quality 720p/1080p）再乘 clamp(3,20) 计费秒；**无 scene** |
+| 4-0-flash-reference-to-video       | `kling-4.0-flash-reference-to-video`    | RULE  | 同上每秒单价；**额外 scene 维度**：`with_video`（存在参考视频）/ `no_video`（无参考视频） |
 
 - **组件**：`components/tools/KlingTool.vue`
 - **v2.5 Turbo**：`formFields` 为 `{ duration: formData.duration, scene: 'generate' }`。
@@ -368,6 +374,8 @@
 - **3.0 Video**：`formFields` 含 `duration`（单镜头为第一条 prompt 的 duration，多镜头为各 shot duration 之和）、`size: formData.kling_mode`（std/pro/4k，直接透传生成模式档位）、`scene`。
 - **3.0 Omni（每秒，三变体 text/image/reference）**：`formFields` 为 `{ duration: 1, quality: formData.omni_resolution, scene }`；`quality` 小写 `720p`/`1080p`/`4k`；`scene` 由 audio 与参考视频映射：reference 且 `omni_ref_video_urls` 非空 → `with_video`，否则 `omni_audio ? 'with_audio' : 'no_audio'`。计费秒 = 自定义多镜头（`omni_shot_mode==='custom'`）时各 shot 之和，否则 `omni_duration`，clamp(3,15)。
 - **3.0 Omni Video Transformation（按实际时长，非每秒）**：`formFields` 为 `{ duration: omniTransBillSec, quality: formData.omni_resolution }`，**无 scene**。`omniTransBillSec` = 上传源视频实际时长的 `Math.ceil`，clamp(3,15)；未读取到时长（未上传）时默认 5 用于展示。表单不显示 duration 选择器。
+- **4.0 Flash Keyframe to Video（每秒，无 scene）**：`formFields` 为 `{ duration: 1, quality: formData.flash_resolution }`（`720p`/`1080p`）取每秒单价，再乘 clamp(3,20) 计费秒（`formData.flash_duration`）。仅两维：每秒单价 + 分辨率，**无 scene**。
+- **4.0 Flash Reference to Video（每秒 + scene）**：`formFields` 为 `{ duration: 1, quality: formData.flash_resolution, scene }`，scene 由是否存在参考视频映射：`formData.flash_ref_video_urls` 非空 → `with_video`，否则 `no_video`（snake_case，与 3.0 Omni / Seedance 的 scene 命名风格保持一致）。计费秒 = clamp(3,20) 的 `formData.flash_duration`。
 
 ---
 
@@ -430,7 +438,64 @@
 
 ---
 
-### 22. Chat 通道（GPT / DeepSeek / Claude / Gemini / Grok Chat / Kimi）
+### 22. Omnihuman
+
+| 前端模式（tab） | modelKey | 类型 | 说明 |
+|--------------------|----------|------|------|
+| 1-5 | `omnihuman-1-5` | RULE | **`duration: 1` = 每秒单价**：`getPrice(modelKey, { duration: 1 })`，再乘音频计费秒（1–59，来自上传音频时长）；**无 quality/scene 维度**（分辨率、快速模式不影响计价） |
+| 2-0 | `omnihuman-2-0` | RULE | 同上每秒单价，再乘 clamp(4, 300) 计费秒 |
+
+- **组件**：`components/tools/OmnihumanTool.vue`
+- **计价维度**：仅**时长 duration × 单一每秒单价**，无分辨率/快速模式/水印分档；`formFields` 仅传 `{ duration: 1 }` 取每秒单价，再乘计费秒 = `Number(formData.duration)`（由上传音频自动读取，厂商约束 1.5 <60s、2.0 为 4–300s）。
+
+---
+
+### 23. GeminiOmni
+
+| 前端模式（tab） | modelKey | 类型 | 说明 |
+|--------------------|----------|------|------|
+| 1-2 | `gemini-omni-flash-1-2` | RULE | **`duration: 1` = 每秒单价** + **quality = resolution（`360p`/`720p`/`1080p`/`4k`）**：`getPrice(modelKey, { duration: 1, quality: resolution })`，再乘计费秒（文/参考/角色/首帧 3–15，首尾帧 3–10） |
+| extend | `gemini-omni-flash-1-2-extend` | RULE | 每秒单价 + **quality = 源任务分辨率（360p/720p，仅这两档）**，再乘新增片段秒数（3–10）；resolution 不手选，由所选源任务回填 |
+
+- **组件**：`components/tools/GeminiOmniTool.vue`
+- **计价维度**：**duration 每秒单价 × resolution（quality）**；`formFields` 传 `{ duration: 1, quality: resolution }`，再乘 `Number(formData.duration)`。extend 的 `quality` 来自 `fetchExtendList({ model: 'gemini-omni-flash-1-2' })` 选中源任务的 `item.resolution`（仅 360p/720p），非用户手选。
+- **video-edit 模式**：后端不透传 duration 给厂商、输出跟随源视频，但 DTO 仍 `@NotNull duration` 用于计价；前端读上传视频时长自动填入 duration（clamp 3–15）。
+
+---
+
+### 24. Vidu
+
+| 前端模式（tab） | modelKey | 类型 | 说明 |
+|--------------------|----------|------|------|
+| q4-image-to-video | `vidu-q4-image-to-video` | RULE | **`duration: 1` = 每秒单价** + **quality = resolution（`540p`/`720p`/`1080p`/`2k`/`4k`）**：`getPrice(modelKey, { duration: 1, quality: resolution })`，再乘计费秒（3–16） |
+| q4-reference-to-video | `vidu-q4-reference-to-video` | RULE | 每秒单价 + **quality = resolution（`540p`/`720p`/`1080p`/`2k`/`4k`）**，再乘计费秒（3–16） |
+
+- **组件**：`components/tools/ViduTool.vue`
+- **计价维度**：**duration 每秒单价 × resolution（quality）**；`formFields` 传 `{ duration: 1, quality: resolution }`，再乘 `Number(formData.duration)`。`aspectRatio`、`audio` 不参与计价。
+- **图生视频 vs 参考生视频**：图生视频必填 `imageUrl`（首帧，输出继承其宽高比、无 aspectRatio），prompt 可选；参考生视频必填 `prompt` + `referenceImageUrls`（1–15），可选 `referenceAudioUrls`（≤3 MP3，每条 3–12s）与 `aspectRatio`。两者共用 3–16s duration 与 540p–4k resolution 计价口径。
+
+---
+
+### 25. PixVerse
+
+| 前端模式（tab） | modelKey | 类型 | 说明 |
+|--------------------|----------|------|------|
+| v6-text-to-video | `pixverse-v6-text-to-video` | RULE | **`duration: 1` = 每秒单价** + **quality（`360p`/`540p`/`720p`/`1080p`）** + **scene（`with_audio`/`no_audio`）**：`getPrice(modelKey, { duration: 1, quality, scene })`，再乘计费秒（1–15） |
+| v6-image-to-video | `pixverse-v6-image-to-video` | RULE | 每秒单价 + quality + scene，再乘计费秒（1–15）；`templateId` 传入时厂商侧固定时长、不透传 duration，但本字段仍用于计价 |
+| v6-transition | `pixverse-v6-transition` | RULE | 每秒单价 + quality + scene，再乘计费秒（1–15） |
+| v6-extend | `pixverse-v6-extend` | RULE | 每秒单价 + quality + scene，再乘延长秒数（1–15）；`seed` 厂商必填，不参与计价 |
+| v6-reference-to-video | `pixverse-v6-reference-to-video` | RULE | 每秒单价 + quality + scene，再乘计费秒（1–15） |
+| v6-max-text-to-video | `pixverse-v6-max-text-to-video` | RULE | 每秒单价 + quality + scene，再乘计费秒（1–15） |
+| v6-max-image-to-video | `pixverse-v6-max-image-to-video` | RULE | 每秒单价 + quality + scene，再乘计费秒（1–15） |
+
+- **组件**：`components/tools/PixverseTool.vue`
+- **计价维度**：**duration 每秒单价 × quality × 音频 scene**；`formFields` 传 `{ duration: 1, quality: formData.quality, scene: formData.generateAudioSwitch ? 'with_audio' : 'no_audio' }`，再乘 `Number(formData.duration)`。`aspectRatio`、`generateMultiClipSwitch`、`seed`、`templateId` 均不参与计价。
+- **七模式字段差异**：文本/参考/Max 文本提供 8 档 `aspectRatio`；图像（1–2）与首尾帧过渡（firstFrame+lastFrame）不传 aspectRatio、输出跟随输入图；Max 图像恰取 1 张首帧且无 aspectRatio；extend 需 `taskId` + 厂商必填 `seed`；`generateMultiClipSwitch` 仅 v6 text/image 有；prompt 长度 v6 为 3–5000、Max 为 1–5000。
+- **extend-list**：V6 Extend 的源任务下拉走 `GET /api/records/extend-list?model=pixverse-v6-text-to-video`（仅列出 PixVerse V6 成功任务），选中后仅回填 taskId，quality 由用户直传。
+
+---
+
+### 26. Chat 通道（GPT / DeepSeek / Claude / Gemini / Grok Chat / Kimi）
 
 - **组件**：`components/ChatInterface.vue`（六个通道共用，端点与字段能力见其内 `CHAT_CHANNELS`）。
 - **不走价格接口**：chat 模型 `pricing_type = 2`（TOKEN），`ModelsServiceImpl.getModelsPrice()` 只输出 ONCE / RULE，故 `getPrice` 取不到值，提交按钮也不展示预估 credits（按实际 token 结算：`credits = tokens ÷ 1,000,000 × 单价`）。
@@ -461,7 +526,7 @@
 | `flux-2-*` / `flux-2-pro-*` | quality（1K/2K）、scene |
 | `flux-3-klein-text-to-image` / `flux-3-klein-edit-image` | quality（1K/2K/4K）、scene；底部展示价 = 单张价 × numImages（1–4），可先传 `numImages: '1'` 命中失败则回退不传 |
 | `seedream-5-lite-text-to-image` / `seedream-5-lite-image-to-image` | aspectRatio、quality（接口为 ONCE 时仍可传，多余字段不参与匹配） |
-| `seedream-5-pro-*` / `seedream-5-flash-*` | quality（1K/1.5K/2K，来自表单 Resolution） |
+| `seedream-5-pro-*` / `seedream-5-flash-*` / `seedream-5-5-*` | quality（1K/1.5K/2K，来自表单 Resolution；Pro 文/图为 1K/2K，5.5 按分辨率计价、2K 上浮） |
 | `ideogram-v3-*` / `ideogram-character*` | speed（TURBO/BALANCED/QUALITY）、scene |
 | `gpt-image-1.5-text-to-image` / `gpt-image-1.5-image-to-image` | size（medium/high，对应 Quality） |
 | `gpt-image-2-*` / `gpt-image-2-5-flare-*` / `gpt-image-2-5-sunburst-*` | resolution（1K/2K/4K，接口 rules 以 quality 字段承载） |
@@ -485,6 +550,8 @@
 | `kling-v3-turbo-text-to-video` / `kling-v3-turbo-image-to-video` | 展示价：`duration: 1`（每秒单价）+ quality（720p/1080p），再乘 3–15s 秒数 |
 | `kling-3.0-omni-text-to-video` / `kling-3.0-omni-image-to-video` / `kling-3.0-omni-reference-to-video` | 展示价：`duration: 1`（每秒单价）+ quality（720p/1080p/4k）+ scene（no_audio/with_audio，reference 额外 with_video），再乘 3–15s 秒数 |
 | `kling-3.0-omni-transformation` | duration（**上传视频实际时长向上取整**，非每秒单价、无 scene）、quality（720p/1080p/4k）；未上传时按 5s 展示 |
+| `kling-4.0-flash-keyframe-to-video` | 展示价：`duration: 1`（每秒单价）+ quality（720p/1080p），**无 scene**，再乘 3–20s 秒数 |
+| `kling-4.0-flash-reference-to-video` | 展示价：`duration: 1`（每秒单价）+ quality（720p/1080p）+ scene（`no_video`/`with_video`，按是否存在参考视频），再乘 3–20s 秒数 |
 | `runway_generate`           | duration、quality（如 720p）、scene |
 | `qwen-text-to-image` / `qwen-image-edit` | imageSize（`image-edit` 底部价 = 单张价 × numImages，1–4） |
 | `qwen-z-image`              | aspectRatio |
@@ -496,6 +563,12 @@
 | `happyhorse-text-to-video` / `happyhorse-image-to-video` / `happyhorse-reference-to-video` | 展示价：`duration: 1`（每秒单价）+ quality（720p/1080p，小写）+ scene（`generate`），再乘 3–15s 秒数 |
 | `happyhorse-video-edit` | 每秒单价 × 源视频 ceil 秒数（3–60） |
 | `happyhorse-1-1-text-to-video` / `happyhorse-1-1-image-to-video` / `happyhorse-1-1-reference-to-video` | 同 v1 生成类（`duration: 1` 每秒单价 + quality 小写 + scene:generate），仅 key 不同 |
+| `omnihuman-1-5` / `omnihuman-2-0` | 展示价：`duration: 1`（每秒单价），**无 quality/scene 维度**，再乘音频时长计费秒（1.5 为 1–59，2.0 为 4–300） |
+| `gemini-omni-flash-1-2` | 展示价：`duration: 1`（每秒单价）+ quality（`360p`/`720p`/`1080p`/`4k`，来自 Resolution），再乘 3–15s（首尾帧 3–10s）秒数 |
+| `gemini-omni-flash-1-2-extend` | 展示价：`duration: 1`（每秒单价）+ quality（**源任务分辨率 360p/720p**，由所选源任务回填、非手选），再乘新增片段 3–10s 秒数 |
+| `vidu-q4-image-to-video` | 展示价：`duration: 1`（每秒单价）+ quality（`540p`/`720p`/`1080p`/`2k`/`4k`，来自 Resolution），再乘 3–16s 秒数；aspect 继承首帧、audio 不参与 |
+| `vidu-q4-reference-to-video` | 展示价：`duration: 1`（每秒单价）+ quality（`540p`/`720p`/`1080p`/`2k`/`4k`），再乘 3–16s 秒数；aspectRatio、audio 不参与 |
+| `pixverse-v6-text-to-video` / `pixverse-v6-image-to-video` / `pixverse-v6-transition` / `pixverse-v6-extend` / `pixverse-v6-reference-to-video` / `pixverse-v6-max-text-to-video` / `pixverse-v6-max-image-to-video` | 展示价：`duration: 1`（每秒单价）+ quality（`360p`/`540p`/`720p`/`1080p`）+ scene（`with_audio`/`no_audio`，按 `generateAudioSwitch`），再乘 1–15s 秒数；aspectRatio、multi-clip、seed、templateId 不参与 |
 
 ---
 

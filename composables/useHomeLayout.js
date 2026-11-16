@@ -47,14 +47,18 @@ export const useHomeLayout = () => {
     'Seedream': '/home/seedream/5-lite-text-to-image',
     'Qwen': '/home/qwen/text-to-image',
     'Imagen4': '/home/imagen4/imagen4-generate',
-    'Grok': '/home/grok/text-to-image'
+    'Grok': '/home/grok/text-to-image',
+    'Omnihuman': '/home/omnihuman/1-5',
+    'GeminiOmni': '/home/gemini-omni/1-2',
+    'Vidu': '/home/vidu/q4-image-to-video',
+    'PixVerse': '/home/pixverse/v6-text-to-video'
   }
 
   // API category -> 类型（用于图标）
   const categoryToType = {
     'GPT': 'chat', 'DeepSeek': 'chat', 'Deepseek': 'chat', 'Claude': 'chat', 'Gemini': 'chat',
     'Grok Chat': 'chat', 'Kimi': 'chat',
-    'Veo3': 'video', 'Runway': 'video', 'Luma': 'video', 'Sora': 'video', 'Wan': 'image', 'Wan Image': 'image', 'WanVideo': 'video', 'Seedance': 'video', 'Hailuo': 'video', 'HappyHorse': 'video', 'Happy Horse': 'video',
+    'Veo3': 'video', 'Runway': 'video', 'Luma': 'video', 'Sora': 'video', 'Wan': 'image', 'Wan Image': 'image', 'WanVideo': 'video', 'Seedance': 'video', 'Hailuo': 'video', 'HappyHorse': 'video', 'Happy Horse': 'video', 'Omnihuman': 'video', 'GeminiOmni': 'video', 'Vidu': 'video', 'PixVerse': 'video',
     'Midjourney': 'image', 'GPT 4o Image': 'image', 'GPT Image': 'image', 'Ideogram': 'image', 'Flux Kontext': 'image', 'Nano Banana': 'image', 'Seedream': 'image', 'Qwen': 'image', 'Imagen4': 'image', 'Grok': 'image',
     'Suno': 'audio', 'Elevenlabs': 'audio', 'ElevenLabs': 'audio'
   }
@@ -91,7 +95,11 @@ export const useHomeLayout = () => {
     'Imagen4': '/tools-logo/Imagen4.png',
     'Grok': '/tools-logo/Grok.png',
     'Grok Chat': '/tools-logo/Grok.png',
-    'Kimi': '/tools-logo/Kimi.svg'
+    'Kimi': '/tools-logo/Kimi.svg',
+    'Omnihuman': '/tools-logo/Omnihuman.png',
+    'GeminiOmni': '/tools-logo/GeminiOmni.svg',
+    'Vidu': '/tools-logo/Vidu.png',
+    'PixVerse': '/tools-logo/PixVerse.svg'
   }
 
   // 工具名称到路由的映射（导航用）
@@ -120,6 +128,10 @@ export const useHomeLayout = () => {
     'Imagen4': '/home/imagen4/imagen4-generate',
     'Grok': '/home/grok/text-to-image',
     'GrokVideo': '/home/grok/text-to-video',
+    'Omnihuman': '/home/omnihuman/1-5',
+    'GeminiOmni': '/home/gemini-omni/1-2',
+    'Vidu': '/home/vidu/q4-image-to-video',
+    'PixVerse': '/home/pixverse/v6-text-to-video',
     // Chat tools
     'GPT': '/home/gpt/generate',
     'Deepseek': '/home/deepseek/generate',
@@ -441,6 +453,42 @@ export const useHomeLayout = () => {
       icon: '/tools-logo/Grok.png',
       rating: 4.6,
       usageCount: 0
+    },
+    {
+      id: 30,
+      name: 'Omnihuman',
+      type: 'video',
+      description: 'Omnihuman audio-driven digital human video by ByteDance: 1.5 portrait animation and 2.0 audio-to-video, lip-synced to your own audio track with per-second billing.',
+      icon: '/tools-logo/Omnihuman.png',
+      rating: 4.6,
+      usageCount: 0
+    },
+    {
+      id: 31,
+      name: 'GeminiOmni',
+      type: 'video',
+      description: 'Gemini Omni Flash 1.2 unified-entry video by Google: text, reference images, character, first/last frame and video edit in one entry, plus extend from a prior task. Per-second billing by resolution.',
+      icon: '/tools-logo/GeminiOmni.svg',
+      rating: 4.6,
+      usageCount: 0
+    },
+    {
+      id: 32,
+      name: 'Vidu',
+      type: 'video',
+      description: 'Vidu Q4 video by Vidu: image-to-video that inherits the first-frame aspect ratio, and reference-to-video that stitches up to 15 reference images with up to 3 voice clips. Per-second billing by resolution.',
+      icon: '/tools-logo/Vidu.png',
+      rating: 4.6,
+      usageCount: 0
+    },
+    {
+      id: 33,
+      name: 'PixVerse',
+      type: 'video',
+      description: 'PixVerse V6 video family: text, image, first/last-frame transition, extend, multi-reference fusion, plus V6 Max text and image variants. 360p–1080p output with optional synced audio, billed per second by quality and audio.',
+      icon: '/tools-logo/PixVerse.svg',
+      rating: 4.6,
+      usageCount: 0
     }
   ]
 
@@ -527,6 +575,8 @@ export const useHomeLayout = () => {
     '3-0-omni-image-to-video': '/home/kling/3-0-omni-image-to-video',
     '3-0-omni-reference-to-video': '/home/kling/3-0-omni-reference-to-video',
     '3-0-omni-transformation': '/home/kling/3-0-omni-transformation',
+    '4-0-flash-keyframe-to-video': '/home/kling/4-0-flash-keyframe-to-video',
+    '4-0-flash-reference-to-video': '/home/kling/4-0-flash-reference-to-video',
     // ElevenLabs（三级路由）
     elevenlabs_text_to_speech_multilingual: '/home/elevenlabs/multilingual-v2',
     elevenlabs_text_to_speech_turbo: '/home/elevenlabs/turbo-2-5',
@@ -552,6 +602,9 @@ export const useHomeLayout = () => {
     'seedream-5-flash-text-to-image': '/home/seedream/5-flash-text-to-image',
     'seedream-5-flash-image-to-image': '/home/seedream/5-flash-image-to-image',
     'seedream-5-flash-layer-decomposition': '/home/seedream/5-flash-layer-decomposition',
+    'seedream-5-5-text-to-image': '/home/seedream/5-5-text-to-image',
+    'seedream-5-5-image-to-image': '/home/seedream/5-5-image-to-image',
+    'seedream-5-5-layer-decomposition': '/home/seedream/5-5-layer-decomposition',
     // Kling：定价与 KlingTool 使用 kling- 前缀，与上表短 key 并存
     'kling-v2-5-turbo-image-to-video-pro': '/home/kling/v2-5-turbo-image-to-video-pro',
     'kling-v2-5-turbo-text-to-video-pro': '/home/kling/v2-5-turbo-text-to-video-pro',
@@ -568,6 +621,8 @@ export const useHomeLayout = () => {
     'kling-3.0-omni-image-to-video': '/home/kling/3-0-omni-image-to-video',
     'kling-3.0-omni-reference-to-video': '/home/kling/3-0-omni-reference-to-video',
     'kling-3.0-omni-transformation': '/home/kling/3-0-omni-transformation',
+    'kling-4.0-flash-keyframe-to-video': '/home/kling/4-0-flash-keyframe-to-video',
+    'kling-4.0-flash-reference-to-video': '/home/kling/4-0-flash-reference-to-video',
     // Hailuo：接口/历史常用 hailuo- 前缀（旧 key 仍为 2-3-*）
     'hailuo-2-3-image-to-video-pro': '/home/hailuo/image-to-video-pro',
     'hailuo-2-3-image-to-video-standard': '/home/hailuo/image-to-video-standard',
@@ -645,7 +700,24 @@ export const useHomeLayout = () => {
     midjourney_describe: '/home/midjourney/imagine',
     midjourney_swapface: '/home/midjourney/imagine',
     // Luma（定价 key 常为大写 Luma，历史转小写）
-    luma: '/home/luma/generate'
+    luma: '/home/luma/generate',
+    // Omnihuman（音频驱动数字人）
+    'omnihuman-1-5': '/home/omnihuman/1-5',
+    'omnihuman-2-0': '/home/omnihuman/2-0',
+    // GeminiOmni（统一入口视频 + 扩展）
+    'gemini-omni-flash-1-2': '/home/gemini-omni/1-2',
+    'gemini-omni-flash-1-2-extend': '/home/gemini-omni/extend',
+    // Vidu（Q4 图生视频 / 参考生视频）
+    'vidu-q4-image-to-video': '/home/vidu/q4-image-to-video',
+    'vidu-q4-reference-to-video': '/home/vidu/q4-reference-to-video',
+    // PixVerse（V6 / V6 Max 视频家族）
+    'pixverse-v6-text-to-video': '/home/pixverse/v6-text-to-video',
+    'pixverse-v6-image-to-video': '/home/pixverse/v6-image-to-video',
+    'pixverse-v6-transition': '/home/pixverse/v6-transition',
+    'pixverse-v6-extend': '/home/pixverse/v6-extend',
+    'pixverse-v6-reference-to-video': '/home/pixverse/v6-reference-to-video',
+    'pixverse-v6-max-text-to-video': '/home/pixverse/v6-max-text-to-video',
+    'pixverse-v6-max-image-to-video': '/home/pixverse/v6-max-image-to-video'
   }
 
   // 分类 -> 路由前缀（用于防止异常 model 导致串路由）
@@ -680,7 +752,11 @@ export const useHomeLayout = () => {
     'Seedream': '/home/seedream',
     'Qwen': '/home/qwen',
     'Imagen4': '/home/imagen4',
-    'Grok': '/home/grok'
+    'Grok': '/home/grok',
+    'Omnihuman': '/home/omnihuman',
+    'GeminiOmni': '/home/gemini-omni',
+    'Vidu': '/home/vidu',
+    'PixVerse': '/home/pixverse'
   }
 
   // 根据 category/model 取路由（历史项点击跳转；无 recordId 时只跳工具页）

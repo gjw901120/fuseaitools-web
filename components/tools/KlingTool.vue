@@ -509,6 +509,86 @@
               </div>
             </div>
 
+            <!-- 4.0 Flash keyframe / reference to video -->
+            <div v-if="isFlashMode">
+              <div class="form-group" v-if="mode === '4-0-flash-keyframe-to-video'">
+                <label class="form-label">First frame image (optional)</label>
+                <UploadImage :readonly="isDetailView" ref="flashFirstFrameRef" input-id="kling-flash-keyframe" label="" upload-text="Click to upload first frame" upload-hint="Referenced as @first_frame; JPEG/PNG/WebP; max 10MB" :max-files="1" :max-file-size="10*1024*1024" accept="image/jpeg,image/png,image/webp" :multiple="false" @update:files="handleFlashFirstFrame" />
+                <span v-if="isUploadingFlashFirstFrame" class="form-hint">Uploading...</span>
+                <p v-else class="form-hint">When a first frame is set, the output follows its aspect ratio.</p>
+              </div>
+              <div class="form-group" v-if="mode === '4-0-flash-reference-to-video'">
+                <label class="form-label">Reference images (optional)</label>
+                <UploadImage :readonly="isDetailView" ref="flashRefImageRef" input-id="kling-flash-r2v-img" label="" upload-text="Click to upload images" upload-hint="Up to 10 images; referenced as @image_1, @image_2, …" :max-files="10" :max-file-size="10*1024*1024" accept="image/jpeg,image/jpg,image/png" :multiple="true" @update:files="handleFlashRefImages" />
+                <span v-if="isUploadingFlashRefImage" class="form-hint">Uploading...</span>
+              </div>
+              <div class="form-group" v-if="mode === '4-0-flash-reference-to-video'">
+                <label class="form-label">Reference videos (optional)</label>
+                <div class="kling-video-upload">
+                  <div class="kling-video-trigger" :class="{ 'has-video': formData.flash_ref_video_urls.length }">
+                    <input ref="flashRefVideoInput" type="file" accept="video/mp4,video/quicktime,video/x-matroska" class="kling-video-file-input" @change="handleFlashRefVideo" />
+                    <div class="kling-video-trigger-inner" @click="flashRefVideoInput && flashRefVideoInput.click()">
+                      <i class="fas fa-cloud-upload-alt"></i>
+                      <span>Click to upload videos</span>
+                      <small>Up to 5 videos (MP4/MOV/MKV); referenced as @video_1, @video_2, …</small>
+                    </div>
+                  </div>
+                  <div v-if="isUploadingFlashRefVideo" class="kling-video-uploading"><i class="fas fa-spinner fa-spin"></i> Uploading video...</div>
+                  <div v-if="formData.flash_ref_video_urls.length && !isUploadingFlashRefVideo" class="kling-video-display">
+                    <div v-for="(u, i) in formData.flash_ref_video_urls" :key="'flash-rv-' + i" class="kling-video-preview-wrap">
+                      <video :src="u" class="kling-video-preview" controls preload="metadata"></video>
+                    </div>
+                  </div>
+                </div>
+                <p class="form-hint">Uploading a reference video switches billing to the with_video rate.</p>
+              </div>
+              <div class="form-group" v-if="mode === '4-0-flash-reference-to-video' && formData.flash_ref_video_urls.length">
+                <label class="form-label">Keep original sound</label>
+                <div class="tab-group">
+                  <button type="button" class="tab-option" :class="flashSoundOffClass()" @click="formData.flash_keep_original_sound = false">Off</button>
+                  <button type="button" class="tab-option" :class="flashSoundOnClass()" @click="formData.flash_keep_original_sound = true">On</button>
+                </div>
+                <p class="form-hint">Preserve the reference videos' original audio (only applies when videos are uploaded).</p>
+              </div>
+              <div class="form-group" v-if="mode === '4-0-flash-reference-to-video'">
+                <label class="form-label">Subject elements (optional)</label>
+                <p class="form-hint">Reusable subjects referenced as @name in the prompt (up to 7, ≤3 video).</p>
+                <div class="shots-list">
+                  <div class="shot-card" v-for="(el, idx) in formData.flash_elements" :key="'flash-el-' + idx">
+                    <div class="shot-title">Element {{ idx + 1 }}</div>
+                    <input v-model="el.name" type="text" class="form-input" placeholder="Name (e.g. dog)" />
+                    <textarea v-model="el.description" class="shot-text" rows="2" placeholder="Description"></textarea>
+                    <UploadImage :readonly="isDetailView" :ref="(x) => setFlashElementRef(idx, x)" :input-id="'kling-flash-el-' + idx" label="" upload-text="Upload subject media" upload-hint="Images or video" :max-files="8" :max-file-size="10*1024*1024" accept="image/jpeg,image/jpg,image/png,video/mp4,video/quicktime" :multiple="true" @update:files="(files) => handleFlashElementImages(idx, files)" />
+                    <button type="button" class="btn-secondary" @click="removeFlashElement(idx)">Remove element</button>
+                  </div>
+                </div>
+                <button v-if="formData.flash_elements.length < 7" type="button" class="add-shot" @click="addFlashElement"><i class="fas fa-plus"></i> Add element</button>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Resolution</label>
+                <div class="tab-group">
+                  <button type="button" class="tab-option" :class="flashResClass('720p')" @click="setFlashRes('720p')">720p</button>
+                  <button type="button" class="tab-option" :class="flashResClass('1080p')" @click="setFlashRes('1080p')">1080p</button>
+                </div>
+              </div>
+              <div class="form-group" v-if="mode === '4-0-flash-reference-to-video' || !formData.flash_first_frame_url">
+                <label class="form-label">Aspect ratio</label>
+                <div class="tab-group">
+                  <button v-if="mode === '4-0-flash-reference-to-video'" type="button" class="tab-option" :class="flashAspectClass('auto')" @click="setFlashAspect('auto')">Auto</button>
+                  <button type="button" class="tab-option" :class="flashAspectClass('16:9')" @click="setFlashAspect('16:9')">16:9</button>
+                  <button type="button" class="tab-option" :class="flashAspectClass('9:16')" @click="setFlashAspect('9:16')">9:16</button>
+                  <button type="button" class="tab-option" :class="flashAspectClass('1:1')" @click="setFlashAspect('1:1')">1:1</button>
+                  <button type="button" class="tab-option" :class="flashAspectClass('21:9')" @click="setFlashAspect('21:9')">21:9</button>
+                </div>
+                <p v-if="mode === '4-0-flash-keyframe-to-video'" class="form-hint">Applies only when no first frame image is set.</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Duration: {{ formData.flash_duration }}s</label>
+                <input v-model.number="formData.flash_duration" type="range" min="3" max="20" step="1" class="duration-range" />
+                <span class="form-hint">3–20 seconds, billed per second at the selected resolution.</span>
+              </div>
+            </div>
+
             <div class="form-actions">
               <div v-if="isDetailView && detailKlingImageUrls.length" class="detail-ref-urls">
                 <span class="form-label">Input images (this task)</span>
@@ -621,7 +701,9 @@ const modeList = [
   { id: '3-0-omni-text-to-video', label: '3.0 Omni T2V', icon: 'fas fa-wand-magic-sparkles' },
   { id: '3-0-omni-image-to-video', label: '3.0 Omni I2V', icon: 'fas fa-wand-magic-sparkles' },
   { id: '3-0-omni-reference-to-video', label: '3.0 Omni R2V', icon: 'fas fa-wand-magic-sparkles' },
-  { id: '3-0-omni-transformation', label: '3.0 Omni Transform', icon: 'fas fa-random' }
+  { id: '3-0-omni-transformation', label: '3.0 Omni Transform', icon: 'fas fa-random' },
+  { id: '4-0-flash-keyframe-to-video', label: '4.0 Flash Keyframe', icon: 'fas fa-bolt' },
+  { id: '4-0-flash-reference-to-video', label: '4.0 Flash Reference', icon: 'fas fa-layer-group' }
 ]
 
 const modeTabToPath = {
@@ -639,7 +721,9 @@ const modeTabToPath = {
   '3-0-omni-text-to-video': '/home/kling/3-0-omni-text-to-video',
   '3-0-omni-image-to-video': '/home/kling/3-0-omni-image-to-video',
   '3-0-omni-reference-to-video': '/home/kling/3-0-omni-reference-to-video',
-  '3-0-omni-transformation': '/home/kling/3-0-omni-transformation'
+  '3-0-omni-transformation': '/home/kling/3-0-omni-transformation',
+  '4-0-flash-keyframe-to-video': '/home/kling/4-0-flash-keyframe-to-video',
+  '4-0-flash-reference-to-video': '/home/kling/4-0-flash-reference-to-video'
 }
 const pathToMode = {}
 Object.keys(modeTabToPath).forEach(k => { pathToMode[modeTabToPath[k]] = k })
@@ -690,7 +774,16 @@ const formData = reactive({
   omni_ref_video_urls: [],
   // Kling 3.0 Omni Transformation (video-to-video)
   omni_trans_video_urls: [],
-  omni_trans_image_urls: []
+  omni_trans_image_urls: [],
+  // Kling 4.0 Flash (keyframe / reference)
+  flash_first_frame_url: '',
+  flash_duration: 5,
+  flash_resolution: '1080p',
+  flash_aspect_ratio: '16:9',
+  flash_ref_image_urls: [],
+  flash_ref_video_urls: [],
+  flash_keep_original_sound: false,
+  flash_elements: []
 })
 
 onMounted(() => { fetchPrices() })
@@ -711,6 +804,10 @@ const omniRefVideoInput = ref(null)
 const omniElementUploadRefs = ref({})
 const omniTransVideoInput = ref(null)
 const omniTransImageRef = ref(null)
+const flashFirstFrameRef = ref(null)
+const flashRefImageRef = ref(null)
+const flashRefVideoInput = ref(null)
+const flashElementUploadRefs = ref({})
 const klingElementUploadRefs = ref({})
 const klingShotElementUploadRefs = ref({})
 
@@ -729,6 +826,10 @@ const isUploadingOmniRefVideo = ref(false)
 const isUploadingOmniElement = ref(false)
 const isUploadingOmniTransform = ref(false)
 const isUploadingOmniTransImage = ref(false)
+const isUploadingFlashFirstFrame = ref(false)
+const isUploadingFlashRefImage = ref(false)
+const isUploadingFlashRefVideo = ref(false)
+const isUploadingFlashElement = ref(false)
 const omniTransVideoDurationSec = ref(0)
 const isUploadingKlingElement = ref(false)
 
@@ -839,6 +940,27 @@ const klingPriceText = computed(() => {
     const str = formatCredits(credits)
     return str ? `· ${str} credits${discountText.value}` : ''
   }
+  if (m === '4-0-flash-keyframe-to-video') {
+    modelKey = 'kling-4.0-flash-keyframe-to-video'
+    const dur = Math.max(3, Math.min(20, Number(formData.flash_duration) || 0))
+    if (!dur) return ''
+    const perSecond = getPrice(modelKey, { duration: 1, quality: formData.flash_resolution })
+    if (perSecond == null) return ''
+    const totalCredits = perSecond * dur
+    const str = formatCredits(totalCredits)
+    return str ? `· ${str} credits${discountText.value}` : ''
+  }
+  if (m === '4-0-flash-reference-to-video') {
+    modelKey = 'kling-4.0-flash-reference-to-video'
+    const scene = (formData.flash_ref_video_urls || []).length > 0 ? 'with_video' : 'no_video'
+    const dur = Math.max(3, Math.min(20, Number(formData.flash_duration) || 0))
+    if (!dur) return ''
+    const perSecond = getPrice(modelKey, { duration: 1, quality: formData.flash_resolution, scene })
+    if (perSecond == null) return ''
+    const totalCredits = perSecond * dur
+    const str = formatCredits(totalCredits)
+    return str ? `· ${str} credits${discountText.value}` : ''
+  }
   if (m === 'v2-6-motion-control') {
     modelKey = 'kling-2.6-motion-control'
     const quality = formData.mode === '1080p' ? '1080p' : '720p'
@@ -888,12 +1010,13 @@ const klingPriceText = computed(() => {
   return ''
 })
 
-const showPrompt = computed(() => ['v2-5-turbo-image-to-video-pro', 'v2-5-turbo-text-to-video-pro', 'v3-turbo-text-to-video', 'v3-turbo-image-to-video', '3-0-omni-text-to-video', '3-0-omni-image-to-video', '3-0-omni-reference-to-video', '3-0-omni-transformation', 'v2-6-text-to-video', 'v2-6-image-to-video', 'v2-6-motion-control', 'v3-0-motion-control', 'ai-avatar-standard', 'ai-avatar-pro'].includes(mode.value))
+const showPrompt = computed(() => ['v2-5-turbo-image-to-video-pro', 'v2-5-turbo-text-to-video-pro', 'v3-turbo-text-to-video', 'v3-turbo-image-to-video', '3-0-omni-text-to-video', '3-0-omni-image-to-video', '3-0-omni-reference-to-video', '3-0-omni-transformation', '4-0-flash-keyframe-to-video', '4-0-flash-reference-to-video', 'v2-6-text-to-video', 'v2-6-image-to-video', 'v2-6-motion-control', 'v3-0-motion-control', 'ai-avatar-standard', 'ai-avatar-pro'].includes(mode.value))
 const modeAvatar = computed(() => mode.value === 'ai-avatar-standard' || mode.value === 'ai-avatar-pro')
 const isOmniMode = computed(() => ['3-0-omni-text-to-video', '3-0-omni-image-to-video', '3-0-omni-reference-to-video'].includes(mode.value))
 const isOmniTransformMode = computed(() => mode.value === '3-0-omni-transformation')
-const promptMaxLength = computed(() => modeAvatar.value ? 5000 : ((isOmniMode.value || isOmniTransformMode.value) ? 3072 : 2500))
-const promptPlaceholder = computed(() => modeAvatar.value ? 'Prompt for video generation (max 5000)' : ((isOmniMode.value || isOmniTransformMode.value) ? 'Text description for the video (max 3072)' : 'Text description for the video (max 2500)'))
+const isFlashMode = computed(() => ['4-0-flash-keyframe-to-video', '4-0-flash-reference-to-video'].includes(mode.value))
+const promptMaxLength = computed(() => modeAvatar.value ? 5000 : (isFlashMode.value ? 8000 : ((isOmniMode.value || isOmniTransformMode.value) ? 3072 : 2500)))
+const promptPlaceholder = computed(() => modeAvatar.value ? 'Prompt for video generation (max 5000)' : (isFlashMode.value ? 'Text description for the video (max 8000); reference media with @first_frame / @image_N / @video_N / @name' : ((isOmniMode.value || isOmniTransformMode.value) ? 'Text description for the video (max 3072)' : 'Text description for the video (max 2500)')))
 const ASPECT_16_9 = '16:9'
 const ASPECT_9_16 = '9:16'
 const ASPECT_1_1 = '1:1'
@@ -971,6 +1094,20 @@ function removeOmniElement(idx) {
   formData.omni_elements.splice(idx, 1)
 }
 function setOmniElementRef(i, el) { if (el) omniElementUploadRefs.value[i] = el }
+
+// Kling 4.0 Flash controls
+function flashResClass(r) { return { active: formData.flash_resolution === r } }
+function setFlashRes(r) { formData.flash_resolution = r }
+function flashAspectClass(r) { return { active: formData.flash_aspect_ratio === r } }
+function setFlashAspect(r) { formData.flash_aspect_ratio = r }
+function flashSoundOffClass() { return { active: !formData.flash_keep_original_sound } }
+function flashSoundOnClass() { return { active: !!formData.flash_keep_original_sound } }
+function addFlashElement() {
+  if ((formData.flash_elements || []).length >= 7) return
+  formData.flash_elements.push({ name: '', description: '', element_input_urls: [] })
+}
+function removeFlashElement(idx) { formData.flash_elements.splice(idx, 1) }
+function setFlashElementRef(i, el) { if (el) flashElementUploadRefs.value[i] = el }
 
 async function uploadOneFile(file, isVideo = false) {
   const form = new FormData()
@@ -1240,6 +1377,73 @@ async function handleOmniTransformImages(files) {
     omniTransImageRef.value?.clearFiles?.()
   } finally { isUploadingOmniTransImage.value = false }
 }
+// Kling 4.0 Flash uploads (keyframe first frame / reference images+videos / elements)
+async function handleFlashFirstFrame(files) {
+  if (!files?.length) { formData.flash_first_frame_url = ''; return }
+  isUploadingFlashFirstFrame.value = true
+  try {
+    formData.flash_first_frame_url = await uploadOneFile(Array.isArray(files) ? files[0] : files)
+  } catch (e) {
+    showError(e?.message || 'Upload failed')
+    formData.flash_first_frame_url = ''
+    flashFirstFrameRef.value?.clearFiles?.()
+  } finally { isUploadingFlashFirstFrame.value = false }
+}
+async function handleFlashRefImages(files) {
+  if (!files?.length) { formData.flash_ref_image_urls = []; return }
+  isUploadingFlashRefImage.value = true
+  try {
+    const fileList = Array.isArray(files) ? files : [files]
+    if (fileList.length > 10) { showError('Max 10 reference images'); return }
+    const urls = await getUrlsForFiles(fileList, async (need) => {
+      const out = []
+      for (const f of need) out.push(await uploadOneFile(f))
+      return out
+    })
+    formData.flash_ref_image_urls = urls.filter(Boolean)
+  } catch (e) {
+    showError(e?.message || 'Upload failed')
+    formData.flash_ref_image_urls = []
+    flashRefImageRef.value?.clearFiles?.()
+  } finally { isUploadingFlashRefImage.value = false }
+}
+async function handleFlashRefVideo(e) {
+  const files = e.target?.files
+  const fileList = files ? Array.from(files) : []
+  if (!fileList.length) { formData.flash_ref_video_urls = []; formData.flash_keep_original_sound = false; return }
+  if (fileList.length > 5) { showError('Max 5 reference videos'); e.target.value = ''; return }
+  isUploadingFlashRefVideo.value = true
+  try {
+    const out = []
+    for (const f of fileList) out.push(await uploadOneFile(f, true))
+    formData.flash_ref_video_urls = out.filter(Boolean)
+    if (!formData.flash_ref_video_urls.length) formData.flash_keep_original_sound = false
+  } catch (err) {
+    showError(err?.message || 'Upload failed')
+    formData.flash_ref_video_urls = []
+    formData.flash_keep_original_sound = false
+  } finally { isUploadingFlashRefVideo.value = false; e.target.value = '' }
+}
+async function handleFlashElementImages(idx, files) {
+  const el = formData.flash_elements[idx]
+  if (!el) return
+  if (!files?.length) { el.element_input_urls = []; return }
+  isUploadingFlashElement.value = true
+  try {
+    const fileList = Array.isArray(files) ? files : [files]
+    const urls = await getUrlsForFiles(fileList, async (need) => {
+      const out = []
+      for (const f of need) out.push(await uploadOneFile(f))
+      return out
+    })
+    el.element_input_urls = urls.filter(Boolean)
+  } catch (e) {
+    showError(e?.message || 'Upload failed')
+    el.element_input_urls = []
+    const ref = flashElementUploadRefs.value[idx]
+    if (ref?.clearFiles) ref.clearFiles()
+  } finally { isUploadingFlashElement.value = false }
+}
 function addV3Shot() {
   if (formData.v3_multi_prompt.length >= 5) return
   formData.v3_multi_prompt.push({ prompt: '', duration: 3, element: null })
@@ -1407,6 +1611,19 @@ const canGenerate = computed(() => {
     if (!elementsValid) return false
     return true
   }
+  if (m === '4-0-flash-keyframe-to-video') {
+    return p.length >= 1 && p.length <= 8000
+  }
+  if (m === '4-0-flash-reference-to-video') {
+    if (p.length < 1 || p.length > 8000) return false
+    if ((formData.flash_ref_image_urls || []).length > 10) return false
+    if ((formData.flash_ref_video_urls || []).length > 5) return false
+    const els = formData.flash_elements || []
+    if (els.length > 7) return false
+    const flashElementsOk = els.every(el => (el.name || '').trim() && (el.description || '').trim())
+    if (!flashElementsOk) return false
+    return true
+  }
   return false
 })
 
@@ -1546,6 +1763,30 @@ function fillFormFromOriginalData(originalData) {
       }))
     }
   }
+
+  // Kling 4.0 Flash（keyframe / reference）：history 使用 DTO 驼峰字段，回填到 flash_* 专属控件
+  if (isFlashMode.value) {
+    if (o.resolution != null) formData.flash_resolution = String(o.resolution)
+    const d = o.duration != null ? o.duration : merged.duration
+    if (d != null && d !== '') formData.flash_duration = Number(d) || 5
+    if (o.aspectRatio != null && o.aspectRatio !== '') formData.flash_aspect_ratio = String(o.aspectRatio)
+    if (mode.value === '4-0-flash-keyframe-to-video') {
+      const ff = o.firstFrameUrl != null ? o.firstFrameUrl : merged.firstFrameUrl
+      formData.flash_first_frame_url = typeof ff === 'string' ? ff : ''
+    } else if (mode.value === '4-0-flash-reference-to-video') {
+      formData.flash_ref_image_urls = normUrlList(o.imageUrls)
+      formData.flash_ref_video_urls = normUrlList(o.videoUrls)
+      if (o.keepOriginalSound != null) formData.flash_keep_original_sound = !!o.keepOriginalSound
+      const els = o.elements
+      if (Array.isArray(els) && els.length) {
+        formData.flash_elements = els.map(e => ({
+          name: e.name || '',
+          description: e.description || '',
+          element_input_urls: Array.isArray(e.elementInputUrls) ? e.elementInputUrls : (Array.isArray(e.element_input_urls) ? e.element_input_urls : [])
+        }))
+      }
+    }
+  }
 }
 
 const displayResult = computed(() => {
@@ -1584,6 +1825,10 @@ const detailKlingImageUrls = computed(() => {
     ;(formData.omni_ref_image_urls || []).forEach((u, i) => urls.push({ label: `Reference image ${i + 1}`, url: u }))
   } else if (m === '3-0-omni-transformation') {
     ;(formData.omni_trans_image_urls || []).forEach((u, i) => urls.push({ label: `Reference image ${i + 1}`, url: u }))
+  } else if (m === '4-0-flash-keyframe-to-video') {
+    if (formData.flash_first_frame_url) urls.push({ label: 'First frame', url: formData.flash_first_frame_url })
+  } else if (m === '4-0-flash-reference-to-video') {
+    ;(formData.flash_ref_image_urls || []).forEach((u, i) => urls.push({ label: `Reference image ${i + 1}`, url: u }))
   }
   return urls.filter(x => x.url)
 })
@@ -1599,6 +1844,9 @@ const detailKlingVideoUrls = computed(() => {
   if (m === '3-0-omni-transformation') {
     return (formData.omni_trans_video_urls || []).filter(Boolean)
   }
+  if (m === '4-0-flash-reference-to-video') {
+    return (formData.flash_ref_video_urls || []).filter(Boolean)
+  }
   return []
 })
 const detailKlingAudioUrls = computed(() => {
@@ -1611,6 +1859,11 @@ const omniModelKeyByMode = {
   '3-0-omni-text-to-video': 'kling-3.0-omni-text-to-video',
   '3-0-omni-image-to-video': 'kling-3.0-omni-image-to-video',
   '3-0-omni-reference-to-video': 'kling-3.0-omni-reference-to-video'
+}
+
+const flashModelKeyByMode = {
+  '4-0-flash-keyframe-to-video': 'kling-4.0-flash-keyframe-to-video',
+  '4-0-flash-reference-to-video': 'kling-4.0-flash-reference-to-video'
 }
 
 const apiPathByMode = {
@@ -1629,6 +1882,8 @@ const apiPathByMode = {
   '3-0-omni-image-to-video': '/api/video/kling/3-0-omni-image-to-video',
   '3-0-omni-reference-to-video': '/api/video/kling/3-0-omni-reference-to-video',
   '3-0-omni-transformation': '/api/video/kling/3-0-omni-transformation',
+  '4-0-flash-keyframe-to-video': '/api/video/kling/4-0-flash-keyframe-to-video',
+  '4-0-flash-reference-to-video': '/api/video/kling/4-0-flash-reference-to-video',
 }
 
 async function loadDetailByRecordId(recordId) {
@@ -1866,6 +2121,39 @@ async function generate() {
       const omniValidElements = (formData.omni_elements || []).filter(el => (el.name || '').trim() && (el.description || '').trim())
       if (omniValidElements.length) {
         body.elements = omniValidElements.map(el => ({
+          name: (el.name || '').trim(),
+          description: (el.description || '').trim(),
+          elementInputUrls: (el.element_input_urls || []).filter(Boolean)
+        }))
+      }
+    } else if (m === '4-0-flash-keyframe-to-video') {
+      body = {
+        model: flashModelKeyByMode[m],
+        prompt: (formData.prompt || '').trim(),
+        duration: Number(formData.flash_duration) || 5,
+        resolution: formData.flash_resolution
+      }
+      if (formData.flash_first_frame_url) {
+        body.firstFrameUrl = formData.flash_first_frame_url
+      } else if (formData.flash_aspect_ratio && formData.flash_aspect_ratio !== 'auto') {
+        body.aspectRatio = formData.flash_aspect_ratio
+      }
+    } else if (m === '4-0-flash-reference-to-video') {
+      body = {
+        model: flashModelKeyByMode[m],
+        prompt: (formData.prompt || '').trim(),
+        duration: Number(formData.flash_duration) || 5,
+        resolution: formData.flash_resolution,
+        aspectRatio: formData.flash_aspect_ratio || 'auto'
+      }
+      if ((formData.flash_ref_image_urls || []).length) body.imageUrls = [...formData.flash_ref_image_urls]
+      if ((formData.flash_ref_video_urls || []).length) {
+        body.videoUrls = [...formData.flash_ref_video_urls]
+        body.keepOriginalSound = !!formData.flash_keep_original_sound
+      }
+      const flashValidElements = (formData.flash_elements || []).filter(el => (el.name || '').trim() && (el.description || '').trim())
+      if (flashValidElements.length) {
+        body.elements = flashValidElements.map(el => ({
           name: (el.name || '').trim(),
           description: (el.description || '').trim(),
           elementInputUrls: (el.element_input_urls || []).filter(Boolean)

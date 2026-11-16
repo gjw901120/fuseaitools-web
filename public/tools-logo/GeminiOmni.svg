@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="GeminiOmni">
+  <defs>
+    <linearGradient id="bg" x1="96" y1="72" x2="430" y2="438" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00B8D9"/>
+      <stop offset="0.52" stop-color="#73E7FA"/>
+      <stop offset="1" stop-color="#FF6B57"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="158" y1="122" x2="372" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D7FBFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#0D1015"/>
+  <rect x="38" y="38" width="436" height="436" rx="78" fill="url(#bg)"/>
+  <path d="M292 72 132 284h104l-28 156 172-224H272l20-144Z" fill="#0D1015" opacity=".22"/>
+  <path d="M308 70 146 286h104l-28 156 176-232H286l22-140Z" fill="url(#shine)"/>
+</svg>

@@ -261,6 +261,26 @@ const videoModels = ref([
     title: 'Grok',
     logo: '/tools-logo/Grok.png',
     route: '/home/grok'
+  },
+  {
+    title: 'Omnihuman',
+    logo: '/tools-logo/Omnihuman.png',
+    route: '/home/omnihuman'
+  },
+  {
+    title: 'GeminiOmni',
+    logo: '/tools-logo/GeminiOmni.svg',
+    route: '/home/gemini-omni'
+  },
+  {
+    title: 'Vidu',
+    logo: '/tools-logo/Vidu.png',
+    route: '/home/vidu'
+  },
+  {
+    title: 'PixVerse',
+    logo: '/tools-logo/PixVerse.svg',
+    route: '/home/pixverse'
   }
 ])
 </script>

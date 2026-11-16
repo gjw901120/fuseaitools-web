@@ -280,6 +280,10 @@ export default {
     {
       pricing: false,
       html: '🔄 Already have a clip to restyle? <a href="/home/kling/3-0-omni-transformation" class="seo-inline-link">Try Kling 3.0 Omni Video Transformation →</a> —transform one uploaded source video (billed by its actual length) with a prompt and optional reference images.'
+    },
+    {
+      pricing: false,
+      html: '⚡ Need a faster, cheaper lane? <a href="/home/kling/4-0-flash-keyframe-to-video" class="seo-inline-link">Kling 4.0 Flash Keyframe to Video →</a> animates an optional first frame from a prompt, and <a href="/home/kling/4-0-flash-reference-to-video" class="seo-inline-link">Kling 4.0 Flash Reference to Video →</a> blends up to 10 images, 5 videos and 7 named subjects —both billed per second at 720p/1080p.'
     }
   ],
   watchPathIncludes: '/home/kling/3-0-omni-'

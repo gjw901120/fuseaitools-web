@@ -30,7 +30,11 @@ const OVERVIEW_KEY_TO_LOGO = {
   seedance: '/tools-logo/Seedance.png',
   'happy-horse': '/tools-logo/HappyHorse.png',
   hailuo: '/tools-logo/Hailuo.png',
-  kling: '/tools-logo/Kling.png'
+  kling: '/tools-logo/Kling.png',
+  omnihuman: '/tools-logo/Omnihuman.png',
+  'gemini-omni': '/tools-logo/GeminiOmni.svg',
+  vidu: '/tools-logo/Vidu.png',
+  pixverse: '/tools-logo/PixVerse.svg'
 }
 
 /**

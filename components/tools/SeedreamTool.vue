@@ -6,7 +6,7 @@
       </div>
       <div class="tool-details">
         <h3>Seedream</h3>
-        <p class="tool-description">Seedream on FuseAITools is ByteDance's image suite: 5 Lite at 2K/3K, plus new <strong>5 Pro</strong> (1K/2K) and <strong>5 Flash</strong> (1K/1.5K/2K) with up to 10 reference images and <strong>layer decomposition</strong> that splits artwork into editable PNG layers. Pair with <strong>Seedance</strong> to turn stills into video clips.</p>
+        <p class="tool-description">Seedream on FuseAITools is ByteDance's image suite: 5 Lite at 2K/3K, <strong>5 Pro</strong> (1K/2K), <strong>5 Flash</strong> (1K/1.5K/2K flat), and the latest <strong>5.5</strong> tier — all with up to 10 reference images, background control, and <strong>layer decomposition</strong> that splits artwork into editable PNG layers. Resolution is the billing dimension. Pair with <strong>Seedance</strong> to turn stills into video clips.</p>
       </div>
     </div>
 
@@ -61,10 +61,10 @@
                 label=""
                 upload-text="Click to upload image(s)"
                 :upload-hint="isNewImageToImageMode
-                  ? 'Up to 10 images; JPEG, PNG, WebP; max 30MB each'
+                  ? `Up to 10 images; JPEG, PNG, WebP; max ${refMaxSizeMB}MB each`
                   : 'JPEG, PNG, WebP; max 10MB each'"
                 :max-files="isNewImageToImageMode ? 10 : 5"
-                :max-file-size="(isNewImageToImageMode ? 30 : 10) * 1024 * 1024"
+                :max-file-size="(isNewImageToImageMode ? refMaxSizeMB : 10) * 1024 * 1024"
                 accept="image/jpeg,image/png,image/webp"
                 :multiple="true"
                 @update:files="handleImageFiles"
@@ -95,10 +95,10 @@
                 input-id="seedream-layer-upload"
                 label=""
                 upload-text="Click to upload source image"
-                upload-hint="Exactly 1 image; PNG/JPEG ≤30MB; total pixels 262K–36M; aspect 1:16–16:1"
+                :upload-hint="is55Mode ? 'Exactly 1 image; JPEG/PNG/WebP ≤10MB' : 'Exactly 1 image; PNG/JPEG ≤30MB; total pixels 262K–36M; aspect 1:16–16:1'"
                 :max-files="1"
-                :max-file-size="30 * 1024 * 1024"
-                accept="image/png,image/jpeg"
+                :max-file-size="layerMaxSizeMB * 1024 * 1024"
+                :accept="layerAccept"
                 :multiple="false"
                 @update:files="handleLayerFile"
               />
@@ -151,6 +151,31 @@
                 <button v-for="fmt in outputFormatOptions" :key="fmt" type="button" class="tab-option" :class="{ active: formData.outputFormat === fmt }" @click="formData.outputFormat = fmt">{{ fmt.toUpperCase() }}</button>
               </div>
               <div class="form-hint">{{ isLayerMode ? 'Base image format; decomposed layers are always PNG.' : 'Leave Default to let the provider choose (PNG).' }}</div>
+            </div>
+
+            <!-- 5.5 文生图/图生图: Background（transparent 仅 png） -->
+            <div v-if="is55Mode && !isLayerMode" class="form-group">
+              <label class="form-label">Background</label>
+              <div class="tab-group">
+                <button type="button" class="tab-option" :class="{ active: formData.background === '' }" @click="formData.background = ''">Default</button>
+                <button v-for="bg in backgroundOptions" :key="bg" type="button" class="tab-option" :class="{ active: formData.background === bg }" :disabled="bg === 'transparent' && formData.outputFormat === 'jpeg'" @click="formData.background = bg">{{ bg }}</button>
+              </div>
+              <div class="form-hint">Default leaves it to the provider (auto). Transparent output requires PNG.</div>
+            </div>
+
+            <!-- 5.5 图层拆解: Max Images / Text Recognition -->
+            <div v-if="is55Mode && isLayerMode" class="form-group">
+              <label class="form-label" for="seedream-max-images">Max Images</label>
+              <input id="seedream-max-images" v-model="formData.maxImages" type="number" class="form-input" min="2" max="100" placeholder="2–100 (provider default 30)" />
+              <div class="form-hint">Maximum output images including the base (2–100). Leave blank for the provider default.</div>
+            </div>
+            <div v-if="is55Mode && isLayerMode" class="form-group">
+              <label class="form-label">Text Recognition</label>
+              <div class="tab-group">
+                <button type="button" class="tab-option" :class="{ active: !formData.textRecognition }" @click="formData.textRecognition = false">Off</button>
+                <button type="button" class="tab-option" :class="{ active: formData.textRecognition }" @click="formData.textRecognition = true">On</button>
+              </div>
+              <div class="form-hint">Recognize text embedded within the layers.</div>
             </div>
 
             <div class="form-actions">
@@ -258,7 +283,10 @@ const modeList = [
   { id: '5-pro-layer-decomposition', label: '5 Pro Layer Decomposition', icon: 'fas fa-layer-group' },
   { id: '5-flash-text-to-image', label: '5 Flash Text to Image', icon: 'fas fa-bolt' },
   { id: '5-flash-image-to-image', label: '5 Flash Image to Image', icon: 'fas fa-wand-magic-sparkles' },
-  { id: '5-flash-layer-decomposition', label: '5 Flash Layer Decomposition', icon: 'fas fa-clone' }
+  { id: '5-flash-layer-decomposition', label: '5 Flash Layer Decomposition', icon: 'fas fa-clone' },
+  { id: '5-5-text-to-image', label: '5.5 Text to Image', icon: 'fas fa-star' },
+  { id: '5-5-image-to-image', label: '5.5 Image to Image', icon: 'fas fa-images' },
+  { id: '5-5-layer-decomposition', label: '5.5 Layer Decomposition', icon: 'fas fa-object-group' }
 ]
 
 const modeTabToPath = {
@@ -269,7 +297,10 @@ const modeTabToPath = {
   '5-pro-layer-decomposition': '/home/seedream/5-pro-layer-decomposition',
   '5-flash-text-to-image': '/home/seedream/5-flash-text-to-image',
   '5-flash-image-to-image': '/home/seedream/5-flash-image-to-image',
-  '5-flash-layer-decomposition': '/home/seedream/5-flash-layer-decomposition'
+  '5-flash-layer-decomposition': '/home/seedream/5-flash-layer-decomposition',
+  '5-5-text-to-image': '/home/seedream/5-5-text-to-image',
+  '5-5-image-to-image': '/home/seedream/5-5-image-to-image',
+  '5-5-layer-decomposition': '/home/seedream/5-5-layer-decomposition'
 }
 const pathToMode = {
   '/home/seedream/5-lite-text-to-image': '5-lite-text-to-image',
@@ -280,6 +311,9 @@ const pathToMode = {
   '/home/seedream/5-flash-text-to-image': '5-flash-text-to-image',
   '/home/seedream/5-flash-image-to-image': '5-flash-image-to-image',
   '/home/seedream/5-flash-layer-decomposition': '5-flash-layer-decomposition',
+  '/home/seedream/5-5-text-to-image': '5-5-text-to-image',
+  '/home/seedream/5-5-image-to-image': '5-5-image-to-image',
+  '/home/seedream/5-5-layer-decomposition': '5-5-layer-decomposition',
   // 旧 URL（若未触发 Nitro 301，仍同步 tab）
   '/home/seedream/1-5-lite-text-to-image': '5-lite-text-to-image',
   '/home/seedream/2-5-lite-image-to-image': '5-lite-image-to-image'
@@ -304,26 +338,39 @@ const formData = reactive({
   // 5 Pro / 5 Flash 专用
   resolution: '1K',
   outputFormat: '',
-  layerImageUrl: ''
+  layerImageUrl: '',
+  // 5.5 专用可选字段
+  background: '',
+  maxImages: '',
+  textRecognition: false
 })
 
 // ===== 5 Pro / 5 Flash 新家族 =====
 const isLiteMode = computed(() => mode.value === '5-lite-text-to-image' || mode.value === '5-lite-image-to-image')
 const isProMode = computed(() => mode.value.startsWith('5-pro-'))
 const isFlashMode = computed(() => mode.value.startsWith('5-flash-'))
-const isNewSeedreamMode = computed(() => isProMode.value || isFlashMode.value)
-const isLayerMode = computed(() => mode.value === '5-pro-layer-decomposition' || mode.value === '5-flash-layer-decomposition')
-const isNewImageToImageMode = computed(() => mode.value === '5-pro-image-to-image' || mode.value === '5-flash-image-to-image')
-// Pro 文生图/图生图仅 1K/2K；Pro 图层拆解与 Flash 全系支持 1K/1.5K/2K（Flash 三档同价）
+const is55Mode = computed(() => mode.value.startsWith('5-5-'))
+const isNewSeedreamMode = computed(() => isProMode.value || isFlashMode.value || is55Mode.value)
+const isLayerMode = computed(() => mode.value === '5-pro-layer-decomposition' || mode.value === '5-flash-layer-decomposition' || mode.value === '5-5-layer-decomposition')
+const isNewImageToImageMode = computed(() => mode.value === '5-pro-image-to-image' || mode.value === '5-flash-image-to-image' || mode.value === '5-5-image-to-image')
+// Pro 文生图/图生图仅 1K/2K；Pro 图层拆解、Flash 与 5.5 全系支持 1K/1.5K/2K（Flash 三档同价；5.5 按分辨率计价）
 const resolutionOptions = computed(() =>
   (isProMode.value && !isLayerMode.value) ? ['1K', '2K'] : ['1K', '1.5K', '2K']
 )
 const resolutionHint = computed(() => {
+  if (is55Mode.value) return '1K / 1.5K / 2K — pricing is matched by resolution (2K costs more; 1K and 1.5K share a price).'
   if (isProMode.value && !isLayerMode.value) return '1K / 2K — pricing is matched by resolution.'
   if (isProMode.value) return '1K / 1.5K / 2K — pricing is matched by resolution.'
   return '1K / 1.5K / 2K — all three tiers share the same price.'
 })
 const outputFormatOptions = ['png', 'jpeg']
+// 5.5 专属：背景处理选项
+const backgroundOptions = ['auto', 'transparent', 'opaque']
+// 参考图/源图体积上限：5.5 每张 ≤10MB（jpeg/png/webp）；Pro/Flash ≤30MB
+const refMaxSizeMB = computed(() => is55Mode.value ? 10 : 30)
+const layerMaxSizeMB = computed(() => is55Mode.value ? 10 : 30)
+const layerAccept = computed(() => is55Mode.value ? 'image/jpeg,image/png,image/webp' : 'image/png,image/jpeg')
+const minPromptLen = computed(() => is55Mode.value ? 5 : 4)
 
 // 折扣文本
 const discountText = computed(() => {
@@ -342,7 +389,10 @@ const seedreamPriceModelKeyMap = {
   '5-pro-layer-decomposition': 'seedream-5-pro-layer-decomposition',
   '5-flash-text-to-image': 'seedream-5-flash-text-to-image',
   '5-flash-image-to-image': 'seedream-5-flash-image-to-image',
-  '5-flash-layer-decomposition': 'seedream-5-flash-layer-decomposition'
+  '5-flash-layer-decomposition': 'seedream-5-flash-layer-decomposition',
+  '5-5-text-to-image': 'seedream-5-5-text-to-image',
+  '5-5-image-to-image': 'seedream-5-5-image-to-image',
+  '5-5-layer-decomposition': 'seedream-5-5-layer-decomposition'
 }
 const seedreamPriceText = computed(() => {
   const modelKey = seedreamPriceModelKeyMap[mode.value]
@@ -434,17 +484,20 @@ async function handleLayerFile(files) {
   }
 }
 
-const maxPromptLen = computed(() => isNewSeedreamMode.value ? 5000 : (mode.value === '5-lite-image-to-image' ? 2996 : 2995))
+const maxPromptLen = computed(() => {
+  if (is55Mode.value && isLayerMode.value) return 2000
+  return isNewSeedreamMode.value ? 5000 : (mode.value === '5-lite-image-to-image' ? 2996 : 2995)
+})
 const canGenerate = computed(() => {
   const p = (formData.prompt || '').trim()
   if (isNewSeedreamMode.value) {
-    if (p.length > 5000) return false
+    if (p.length > maxPromptLen.value) return false
     if (isLayerMode.value) {
-      // prompt 可选；传入时需 ≥4 字符
-      if (p.length && p.length < 4) return false
+      // prompt 可选；传入时需达到最小长度（5.5 图层 ≤2000）
+      if (p.length && p.length < minPromptLen.value) return false
       return !!formData.layerImageUrl
     }
-    if (p.length < 4) return false
+    if (p.length < minPromptLen.value) return false
     if (isNewImageToImageMode.value) {
       const n = formData.imageUrls.filter(Boolean).length
       return n >= 1 && n <= 10
@@ -467,6 +520,10 @@ function fillFormFromOriginalData(o) {
   if (o.resolution) formData.resolution = String(o.resolution)
   if (o.outputFormat) formData.outputFormat = String(o.outputFormat)
   if (o.imageUrl) formData.layerImageUrl = String(o.imageUrl)
+  // 5.5 专属字段回填
+  if (o.background) formData.background = String(o.background)
+  if (o.maxImages != null) formData.maxImages = o.maxImages
+  if (o.textRecognition != null) formData.textRecognition = !!o.textRecognition
 }
 
 function pickDetailImageUrl(d) {
@@ -548,10 +605,15 @@ async function generate() {
       if (formData.outputFormat) body.outputFormat = formData.outputFormat
       if (isLayerMode.value) {
         body.imageUrl = formData.layerImageUrl
+        if (is55Mode.value) {
+          if (formData.maxImages !== '' && formData.maxImages != null) body.maxImages = Number(formData.maxImages)
+          body.textRecognition = !!formData.textRecognition
+        }
       } else {
         body.aspectRatio = formData.aspectRatio
         if (m.endsWith('image-to-image')) body.imageUrls = formData.imageUrls.filter(Boolean)
         if (m.includes('text-to-image') || m.includes('image-to-image')) body.nsfwChecker = false
+        if (is55Mode.value && formData.background) body.background = formData.background
       }
     } else {
       const isTextMode = m === '5-lite-text-to-image'
@@ -602,11 +664,14 @@ watch(mode, (m) => {
   // 切换模式时清理新家族专属状态，避免跨模式残留
   formData.imageUrls = []
   formData.layerImageUrl = ''
+  formData.background = ''
+  formData.maxImages = ''
+  formData.textRecognition = false
   imageUploadRef.value?.clearFiles?.()
   layerUploadRef.value?.clearFiles?.()
   if (isProMode.value && m !== '5-pro-layer-decomposition') {
     if (!['1K', '2K'].includes(formData.resolution)) formData.resolution = '1K'
-  } else if (isProMode.value || isFlashMode.value) {
+  } else if (isProMode.value || isFlashMode.value || is55Mode.value) {
     if (!['1K', '1.5K', '2K'].includes(formData.resolution)) formData.resolution = '1K'
   }
 })

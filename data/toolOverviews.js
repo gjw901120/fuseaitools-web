@@ -698,7 +698,7 @@ Vary: Subtle tweaks or bold new directions; style transfer; composition and view
     category: 'Image',
     showCategory: false,
     introFullWidth: true,
-    intro: 'Seedream on FuseAITools is ByteDance\'s image suite with eight workflows: 5 Lite for text-to-image and image-to-image at Basic (2K) or High (3K), the premium 5 Pro tier with 5000-char prompts and 1K/2K resolution billing, and the speed-first 5 Flash tier where 1K, 1.5K and 2K cost the same. Both new families accept up to 10 reference images and add layer decomposition that splits one artwork into editable PNG layers. Pair with Seedance for ByteDance video workflows. Credits shown before each run. New users receive 10 free credits on sign-up.',
+    intro: 'Seedream on FuseAITools is ByteDance\'s image suite with eleven workflows: 5 Lite for text-to-image and image-to-image at Basic (2K) or High (3K), the premium 5 Pro tier with 5000-char prompts and 1K/2K resolution billing, the speed-first 5 Flash tier where 1K, 1.5K and 2K cost the same, and the latest 5.5 tier that adds background control and richer layer options with resolution-billed pricing. The newer families accept up to 10 reference images and add layer decomposition that splits one artwork into editable PNG layers. Pair with Seedance for ByteDance video workflows. Credits shown before each run. New users receive 10 free credits on sign-up.',
     features: [
       { name: 'Seedream 5 Lite Text to Image', path: '/home/seedream/5-lite-text-to-image', description: 'Generate from text—prompt up to 2995 chars, Basic 2K or High 3K, aspect ratios 1:1 through 21:9.' },
       { name: 'Seedream 5 Lite Image to Image', path: '/home/seedream/5-lite-image-to-image', description: 'Edit 1–5 images with natural-language prompts—lighting, style transfer, or frame prep for Seedance video.' },
@@ -707,7 +707,10 @@ Vary: Subtle tweaks or bold new directions; style transfer; composition and view
       { name: 'Seedream 5 Pro Layer Decomposition', path: '/home/seedream/5-pro-layer-decomposition', description: 'Split exactly one source image into editable PNG layers; optional prompt with <bbox> coordinates, 1K/1.5K/2K.' },
       { name: 'Seedream 5 Flash Text to Image', path: '/home/seedream/5-flash-text-to-image', description: 'Speed lane—prompts 4–5000 chars, 8 aspect ratios, and 1K/1.5K/2K billed at one flat credit price.' },
       { name: 'Seedream 5 Flash Image to Image', path: '/home/seedream/5-flash-image-to-image', description: 'Fast edits across 1–10 references (each ≤30MB) with a 5000-char prompt; resolution required but priced identically.' },
-      { name: 'Seedream 5 Flash Layer Decomposition', path: '/home/seedream/5-flash-layer-decomposition', description: 'Quick layer extraction from one image into PNG layers; auto-detect elements or target regions with <bbox> coordinates.' }
+      { name: 'Seedream 5 Flash Layer Decomposition', path: '/home/seedream/5-flash-layer-decomposition', description: 'Quick layer extraction from one image into PNG layers; auto-detect elements or target regions with <bbox> coordinates.' },
+      { name: 'Seedream 5.5 Text to Image', path: '/home/seedream/5-5-text-to-image', description: 'Latest tier—prompts 5–5000 chars, 8 aspect ratios, background (auto/transparent/opaque) and 1K/1.5K/2K billed by resolution (2K higher).' },
+      { name: 'Seedream 5.5 Image to Image', path: '/home/seedream/5-5-image-to-image', description: 'Composite or restyle 1–10 references (each ≤10MB); aspect ratio optional with auto, resolution required and priced by tier.' },
+      { name: 'Seedream 5.5 Layer Decomposition', path: '/home/seedream/5-5-layer-decomposition', description: 'Split one source (JPEG/PNG/WebP ≤10MB) into PNG layers; optional prompt ≤2000 with <bbox>, plus Max Images (2–100) and text recognition.' }
     ],
     sections: [
       {
@@ -720,7 +723,9 @@ Both workflows run on FuseAITools with credit-based pricing keyed to aspect rati
 
 5 Pro (three workflows): Text to Image and Image to Image require a prompt (4–5000 chars), aspectRatio (1:1, 4:3, 3:4, 16:9, 9:16, 2:3, 3:2, 21:9) and resolution (1K / 2K)—resolution is the billing dimension mapped to the pricing rule. Image to Image accepts 1–10 images (JPEG/PNG/WebP, each ≤30MB). Layer Decomposition takes exactly one PNG/JPEG source (≤30MB, 262,144–36,000,000 total pixels, aspect 1:16–16:1) with an optional prompt supporting <bbox>x1 y1 x2 y2</bbox> coordinates, and returns a base image plus PNG layers at 1K / 1.5K / 2K.
 
-5 Flash (three workflows): identical control surface to 5 Pro—4–5000 char prompts, 8 aspect ratios, 1–10 references, layer decomposition—but 1K, 1.5K and 2K share one credit price, so resolution can be raised without a cost penalty. The field remains mandatory (no implicit default).`,
+5 Flash (three workflows): identical control surface to 5 Pro—4–5000 char prompts, 8 aspect ratios, 1–10 references, layer decomposition—but 1K, 1.5K and 2K share one credit price, so resolution can be raised without a cost penalty. The field remains mandatory (no implicit default).
+
+5.5 (three workflows): ByteDance's latest tier. Text to Image requires a prompt (5–5000), aspectRatio (8 options) and resolution (1K / 1.5K / 2K)—resolution is the billing dimension, with 1K and 1.5K priced equal and 2K higher. Image to Image accepts 1–10 references (JPEG/PNG/WebP, each ≤10MB) with an optional aspectRatio that also supports auto. Both add a background control (auto / transparent / opaque; transparent requires PNG). Layer Decomposition takes one JPEG/PNG/WebP source (≤10MB) with an optional prompt (≤2000, <bbox>-capable) plus Max Images (2–100) and a text-recognition toggle, returning a base image and PNG layers.`,
       },
       {
         title: 'Workflow',
@@ -1418,7 +1423,7 @@ Both tiers are **image-to-video only**—for text-to-video use Seedance or Wan.`
     category: 'Video',
     showCategory: false,
     introFullWidth: true,
-    intro: 'Kling is the latest AI video generation model from Kuaishou Kling, designed for text-to-video and image-to-video creation. Compared to earlier versions, it features better prompt adherence, more fluid motion, consistent artistic styles, and realistic physics simulation. A fast Kling V3 Turbo tier delivers 3–15s text/image-to-video at 720p/1080p with simple per-second pricing, while Kling 3.0 Omni adds text/image/reference-to-video with up to 4K, native audio, smart/custom multi-shot, and reusable subject elements. Kling 3.0 Omni Video Transformation restyles one uploaded source clip, billed by its actual length.',
+    intro: 'Kling is the latest AI video generation model from Kuaishou Kling, designed for text-to-video and image-to-video creation. Compared to earlier versions, it features better prompt adherence, more fluid motion, consistent artistic styles, and realistic physics simulation. A fast Kling V3 Turbo tier delivers 3–15s text/image-to-video at 720p/1080p with simple per-second pricing, while Kling 3.0 Omni adds text/image/reference-to-video with up to 4K, native audio, smart/custom multi-shot, and reusable subject elements. Kling 3.0 Omni Video Transformation restyles one uploaded source clip, billed by its actual length. Kling 4.0 Flash adds keyframe and reference-to-video with prompts up to 8000 characters and 3–20s clips at 720p/1080p on a simple per-second rate.',
     features: [
       { name: 'v2.5 Turbo I2V Pro', path: '/home/kling/v2-5-turbo-image-to-video-pro', description: 'Image-to-video with tail frame option, duration 5/10s, negative prompt, CFG scale. Max prompt 2500 characters.' },
       { name: 'v2.5 Turbo T2V Pro', path: '/home/kling/v2-5-turbo-text-to-video-pro', description: 'Text-to-video with aspect ratio 16:9, 9:16, 1:1; duration 5/10s; negative prompt and CFG scale.' },
@@ -1434,7 +1439,9 @@ Both tiers are **image-to-video only**—for text-to-video use Seedance or Wan.`
       { name: '3.0 Omni Text to Video', path: '/home/kling/3-0-omni-text-to-video', description: 'Prompt up to 3072 chars; 3–15s; 720p/1080p/4K; native audio; smart or custom multi-shot; subject elements. Per-second pricing.' },
       { name: '3.0 Omni Image to Video', path: '/home/kling/3-0-omni-image-to-video', description: 'One first-frame image + prompt; 3–15s at up to 4K; auto aspect unless custom shots; audio; elements.' },
       { name: '3.0 Omni Reference to Video', path: '/home/kling/3-0-omni-reference-to-video', description: 'Up to 7 reference images + 3 character videos + prompt; with-video pricing when a video is used; up to 4K.' },
-      { name: '3.0 Omni Video Transformation', path: '/home/kling/3-0-omni-transformation', description: 'Transform one uploaded source clip (3–15.5s) with a prompt; optional up to 4 reference images; billed by the actual video length (rounded up); 720p/1080p/4K.' }
+      { name: '3.0 Omni Video Transformation', path: '/home/kling/3-0-omni-transformation', description: 'Transform one uploaded source clip (3–15.5s) with a prompt; optional up to 4 reference images; billed by the actual video length (rounded up); 720p/1080p/4K.' },
+      { name: '4.0 Flash Keyframe to Video', path: '/home/kling/4-0-flash-keyframe-to-video', description: 'Fast keyframe-to-video—prompt up to 8000 chars; optional @first_frame image; 3–20s; 720p/1080p; aspect 16:9/9:16/1:1/21:9 when no first frame. Per-second pricing by resolution.' },
+      { name: '4.0 Flash Reference to Video', path: '/home/kling/4-0-flash-reference-to-video', description: 'Fast reference-to-video—prompt up to 8000 chars; up to 10 images, 5 videos and 7 named subjects (@name); 3–20s; 720p/1080p; no_video/with_video per-second pricing.' }
     ],
     sections: [
       {
@@ -1481,7 +1488,13 @@ Image to Video (kling-3.0-omni-image-to-video): exactly one first-frame image (J
 
 Reference to Video (kling-3.0-omni-reference-to-video): up to 7 reference images and up to 3 character videos plus prompt; when a reference video is used pricing switches to the with-video scene and audio is disabled.
 
-Video Transformation (kling-3.0-omni-transformation): video-to-video—exactly one source clip (MP4/MOV, 3–15.5s) plus prompt; optional up to 4 reference images. There is no duration selector: billing uses the actual uploaded video length rounded up, matched against resolution (720p/1080p/4k), with no scene dimension. Aspect is auto for video-only, or 16:9/9:16/1:1 when reference images are attached; audio stays off.`
+Video Transformation (kling-3.0-omni-transformation): video-to-video—exactly one source clip (MP4/MOV, 3–15.5s) plus prompt; optional up to 4 reference images. There is no duration selector: billing uses the actual uploaded video length rounded up, matched against resolution (720p/1080p/4k), with no scene dimension. Aspect is auto for video-only, or 16:9/9:16/1:1 when reference images are attached; audio stays off.
+
+Kling 4.0 Flash
+
+Keyframe to Video (kling-4.0-flash-keyframe-to-video): prompt up to 8000 characters; optional single first-frame image referenced as @first_frame; duration 3–20s (default 5); resolution 720p/1080p; aspect 16:9/9:16/1:1/21:9 applies only when no first frame is set (otherwise the output follows the image). Billed per second keyed on resolution—no scene dimension.
+
+Reference to Video (kling-4.0-flash-reference-to-video): prompt up to 8000 characters using @image_N / @video_N / @name references; up to 10 reference images, up to 5 reference videos (with an optional keep-original-sound toggle) and up to 7 subject elements (≤3 video); duration 3–20s; resolution 720p/1080p; aspect auto/16:9/9:16/1:1/21:9. Billed per second keyed on resolution plus a scene dimension—with_video when a reference video is uploaded, otherwise no_video.`
       },
       {
         title: 'Use cases',
@@ -1627,6 +1640,119 @@ All workflows run in the browser—no local GPU required.`
       {
         title: 'Try Imagen 4 on FuseAITools',
         content: `Imagen 4 on FuseAITools gives you three Google tiers in one tabbed workflow—Generate, Fast, and Ultra—without rewriting prompts. Credits appear before each run; new users get 10 free credits on sign-up. Start from any tier and switch tabs as your project moves from draft to final.`
+      }
+    ]
+  },
+  omnihuman: {
+    title: 'Omnihuman',
+    category: 'Video',
+    showCategory: false,
+    introFullWidth: true,
+    intro: 'Omnihuman on FuseAITools is ByteDance\'s audio-driven digital-human video family. 1.5 Portrait Animation turns a single portrait and an audio track into a lip-synced talking head (audio under 60s, 720p/1080p, optional masks and seed); 2.0 Audio to Video animates one source image from audio clips of 4–300s. Both bill per second of audio duration—credits shown on Generate before submission. New users receive 10 free credits on sign-up.',
+    features: [
+      { name: '1.5 Portrait Animation', path: '/home/omnihuman/1-5', description: 'Audio-driven portrait animation—one image URL, one audio URL, duration 1–59s, optional up to 5 mask URLs, prompt ≤300, 720p/1080p, fast mode and seed. Per-second billing.' },
+      { name: '2.0 Audio to Video', path: '/home/omnihuman/2-0', description: 'Audio-driven video—one source image, one audio URL, duration 4–300s, optional prompt ≤300, watermark toggle. Per-second billing.' }
+    ],
+    sections: [
+      {
+        title: 'Core capabilities',
+        content: `1.5 Portrait Animation (omnihuman-1-5): Required **one portrait image URL** + **one audio URL** + **duration (1–59s, audio must be under 60s)**. Optional **up to 5 mask image URLs**, **prompt (≤300 chars)**, **output resolution 720 or 1080 (default 1080)**, **fast mode** and **seed**. Billed per second of audio duration.
+
+2.0 Audio to Video (omnihuman-2-0): Required **one source image** + **one audio URL** + **duration (4–300s)**. Optional **prompt (≤300 chars)** and **watermark toggle (default on)**. Billed per second of audio duration.`
+      },
+      {
+        title: 'Workflow',
+        content: `Upload a clean front-facing portrait (1.5) or source image (2.0), then add the voice audio you want lip-synced. The duration is read from the audio and drives pricing. For 1.5, optionally add region masks, choose 720p/1080p, enable fast mode for drafts, or lock a seed for reproducibility. Preview and download when the render completes.`
+      },
+      {
+        title: 'Try Omnihuman on FuseAITools',
+        content: `Open 1.5 or 2.0 from the tabs, drop in an image and an audio track, and credits per second appear on the Generate button before you submit. No local GPU required. See pricing for member discounts and credit top-ups.`
+      }
+    ]
+  },
+  'gemini-omni': {
+    title: 'GeminiOmni',
+    category: 'Video',
+    showCategory: false,
+    introFullWidth: true,
+    intro: 'GeminiOmni on FuseAITools is Google\'s Gemini Omni Flash 1.2 video family. One unified entry covers text, up to 6 reference images, character IDs, first/last frame and video edit; a companion Extend continues a finished clip by 3–10s. Everything bills per second of duration multiplied by the output resolution (360p/720p/1080p/4k). New users receive 10 free credits on sign-up.',
+    features: [
+      { name: '1.2 Video', path: '/home/gemini-omni/1-2', description: 'Unified entry—text, reference images (≤6), character IDs (≤2), first/last frame, or video edit (≤1). Duration 3–15s (first-last frame 3–10s), resolution 360p/720p/1080p/4k, aspect 16:9/9:16/auto, optional seed. Per-second × resolution billing.' },
+      { name: '1.2 Extend', path: '/home/gemini-omni/extend', description: 'Continue a completed 1.2 (or prior extend) task by a new 3–10s segment. Resolution inherits the source video (360p/720p only), optional ≤3 reference images for consistency. Per-second × source-resolution billing.' }
+    ],
+    sections: [
+      {
+        title: 'Core capabilities',
+        content: `1.2 Video (gemini-omni-flash-1-2): **prompt required (≤20000 chars)** plus one mutually exclusive input mode—**text only**, **up to 6 reference image URLs**, **up to 2 character IDs**, **first frame (+ optional last frame)**, or **one input video for editing**. **Duration 3–15s** (3–10s for first-last frame; video edit follows the source), **resolution 360p/720p/1080p/4k (default 720p)** drives pricing, **aspect ratio 16:9/9:16/auto**, optional **seed (10000–99999)**.
+
+1.2 Extend (gemini-omni-flash-1-2-extend): Required **source task ID** (a completed 360p/720p clip ≤15s) + **prompt (≤20000 chars)** + **new-segment duration (3–10s)**. Optional **up to 3 reference images**. Resolution inherits the source video; billed per second × source resolution.`
+      },
+      {
+        title: 'Workflow',
+        content: `Pick an input mode on the 1.2 Video tab—write a prompt, upload reference frames, lock a character, or drop a clip to edit—and choose resolution and duration; the per-second × resolution cost appears on the Generate button. When a clip turns out well, switch to 1.2 Extend, select it from the task list, and continue the story for another 3–10 seconds at the same source resolution.`
+      },
+      {
+        title: 'Try GeminiOmni on FuseAITools',
+        content: `Open 1.2 Video or 1.2 Extend from the tabs, describe your shot, and credits update live with duration and resolution before you submit. No local GPU required. See pricing for member discounts and credit top-ups.`
+      }
+    ]
+  },
+  'vidu': {
+    title: 'Vidu',
+    category: 'Video',
+    showCategory: false,
+    introFullWidth: true,
+    intro: 'Vidu on FuseAITools is the Vidu Q4 video family. Image-to-Video animates a single first-frame image and inherits its aspect ratio, while Reference-to-Video composes a story from up to 15 reference images plus up to 3 voice clips. Both render with synchronized audio and bill per second of duration multiplied by the output resolution (540p/720p/1080p/2k/4k). New users receive 10 free credits on sign-up.',
+    features: [
+      { name: 'Q4 Image to Video', path: '/home/vidu/q4-image-to-video', description: 'Animate one first-frame image (JPG/PNG/WEBP ≤50MB) with an optional motion prompt (≤20000 chars). Duration 3–16s (default 5), resolution 540p/720p/1080p/2k/4k, optional synced audio. Output inherits the image aspect ratio. Per-second × resolution billing.' },
+      { name: 'Q4 Reference to Video', path: '/home/vidu/q4-reference-to-video', description: 'Build a clip from 1–15 reference images plus up to 3 MP3 voice clips (3–12s each), steered by a required prompt that can cite inputs by order. Duration 3–16s, resolution 540p–4k, aspect 16:9/9:16/1:1/4:3/3:4, optional synced audio. Per-second × resolution billing.' }
+    ],
+    sections: [
+      {
+        title: 'Core capabilities',
+        content: `Q4 Image to Video (vidu-q4-image-to-video): a required **first-frame image URL** (http/https, JPG/JPEG/PNG/WEBP ≤50MB) that also sets the output aspect ratio, an optional **motion & scene prompt (≤20000 chars)**, **duration 3–16s (default 5)**, **resolution 540p/720p/1080p/2k/4k (default 720p)** driving pricing, and an **audio toggle (default on)** for synced dialogue and effects.
+
+Q4 Reference to Video (vidu-q4-reference-to-video): a required **prompt (≤20000 chars)** that can reference inputs by order ("the man in reference image 2 …"), **1–15 reference image URLs**, optional **up to 3 MP3 audio clips (3–12s, ≤50MB each)**, **duration 3–16s (default 5)**, **resolution 540p–4k**, **aspect ratio 16:9/9:16/1:1/4:3/3:4**, and the **audio toggle**. Billed per second × resolution.`
+      },
+      {
+        title: 'Workflow',
+        content: `For a single still, open Q4 Image to Video, drop the first frame, optionally describe the motion, then set resolution and duration—the per-second × resolution cost shows on the Generate button. For multi-subject scenes, open Q4 Reference to Video, upload your reference images and voice clips, and write a prompt that points to each input by its order to keep characters and voices consistent.`
+      },
+      {
+        title: 'Try Vidu on FuseAITools',
+        content: `Open Q4 Image to Video or Q4 Reference to Video from the tabs, feed in your frame or references, and credits update live with duration and resolution before you submit. No local GPU required. See pricing for member discounts and credit top-ups.`
+      }
+    ]
+  },
+  'pixverse': {
+    title: 'PixVerse',
+    category: 'Video',
+    showCategory: false,
+    introFullWidth: true,
+    intro: 'PixVerse on FuseAITools is the PixVerse V6 video family—seven tools spanning text-to-video, image-to-video, first/last-frame transition, extend, multi-reference fusion, and V6 Max text/image variants. Output runs 360p–1080p at 1–15 seconds with optional synchronized audio, billed per second by quality and audio. New users receive 10 free credits on sign-up.',
+    features: [
+      { name: 'V6 Text to Video', path: '/home/pixverse/v6-text-to-video', description: 'Prompt (3–5000) + 8 aspect ratios + quality 360p–1080p + duration 1–15s + optional synced audio + multi-clip + seed. Per-second × quality × audio billing.' },
+      { name: 'V6 Image to Video', path: '/home/pixverse/v6-image-to-video', description: 'Animate 1–2 images (first frame; more with an optional effect template), prompt (3–5000), quality, duration 1–15s, audio, multi-clip, seed.' },
+      { name: 'V6 Transition', path: '/home/pixverse/v6-transition', description: 'Keyframe a move between a required first and last frame image, prompt, quality, duration 1–15s, audio, seed.' },
+      { name: 'V6 Extend', path: '/home/pixverse/v6-extend', description: 'Continue a successful PixVerse V6 task via its task ID + prompt + quality + duration 1–15s + audio + required seed.' },
+      { name: 'V6 Reference to Video', path: '/home/pixverse/v6-reference-to-video', description: 'Fuse 1–7 named reference images (subject/background, cited as @ref_name in the prompt) with aspect ratio, quality, duration, audio, seed.' },
+      { name: 'V6 Max Text to Video', path: '/home/pixverse/v6-max-text-to-video', description: 'Max-tier text-to-video: prompt (1–5000), 8 aspect ratios, quality 360p–1080p, duration 1–15s, optional audio, seed.' },
+      { name: 'V6 Max Image to Video', path: '/home/pixverse/v6-max-image-to-video', description: 'Max-tier image-to-video from exactly 1 first frame (output follows its aspect ratio), prompt (1–5000), quality, duration, audio, seed.' }
+    ],
+    sections: [
+      {
+        title: 'Core capabilities',
+        content: `PixVerse V6 (pixverse-v6-*): **Text to Video** (prompt 3–5000, aspectRatio 16:9/4:3/1:1/3:4/9:16/2:3/3:2/21:9, quality 360p/540p/720p/1080p, duration 1–15s, synced-audio toggle, multi-clip toggle, seed 0–2147483647). **Image to Video** animates 1–2 images with an optional effect **templateId** (when set, the vendor fixes duration but it is still required for pricing). **Transition** needs a first and last frame image. **Extend** continues a completed V6 task by **taskId** with a **required seed**. **Reference to Video** fuses 1–7 references (\`{ imageUrl, type subject/background, refName }\`, cited via **@ref_name**).
+
+PixVerse V6 Max (pixverse-v6-max-*): a higher tier with **Text to Video** (prompt 1–5000 + aspectRatio) and **Image to Video** (exactly **1** first frame; no aspectRatio—output follows the image). Quality 360p–1080p, duration 1–15s, synced-audio toggle and optional seed.`
+      },
+      {
+        title: 'Workflow',
+        content: `Pick a tab from the seven PixVerse workflows, enter your prompt (and any first/last frames, references or source task ID), then set quality, duration and the audio toggle—the per-second × quality × audio estimate shows on the Generate button. Turn on synchronized audio for dialogue and effects, use the multi-clip switch for longer compositions, and add a seed to reproduce a take.`
+      },
+      {
+        title: 'Try PixVerse on FuseAITools',
+        content: `Open any of the seven PixVerse tabs, describe your shot, and credits update live with duration, quality and audio before you submit. No local GPU required. See pricing for member discounts and credit top-ups.`
       }
     ]
   }

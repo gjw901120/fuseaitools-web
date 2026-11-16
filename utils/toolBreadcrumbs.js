@@ -29,7 +29,11 @@ export const TOOL_PARENT_LABEL_BY_SLUG = {
   seedance: 'Seedance',
   'happy-horse': 'HappyHorse',
   hailuo: 'Hailuo',
-  kling: 'Kling'
+  kling: 'Kling',
+  omnihuman: 'Omnihuman',
+  'gemini-omni': 'GeminiOmni',
+  vidu: 'Vidu',
+  pixverse: 'PixVerse'
 }
 
 export const CHILD_LABEL_OVERRIDES_BY_ROUTE = {
@@ -83,6 +87,9 @@ export const CHILD_LABEL_OVERRIDES_BY_ROUTE = {
   '/home/seedream/5-flash-text-to-image': '5 Flash Text to Image',
   '/home/seedream/5-flash-image-to-image': '5 Flash Image to Image',
   '/home/seedream/5-flash-layer-decomposition': '5 Flash Layer Decomposition',
+  '/home/seedream/5-5-text-to-image': '5.5 Text to Image',
+  '/home/seedream/5-5-image-to-image': '5.5 Image to Image',
+  '/home/seedream/5-5-layer-decomposition': '5.5 Layer Decomposition',
   '/home/qwen/text-to-image': 'Text to Image',
   '/home/qwen/image-to-image': 'Image to Image',
   '/home/qwen/image-edit': 'Image Edit',
@@ -180,7 +187,22 @@ export const CHILD_LABEL_OVERRIDES_BY_ROUTE = {
   '/home/kling/3-0-omni-text-to-video': '3.0 Omni Text to Video',
   '/home/kling/3-0-omni-image-to-video': '3.0 Omni Image to Video',
   '/home/kling/3-0-omni-reference-to-video': '3.0 Omni Reference to Video',
-  '/home/kling/3-0-omni-transformation': '3.0 Omni Transformation'
+  '/home/kling/3-0-omni-transformation': '3.0 Omni Transformation',
+  '/home/kling/4-0-flash-keyframe-to-video': '4.0 Flash Keyframe to Video',
+  '/home/kling/4-0-flash-reference-to-video': '4.0 Flash Reference to Video',
+  '/home/omnihuman/1-5': '1.5 Portrait Animation',
+  '/home/omnihuman/2-0': '2.0 Audio to Video',
+  '/home/gemini-omni/1-2': '1.2 Video',
+  '/home/gemini-omni/extend': '1.2 Extend',
+  '/home/vidu/q4-image-to-video': 'Q4 Image to Video',
+  '/home/vidu/q4-reference-to-video': 'Q4 Reference to Video',
+  '/home/pixverse/v6-text-to-video': 'V6 Text to Video',
+  '/home/pixverse/v6-image-to-video': 'V6 Image to Video',
+  '/home/pixverse/v6-transition': 'V6 Transition',
+  '/home/pixverse/v6-extend': 'V6 Extend',
+  '/home/pixverse/v6-reference-to-video': 'V6 Reference to Video',
+  '/home/pixverse/v6-max-text-to-video': 'V6 Max Text to Video',
+  '/home/pixverse/v6-max-image-to-video': 'V6 Max Image to Video'
 }
 
 const PARENT_TO_OVERRIDES_BY_ROUTE = {
