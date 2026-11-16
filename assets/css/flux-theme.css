@@ -387,7 +387,11 @@
 .home-layout--flux .tool-interface-slot .runway-tool,
 .home-layout--flux .tool-interface-slot .veo3-tool,
 .home-layout--flux .tool-interface-slot .wan-tool,
-.home-layout--flux .tool-interface-slot .hailuo-tool {
+.home-layout--flux .tool-interface-slot .hailuo-tool,
+.home-layout--flux .tool-interface-slot .pixverse-tool,
+.home-layout--flux .tool-interface-slot .vidu-tool,
+.home-layout--flux .tool-interface-slot .gemini-omni-tool,
+.home-layout--flux .tool-interface-slot .omnihuman-tool {
   background: var(--flux-card) !important;
   border: 1px solid var(--flux-border) !important;
   box-shadow: 0 8px 32px hsla(0, 0%, 0%, 0.25) !important;
