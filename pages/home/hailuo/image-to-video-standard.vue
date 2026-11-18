@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Hailuo', 'Hailuo 2.3 Standard', 'MiniMax', 'image to video', 'AI video', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Video Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per video with credits.',
   priceFromApi: { modelKey: 'hailuo-2-3-image-to-video-standard', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

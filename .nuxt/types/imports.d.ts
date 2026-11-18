@@ -15,6 +15,7 @@ declare global {
   const clearNuxtState: typeof import('../../node_modules/nuxt/dist/app/composables/state')['clearNuxtState']
   const computed: typeof import('../../node_modules/vue')['computed']
   const createError: typeof import('../../node_modules/nuxt/dist/app/composables/error')['createError']
+  const createToolTabs: typeof import('../../composables/useToolTabs')['createToolTabs']
   const customRef: typeof import('../../node_modules/vue')['customRef']
   const defineAppConfig: typeof import('../../node_modules/nuxt/dist/app/nuxt')['defineAppConfig']
   const defineAsyncComponent: typeof import('../../node_modules/vue')['defineAsyncComponent']
@@ -145,6 +146,7 @@ declare global {
   const useModelPrice: typeof import('../../composables/useModelPrice')['useModelPrice']
   const useNuxtApp: typeof import('../../node_modules/nuxt/dist/app/nuxt')['useNuxtApp']
   const useNuxtData: typeof import('../../node_modules/nuxt/dist/app/composables/asyncData')['useNuxtData']
+  const useNuxtDevTools: typeof import('../../node_modules/@nuxt/devtools/dist/runtime/use-nuxt-devtools')['useNuxtDevTools']
   const usePreviewMode: typeof import('../../node_modules/nuxt/dist/app/composables/preview')['usePreviewMode']
   const useRecordPolling: typeof import('../../composables/useRecordPolling')['useRecordPolling']
   const useRequestEvent: typeof import('../../node_modules/nuxt/dist/app/composables/ssr')['useRequestEvent']
@@ -200,6 +202,7 @@ declare global {
   const useToolSeoFaqSchema: typeof import('../../composables/useToolSeoFaqSchema')['useToolSeoFaqSchema']
   const useToolSeoPageScroll: typeof import('../../composables/useToolSeoPageScroll')['useToolSeoPageScroll']
   const useTransitionState: typeof import('../../node_modules/vue')['useTransitionState']
+  const useUserCredits: typeof import('../../composables/useUserCredits')['useUserCredits']
   const useUserDetail: typeof import('../../composables/useUserDetail')['useUserDetail']
   const useWanBbox: typeof import('../../composables/useWanBbox')['useWanBbox']
   const watch: typeof import('../../node_modules/vue')['watch']
@@ -237,6 +240,7 @@ declare module 'vue' {
     readonly clearNuxtState: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/state')['clearNuxtState']>
     readonly computed: UnwrapRef<typeof import('../../node_modules/vue')['computed']>
     readonly createError: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/error')['createError']>
+    readonly createToolTabs: UnwrapRef<typeof import('../../composables/useToolTabs')['createToolTabs']>
     readonly customRef: UnwrapRef<typeof import('../../node_modules/vue')['customRef']>
     readonly defineAppConfig: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/nuxt')['defineAppConfig']>
     readonly defineAsyncComponent: UnwrapRef<typeof import('../../node_modules/vue')['defineAsyncComponent']>
@@ -367,6 +371,7 @@ declare module 'vue' {
     readonly useModelPrice: UnwrapRef<typeof import('../../composables/useModelPrice')['useModelPrice']>
     readonly useNuxtApp: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/nuxt')['useNuxtApp']>
     readonly useNuxtData: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/asyncData')['useNuxtData']>
+    readonly useNuxtDevTools: UnwrapRef<typeof import('../../node_modules/@nuxt/devtools/dist/runtime/use-nuxt-devtools')['useNuxtDevTools']>
     readonly usePreviewMode: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/preview')['usePreviewMode']>
     readonly useRecordPolling: UnwrapRef<typeof import('../../composables/useRecordPolling')['useRecordPolling']>
     readonly useRequestEvent: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/ssr')['useRequestEvent']>
@@ -422,6 +427,7 @@ declare module 'vue' {
     readonly useToolSeoFaqSchema: UnwrapRef<typeof import('../../composables/useToolSeoFaqSchema')['useToolSeoFaqSchema']>
     readonly useToolSeoPageScroll: UnwrapRef<typeof import('../../composables/useToolSeoPageScroll')['useToolSeoPageScroll']>
     readonly useTransitionState: UnwrapRef<typeof import('../../node_modules/vue')['useTransitionState']>
+    readonly useUserCredits: UnwrapRef<typeof import('../../composables/useUserCredits')['useUserCredits']>
     readonly useUserDetail: UnwrapRef<typeof import('../../composables/useUserDetail')['useUserDetail']>
     readonly useWanBbox: UnwrapRef<typeof import('../../composables/useWanBbox')['useWanBbox']>
     readonly watch: UnwrapRef<typeof import('../../node_modules/vue')['watch']>

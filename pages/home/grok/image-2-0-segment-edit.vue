@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Grok', 'Grok Imagine 2.0', 'xAI', 'Segment Edit', 'Image Editing', 'AI image generation', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Image Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per image with credits.',
   priceFromApi: { modelKey: 'grok-imagine-image-2-0-segment-edit', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

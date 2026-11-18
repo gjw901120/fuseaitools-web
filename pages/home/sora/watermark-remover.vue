@@ -1,6 +1,6 @@
 <template>
   <HomeLayout>
-    <div class="tool-page">
+    <div class="tool-page--fill">
       <ClientOnly>
         <SoraTool />
         <template #fallback>
@@ -27,13 +27,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Sora', 'watermark remover', 'AI video', 'OpenAI Sora'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Video Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per use with credits.',
   priceFromApi: { modelKey: 'sora-watermark-remover', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page { width: 100%; height: 100%; }
-</style>

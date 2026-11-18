@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Kling', 'Kuaishou', 'Image to Video', '2.6', 'AI video', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Image to Video',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per video with credits.',
   priceFromApi: { modelKey: 'kling-2.6-image-to-video', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

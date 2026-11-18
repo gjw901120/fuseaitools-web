@@ -6,10 +6,14 @@
       tool-icon="/tools-logo/Grok.png"
       model-category="Grok Chat"
     />
+    <template #below-main>
+      <ChatGrokSeoContent />
+    </template>
   </HomeLayout>
 </template>
 
 <script setup>
+import ChatGrokSeoContent from '~/components/tools/ChatGrokSeoContent.vue'
 import { useToolSEO } from '~/composables/useToolSEO'
 
 const seoConfig = useToolSEO({
@@ -20,7 +24,6 @@ const seoConfig = useToolSEO({
   keywords: ['Grok', 'Grok AI', 'xAI', 'Grok 4', 'AI chat', 'conversational AI', 'AI assistant', 'free Grok'],
   applicationCategory: 'ChatApplication',
   applicationSubCategory: 'AI Chat',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Credits-based pricing for Grok chat.',
   // Chat 为 TOKEN 计费（每 100 万 token 积分），不在 /api/common/models/price 的 ONCE/RULE 输出内，只能静态登记。
   // 口径取 sql/chat-grok.md 全 3 个在线模型的**售价列** prompt/completion（不是 loss_* 成本列 83/247）：三档同价 249 / 741

@@ -1,0 +1,29 @@
+/**
+ * 工具页内容壳层布局（原为 153 个 pages/home/**.vue 内联 scoped 样式，外提为全局单一来源）
+ *
+ * ⚠️ 三个类是彼此独立、互不等价的布局形态，历史来源不同，新增工具页时按同类页面选择：
+ *   - .tool-page         主流形态（原 114 页）：flex 纵向拉伸满高，配合 HomeLayout below-main SEO 段滚动
+ *   - .tool-page--auto   原 21 页（qwen 等）：高度自适应，不占 flex 拉伸
+ *   - .tool-page--fill   原 18 页（sora 等）：固定满高
+ * 类名仅被页面壳 wrapper 使用，无其他选择器/JS 依赖。
+ */
+.tool-page {
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.tool-page--auto {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.tool-page--fill {
+  width: 100%;
+  height: 100%;
+}

@@ -13,19 +13,19 @@ export default {
   },
   badge: '🎬 Seedance 2.5 · Extended Duration Multimodal Video',
   introByPath: {
-    '/home/seedance/v2': {
+    '/home/seedance/v2-5': {
       title: '🎬 Seedance 2.5',
       lead: 'Seedance 2.5 (<code>seedance-2-5</code>) is an extended-duration multimodal video model on FuseAITools—same controls as Seedance 2 at <strong>480p / 720p / 1080p</strong> with up to <strong>30 seconds</strong>. Set <strong>4–30 seconds</strong> on a slider, add optional <strong>first/last frames</strong> and reference <strong>images, videos, and audio</strong>, and enable the required <strong>web search</strong> switch.'
     }
   },
   definitionByPath: {
-    '/home/seedance/v2': {
+    '/home/seedance/v2-5': {
       title: 'What is Seedance 2.5?',
       body: '<strong>Seedance 2.5</strong> on FuseAITools extends the Seedance 2 multimodal feature set—same inputs (prompt up to <strong>20,000 characters</strong>, first/last frames, reference images/videos/audio) at <strong>480p / 720p / 1080p</strong> resolution. Duration extends to <strong>4–30 seconds</strong>; ideal for longer storytelling, social ads, and extended clips when 4K is not required.'
     }
   },
   faqByPath: {
-    '/home/seedance/v2': [
+    '/home/seedance/v2-5': [
       {
         question: 'How is Seedance 2.5 different from Seedance 2?',
         answer: 'Seedance 2.5 supports up to <strong>30 seconds</strong> duration (vs 15s on Seedance 2) and outputs at <strong>480p / 720p / 1080p</strong> (no 4K). It supports up to <strong>3 reference videos</strong> (vs 5 on Seedance 2). All other controls—prompt length, aspect ratios, audio generation—are identical.'

@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Grok', 'Grok Imagine', 'xAI', 'Video 1.5 Preview', 'text to video', 'image to video', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Video Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per video with credits.',
   priceFromApi: { modelKey: 'grok-imagine-video-1-5-preview', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

@@ -1,6 +1,6 @@
 <template>
   <HomeLayout>
-    <div class="tool-page">
+    <div class="tool-page--fill">
       <GPTImageTool />
     </div>
     <template #below-main>
@@ -22,13 +22,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['GPT Image', 'OpenAI', 'Text to Image', 'AI image generation'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Image Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per image with credits.',
   priceFromApi: { modelKey: 'gpt-image-1.5-text-to-image', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page { width: 100%; height: 100%; }
-</style>

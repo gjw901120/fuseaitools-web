@@ -20,6 +20,52 @@
 
 .seo-content .info-section {
   margin: 2.5rem 0;
+  /* TOC 锚点滚动时避让 sticky 页头 + sticky TOC 条自身（scrollIntoView 生效）；
+     --seo-header-offset / --seo-toc-height 由 ToolSeoContent 运行时实测写入
+     （未登录页头含横幅约 135px、登录后变矮；TOC 桌面可换行 / 移动端单行），
+     fallback 取含横幅页头 + 单行 TOC 的估值；落点放在 TOC 下沿再留 12px 间隙 */
+  scroll-margin-top: calc(var(--seo-header-offset, 135px) + var(--seo-toc-height, 54px) + 20px);
+}
+
+/* TOC 锚点导航（高亮态由 ToolSeoContent 的 IntersectionObserver 驱动） */
+.seo-content .seo-toc {
+  position: sticky;
+  top: calc(var(--seo-header-offset, 135px) + 8px); /* 贴在实测高度的 sticky 页头下沿 */
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.875rem;
+  background: var(--flux-bg-elevated, hsl(215, 25%, 14%));
+  border: 1px solid var(--flux-border, hsl(215, 16%, 22%));
+}
+
+.seo-content .seo-toc-link {
+  padding: 0.35rem 0.85rem;
+  border-radius: 2rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--flux-muted, hsl(215, 12%, 62%));
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.seo-content .seo-toc-link:hover {
+  color: var(--flux-foreground, hsl(0, 0%, 98%));
+  border-color: hsla(173, 80%, 40%, 0.35);
+}
+
+.seo-content .seo-toc-link.active {
+  color: #fff;
+  background: var(--flux-primary-muted, hsla(173, 80%, 40%, 0.18));
+  border-color: var(--flux-primary, hsl(173, 80%, 40%));
 }
 
 .seo-content .info-section:first-child,
@@ -385,5 +431,16 @@
 
   .seo-content .model-modes-grid {
     grid-template-columns: 1fr;
+  }
+
+  .seo-content .seo-toc {
+    /* top 沿用基础规则（--seo-header-offset 运行时实测，移动端页头更矮会自动跟随） */
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .seo-content .seo-toc::-webkit-scrollbar {
+    display: none;
   }
 }

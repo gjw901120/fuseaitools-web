@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Veo3', 'Veo 3.1', 'text to video', 'Google Veo', 'DeepMind', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Video Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per video with credits.',
   priceFromApi: { modelKey: ['veo3', 'veo3_fast', 'veo3_lite'], eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

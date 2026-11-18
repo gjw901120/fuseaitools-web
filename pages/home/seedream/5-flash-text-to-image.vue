@@ -1,6 +1,6 @@
 <template>
   <HomeLayout>
-    <div class="tool-page">
+    <div class="tool-page--auto">
       <SeedreamTool />
     </div>
     <template #below-main>
@@ -22,13 +22,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Seedream 5 Flash', 'text to image', 'ByteDance', 'fast AI image', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Image Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Billed by resolution (1K/1.5K/2K) with credits.',
   priceFromApi: { modelKey: 'seedream-5-flash-text-to-image', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page { width: 100%; height: auto; overflow: visible; }
-</style>

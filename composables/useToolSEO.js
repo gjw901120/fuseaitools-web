@@ -166,12 +166,7 @@ export const useToolSEO = (toolInfo) => {
     "applicationCategory": applicationCategory || `${categoryLabels[category]}Application`,
     "operatingSystem": operatingSystem,
     "url": fullUrl,
-    "offers": offerSchema,
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.5",
-      "ratingCount": "100"
-    }
+    "offers": offerSchema
   }
   if (applicationSubCategory) {
     softwareApplicationSchema.applicationSubCategory = applicationSubCategory

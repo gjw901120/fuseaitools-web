@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Luma', 'Luma Dream Machine', 'video modification', 'AI video edit', '3D video effects', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Video Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per video modification with credits.',
   priceFromApi: { modelKey: 'Luma', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

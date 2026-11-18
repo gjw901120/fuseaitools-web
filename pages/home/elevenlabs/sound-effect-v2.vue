@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['ElevenLabs', 'Sound Effect v2', 'AI sound effects', 'SFX', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Sound Effect Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per minute with credits.',
   priceFromApi: { modelKey: 'elevenlabs_sound_effect', eligibleQuantityName: 'Credits per minute' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

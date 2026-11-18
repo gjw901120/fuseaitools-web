@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Seedance', 'Seedance v1 Pro', 'image to video', 'AI video animation', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Video Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per video with credits.',
   priceFromApi: { modelKey: 'seedance-v1-pro-image-to-video', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

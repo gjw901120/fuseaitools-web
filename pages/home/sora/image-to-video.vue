@@ -1,6 +1,6 @@
 <template>
   <HomeLayout>
-    <div class="tool-page">
+    <div class="tool-page--fill">
       <ClientOnly>
         <SoraTool />
         <template #fallback>
@@ -27,13 +27,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Sora', 'Sora 2', 'image-to-video', 'AI video generation', 'OpenAI Sora'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Video Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per video with credits.',
   priceFromApi: { modelKey: 'sora-2-image-to-video', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page { width: 100%; height: 100%; }
-</style>

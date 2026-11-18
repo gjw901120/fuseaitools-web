@@ -13,79 +13,7 @@ export default {
   },
   badge: '🧹 Sora Watermark Remover · Standalone Utility',
   faqByPath: {
-    '/home/sora/text-to-video': [
-      {
-        question: 'What is the difference between the standalone Watermark Remover and the toggle in Sora 2 workflows?',
-        answer: 'Sora 2 and Sora 2 Pro have a <strong>remove-watermark toggle</strong> built into the generation form—watermark is removed during generation. The standalone <strong>Watermark Remover</strong> is for <strong>post-processing existing files</strong> that were generated elsewhere, without the toggle, or at an earlier time.'
-      },
-      {
-        question: 'What file formats does Sora Watermark Remover accept?',
-        answer: 'It accepts <strong>JPG, PNG, and WebP</strong> (for image-based watermarks) as well as <strong>video files</strong>. No prompt, aspect ratio, duration, or frame count is needed—just upload and process.'
-      },
-      {
-        question: 'Do I need a local GPU for Sora Watermark Remover?',
-        answer: 'No—Sora Watermark Remover runs in the cloud on FuseAITools. Use any modern browser; credits are charged per successful processing.'
-      },
-      {
-        question: 'How is Sora Watermark Remover priced on FuseAITools?',
-        answer: 'Credits are shown on the Generate button before each run. Model key: <code>sora-watermark-remover</code>. New users get <strong>10 free credits</strong> on sign-up—see <a href="/pricing" class="seo-pricing-link">pricing</a> for plans and member discounts.'
-      }
-    ],
-    '/home/sora/image-to-video': [
-      {
-        question: 'What is the difference between the standalone Watermark Remover and the toggle in Sora 2 workflows?',
-        answer: 'Sora 2 and Sora 2 Pro have a <strong>remove-watermark toggle</strong> built into the generation form—watermark is removed during generation. The standalone <strong>Watermark Remover</strong> is for <strong>post-processing existing files</strong> that were generated elsewhere, without the toggle, or at an earlier time.'
-      },
-      {
-        question: 'What file formats does Sora Watermark Remover accept?',
-        answer: 'It accepts <strong>JPG, PNG, and WebP</strong> (for image-based watermarks) as well as <strong>video files</strong>. No prompt, aspect ratio, duration, or frame count is needed—just upload and process.'
-      },
-      {
-        question: 'Do I need a local GPU for Sora Watermark Remover?',
-        answer: 'No—Sora Watermark Remover runs in the cloud on FuseAITools. Use any modern browser; credits are charged per successful processing.'
-      },
-      {
-        question: 'How is Sora Watermark Remover priced on FuseAITools?',
-        answer: 'Credits are shown on the Generate button before each run. Model key: <code>sora-watermark-remover</code>. New users get <strong>10 free credits</strong> on sign-up—see <a href="/pricing" class="seo-pricing-link">pricing</a> for plans and member discounts.'
-      }
-    ],
-    '/home/sora/pro-text-to-video': [
-      {
-        question: 'What is the difference between the standalone Watermark Remover and the toggle in Sora 2 workflows?',
-        answer: 'Sora 2 and Sora 2 Pro have a <strong>remove-watermark toggle</strong> built into the generation form—watermark is removed during generation. The standalone <strong>Watermark Remover</strong> is for <strong>post-processing existing files</strong> that were generated elsewhere, without the toggle, or at an earlier time.'
-      },
-      {
-        question: 'What file formats does Sora Watermark Remover accept?',
-        answer: 'It accepts <strong>JPG, PNG, and WebP</strong> (for image-based watermarks) as well as <strong>video files</strong>. No prompt, aspect ratio, duration, or frame count is needed—just upload and process.'
-      },
-      {
-        question: 'Do I need a local GPU for Sora Watermark Remover?',
-        answer: 'No—Sora Watermark Remover runs in the cloud on FuseAITools. Use any modern browser; credits are charged per successful processing.'
-      },
-      {
-        question: 'How is Sora Watermark Remover priced on FuseAITools?',
-        answer: 'Credits are shown on the Generate button before each run. Model key: <code>sora-watermark-remover</code>. New users get <strong>10 free credits</strong> on sign-up—see <a href="/pricing" class="seo-pricing-link">pricing</a> for plans and member discounts.'
-      }
-    ],
-    '/home/sora/pro-image-to-video': [
-      {
-        question: 'What is the difference between the standalone Watermark Remover and the toggle in Sora 2 workflows?',
-        answer: 'Sora 2 and Sora 2 Pro have a <strong>remove-watermark toggle</strong> built into the generation form—watermark is removed during generation. The standalone <strong>Watermark Remover</strong> is for <strong>post-processing existing files</strong> that were generated elsewhere, without the toggle, or at an earlier time.'
-      },
-      {
-        question: 'What file formats does Sora Watermark Remover accept?',
-        answer: 'It accepts <strong>JPG, PNG, and WebP</strong> (for image-based watermarks) as well as <strong>video files</strong>. No prompt, aspect ratio, duration, or frame count is needed—just upload and process.'
-      },
-      {
-        question: 'Do I need a local GPU for Sora Watermark Remover?',
-        answer: 'No—Sora Watermark Remover runs in the cloud on FuseAITools. Use any modern browser; credits are charged per successful processing.'
-      },
-      {
-        question: 'How is Sora Watermark Remover priced on FuseAITools?',
-        answer: 'Credits are shown on the Generate button before each run. Model key: <code>sora-watermark-remover</code>. New users get <strong>10 free credits</strong> on sign-up—see <a href="/pricing" class="seo-pricing-link">pricing</a> for plans and member discounts.'
-      }
-    ],
-    '/home/sora/pro-storyboard': [
+    '/home/sora/watermark-remover': [
       {
         question: 'What is the difference between the standalone Watermark Remover and the toggle in Sora 2 workflows?',
         answer: 'Sora 2 and Sora 2 Pro have a <strong>remove-watermark toggle</strong> built into the generation form—watermark is removed during generation. The standalone <strong>Watermark Remover</strong> is for <strong>post-processing existing files</strong> that were generated elsewhere, without the toggle, or at an earlier time.'
@@ -104,6 +32,18 @@ export default {
       }
     ]
   },
+  commonFaq: [
+    {
+      question: 'How do I try the Sora Watermark Remover on FuseAITools?',
+      answer:
+        'Open the Watermark Remover page, upload your Sora-generated file, and click Generate—no prompt, aspect ratio, or frame settings needed. Credits show on the button before you submit. New users get <strong>10 free credits</strong> on sign-up.'
+    },
+    {
+      question: 'Where can I find my processed videos?',
+      answer:
+        'Results preview on the page right after processing and stay in your FuseAITools account <strong>generation history</strong>, where you can re-download any earlier output.'
+    }
+  ],
   sections: [
     {
       type: 'intro',

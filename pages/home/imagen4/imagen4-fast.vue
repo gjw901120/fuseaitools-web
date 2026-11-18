@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Imagen 4 Fast', 'Imagen4', 'Google Imagen 4', 'fast image generation', 'text to image', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Image Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per image with credits.',
   priceFromApi: { modelKey: 'imagen4-fast', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

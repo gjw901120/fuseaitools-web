@@ -13,73 +13,7 @@ export default {
   },
   badge: '🆕 GPT 4o Image · OpenAI\'s Latest · Single Unified Workflow',
   faqByPath: {
-    '/home/gpt-image/text-to-image': [
-      {
-        question: 'What is the difference between GPT 4o Image and GPT Image 1.5 / v2?',
-        answer: 'GPT 4o Image is OpenAI\'s <strong>newest model</strong> with a single unified workflow for both text-to-image and image-to-image. GPT Image 1.5 offers classic quality-tier control (medium/high) with separate T2I/I2I workflows. GPT Image v2 offers <strong>resolution control (1K/2K/4K)</strong>, <strong>6 aspect ratios</strong>, and <strong>up to 16 reference images</strong>. See the comparison table above for a full breakdown.'
-      },
-      {
-        question: 'How many reference images can I upload for GPT 4o Image?',
-        answer: 'Up to <strong>5 images</strong> (JFIF, JPEG, PNG, or WebP, max 10MB each). Unlike GPT Image v2 which supports up to 16 in the I2I workflow, GPT 4o Image keeps it simple with a 5-image limit in the unified interface.'
-      },
-      {
-        question: 'What does "Prompt Enhancement" do in GPT 4o Image?',
-        answer: 'The <strong>Prompt Enhancement</strong> toggle automatically optimizes your prompt for <strong>3D rendering and specific creative scenarios</strong>. Enable it when generating 3D-style images, detailed product visualizations, or when the model\'s default interpretation doesn\'t fully align with your vision.'
-      },
-      {
-        question: 'Do I need a local GPU for GPT 4o Image?',
-        answer: 'No—GPT 4o Image runs in the cloud on FuseAITools. Use any modern browser; credits are charged per successful generation.'
-      },
-      {
-        question: 'How is GPT 4o Image priced on FuseAITools?',
-        answer: 'Credits are shown on the Generate button before each run. Model key: <code>GPT_4o_image</code>. Credit cost may vary based on current pricing. New users get <strong>10 free credits</strong> on sign-up—see <a href="/pricing" class="seo-pricing-link">pricing</a> for plans and member discounts.'
-      }
-    ],
-    '/home/gpt-image/image-to-image': [
-      {
-        question: 'What is the difference between GPT 4o Image and GPT Image 1.5 / v2?',
-        answer: 'GPT 4o Image is OpenAI\'s <strong>newest model</strong> with a single unified workflow for both text-to-image and image-to-image. GPT Image 1.5 offers classic quality-tier control (medium/high) with separate T2I/I2I workflows. GPT Image v2 offers <strong>resolution control (1K/2K/4K)</strong>, <strong>6 aspect ratios</strong>, and <strong>up to 16 reference images</strong>. See the comparison table above for a full breakdown.'
-      },
-      {
-        question: 'How many reference images can I upload for GPT 4o Image?',
-        answer: 'Up to <strong>5 images</strong> (JFIF, JPEG, PNG, or WebP, max 10MB each). Unlike GPT Image v2 which supports up to 16 in the I2I workflow, GPT 4o Image keeps it simple with a 5-image limit in the unified interface.'
-      },
-      {
-        question: 'What does "Prompt Enhancement" do in GPT 4o Image?',
-        answer: 'The <strong>Prompt Enhancement</strong> toggle automatically optimizes your prompt for <strong>3D rendering and specific creative scenarios</strong>. Enable it when generating 3D-style images, detailed product visualizations, or when the model\'s default interpretation doesn\'t fully align with your vision.'
-      },
-      {
-        question: 'Do I need a local GPU for GPT 4o Image?',
-        answer: 'No—GPT 4o Image runs in the cloud on FuseAITools. Use any modern browser; credits are charged per successful generation.'
-      },
-      {
-        question: 'How is GPT 4o Image priced on FuseAITools?',
-        answer: 'Credits are shown on the Generate button before each run. Model key: <code>GPT_4o_image</code>. Credit cost may vary based on current pricing. New users get <strong>10 free credits</strong> on sign-up—see <a href="/pricing" class="seo-pricing-link">pricing</a> for plans and member discounts.'
-      }
-    ],
-    '/home/gpt-image/v2-text-to-image': [
-      {
-        question: 'What is the difference between GPT 4o Image and GPT Image 1.5 / v2?',
-        answer: 'GPT 4o Image is OpenAI\'s <strong>newest model</strong> with a single unified workflow for both text-to-image and image-to-image. GPT Image 1.5 offers classic quality-tier control (medium/high) with separate T2I/I2I workflows. GPT Image v2 offers <strong>resolution control (1K/2K/4K)</strong>, <strong>6 aspect ratios</strong>, and <strong>up to 16 reference images</strong>. See the comparison table above for a full breakdown.'
-      },
-      {
-        question: 'How many reference images can I upload for GPT 4o Image?',
-        answer: 'Up to <strong>5 images</strong> (JFIF, JPEG, PNG, or WebP, max 10MB each). Unlike GPT Image v2 which supports up to 16 in the I2I workflow, GPT 4o Image keeps it simple with a 5-image limit in the unified interface.'
-      },
-      {
-        question: 'What does "Prompt Enhancement" do in GPT 4o Image?',
-        answer: 'The <strong>Prompt Enhancement</strong> toggle automatically optimizes your prompt for <strong>3D rendering and specific creative scenarios</strong>. Enable it when generating 3D-style images, detailed product visualizations, or when the model\'s default interpretation doesn\'t fully align with your vision.'
-      },
-      {
-        question: 'Do I need a local GPU for GPT 4o Image?',
-        answer: 'No—GPT 4o Image runs in the cloud on FuseAITools. Use any modern browser; credits are charged per successful generation.'
-      },
-      {
-        question: 'How is GPT 4o Image priced on FuseAITools?',
-        answer: 'Credits are shown on the Generate button before each run. Model key: <code>GPT_4o_image</code>. Credit cost may vary based on current pricing. New users get <strong>10 free credits</strong> on sign-up—see <a href="/pricing" class="seo-pricing-link">pricing</a> for plans and member discounts.'
-      }
-    ],
-    '/home/gpt-image/v2-image-to-image': [
+    '/home/gpt-4o-image/generate': [
       {
         question: 'What is the difference between GPT 4o Image and GPT Image 1.5 / v2?',
         answer: 'GPT 4o Image is OpenAI\'s <strong>newest model</strong> with a single unified workflow for both text-to-image and image-to-image. GPT Image 1.5 offers classic quality-tier control (medium/high) with separate T2I/I2I workflows. GPT Image v2 offers <strong>resolution control (1K/2K/4K)</strong>, <strong>6 aspect ratios</strong>, and <strong>up to 16 reference images</strong>. See the comparison table above for a full breakdown.'
@@ -102,6 +36,18 @@ export default {
       }
     ]
   },
+  commonFaq: [
+    {
+      question: 'How do I try GPT 4o Image on FuseAITools?',
+      answer:
+        'Sign up (new users get <strong>10 free credits</strong>), open the GPT 4o Image page, write a prompt, optionally attach up to <strong>5 reference images</strong> (JPEG/PNG/WebP, max 10MB each), then click Generate—credits show on the button before each run.'
+    },
+    {
+      question: 'Where can I find my generated images?',
+      answer:
+        'Results preview on the page right after generation and stay in your FuseAITools account <strong>generation history</strong>, where you can re-download any earlier image.'
+    }
+  ],
   sections: [
     {
       type: 'intro',

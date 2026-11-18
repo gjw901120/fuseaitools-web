@@ -13,43 +13,7 @@ export default {
   },
   badge: '🎨 Flux Kontext · v1 · Generate & Edit · Pro / Max',
   faqByPath: {
-    '/home/flux-kontext/flux-2-text-to-image': [
-      {
-        question: 'What is the difference between Flux Kontext Pro and Max?',
-        answer: '<strong>Pro</strong> (<code>flux_kontext_pro</code>) balances speed and quality; <strong>Max</strong> (<code>flux_kontext_max</code>) targets higher detail. Both support generate and edit modes—credits differ per tier.'
-      },
-      {
-        question: 'Can Flux Kontext edit an uploaded image?',
-        answer: 'Yes—switch to <strong>Image Editing</strong>, upload one image (JPEG/PNG/WebP, max 10MB), and describe the change in your prompt.'
-      },
-      {
-        question: 'Which aspect ratios does Flux Kontext support?',
-        answer: '<strong>21:9, 16:9, 4:3, 1:1, 3:4, and 9:16</strong>. Output as JPEG or PNG with optional watermark ID.'
-      },
-      {
-        question: 'How is Flux Kontext priced on FuseAITools?',
-        answer: 'Fixed credits per successful image—Pro or Max tier. Credits appear on the Generate button. New users get <strong>10 free credits</strong>—see <a href="/pricing" class="seo-pricing-link">pricing</a>.'
-      }
-    ],
-    '/home/flux-kontext/flux-2-image-to-image': [
-      {
-        question: 'What is the difference between Flux Kontext Pro and Max?',
-        answer: '<strong>Pro</strong> (<code>flux_kontext_pro</code>) balances speed and quality; <strong>Max</strong> (<code>flux_kontext_max</code>) targets higher detail. Both support generate and edit modes—credits differ per tier.'
-      },
-      {
-        question: 'Can Flux Kontext edit an uploaded image?',
-        answer: 'Yes—switch to <strong>Image Editing</strong>, upload one image (JPEG/PNG/WebP, max 10MB), and describe the change in your prompt.'
-      },
-      {
-        question: 'Which aspect ratios does Flux Kontext support?',
-        answer: '<strong>21:9, 16:9, 4:3, 1:1, 3:4, and 9:16</strong>. Output as JPEG or PNG with optional watermark ID.'
-      },
-      {
-        question: 'How is Flux Kontext priced on FuseAITools?',
-        answer: 'Fixed credits per successful image—Pro or Max tier. Credits appear on the Generate button. New users get <strong>10 free credits</strong>—see <a href="/pricing" class="seo-pricing-link">pricing</a>.'
-      }
-    ],
-    '/home/flux-kontext/flux-2-pro-text-to-image': [
+    '/home/flux-kontext/generate': [
       {
         question: 'What is the difference between Flux Kontext Pro and Max?',
         answer: '<strong>Pro</strong> (<code>flux_kontext_pro</code>) balances speed and quality; <strong>Max</strong> (<code>flux_kontext_max</code>) targets higher detail. Both support generate and edit modes—credits differ per tier.'
@@ -68,6 +32,18 @@ export default {
       }
     ]
   },
+  commonFaq: [
+    {
+      question: 'Do I need a local GPU for Flux Kontext?',
+      answer:
+        'No—Flux Kontext Pro and Max run in the cloud on FuseAITools. Use any modern browser; credits are charged per successful image.'
+    },
+    {
+      question: 'How do I try Flux Kontext on FuseAITools?',
+      answer:
+        'Open the Flux Kontext page, keep <strong>Image Generation</strong> for text-to-image or switch to <strong>Image Editing</strong> and upload one image (max 10MB), write your prompt, pick Pro or Max, then click Generate—credits show on the button. New users get <strong>10 free credits</strong> on sign-up.'
+    }
+  ],
   sections: [
     {
       type: 'intro',

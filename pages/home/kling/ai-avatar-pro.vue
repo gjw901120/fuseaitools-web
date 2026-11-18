@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Kling', 'AI Avatar Pro', 'talking head', 'Kuaishou', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'AI Avatar',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per generation with credits.',
   priceFromApi: { modelKey: 'kling-ai-avatar-pro', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

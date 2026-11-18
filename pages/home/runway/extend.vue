@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Runway', 'Runway Extend', 'video extend', 'AI video continuation', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Video Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per extend with credits.',
   priceFromApi: { modelKey: 'runway_extend', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

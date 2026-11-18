@@ -6,10 +6,14 @@
       tool-icon="/tools-logo/Gemini.png"
       model-category="Gemini"
     />
+    <template #below-main>
+      <ChatGeminiSeoContent />
+    </template>
   </HomeLayout>
 </template>
 
 <script setup>
+import ChatGeminiSeoContent from '~/components/tools/ChatGeminiSeoContent.vue'
 import { useToolSEO } from '~/composables/useToolSEO'
 
 const seoConfig = useToolSEO({
@@ -20,7 +24,6 @@ const seoConfig = useToolSEO({
   keywords: ['Gemini', 'Google Gemini', 'Gemini AI', 'AI chat', 'conversational AI', 'Google AI', 'multimodal AI', 'free Gemini'],
   applicationCategory: 'ChatApplication',
   applicationSubCategory: 'AI Chat',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Credits-based pricing for Gemini chat.',
   // Chat 为 TOKEN 计费（每 100 万 token 积分），不在 /api/common/models/price 的 ONCE/RULE 输出内，只能静态登记。
   // 口径取 sql/chat-gemini-native-stream.md 全 3 个在线模型的**售价列** prompt/completion（不是 loss_prompt/loss_completion 成本列）：

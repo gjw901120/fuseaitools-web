@@ -219,8 +219,11 @@ provide('addToUsageHistory', addToUsageHistory)
 .home-page--with-below {
   height: auto;
   min-height: 100vh;
-  overflow-x: hidden;
-  overflow-y: auto;
+  /* clip 不建立滚动容器（区别于 hidden/auto）：
+     页面实际由 document 滚动，若这里创建 scrollport，
+     后代 SEO TOC 的 position:sticky / scrollIntoView 锚点都会失效 */
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .home-page--with-below .main-layout {

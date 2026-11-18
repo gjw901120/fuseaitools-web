@@ -6,10 +6,14 @@
       tool-icon="/tools-logo/Kimi.svg"
       model-category="Kimi"
     />
+    <template #below-main>
+      <ChatKimiSeoContent />
+    </template>
   </HomeLayout>
 </template>
 
 <script setup>
+import ChatKimiSeoContent from '~/components/tools/ChatKimiSeoContent.vue'
 import { useToolSEO } from '~/composables/useToolSEO'
 
 const seoConfig = useToolSEO({
@@ -20,7 +24,6 @@ const seoConfig = useToolSEO({
   keywords: ['Kimi', 'Kimi AI', 'Moonshot AI', 'Kimi k3', 'AI chat', 'long context AI', 'AI assistant', 'free Kimi'],
   applicationCategory: 'ChatApplication',
   applicationSubCategory: 'AI Chat',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Credits-based pricing for Kimi chat.',
   // Chat 为 TOKEN 计费（每 100 万 token 积分），不在 /api/common/models/price 的 ONCE/RULE 输出内，只能静态登记。
   // 口径取 sql/chat-kimi.md 的**售价列** prompt/completion（不是 loss_* 成本列 247/1235）：当前通道仅 kimi-k3 在线，741 / 3705

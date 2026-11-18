@@ -67,21 +67,30 @@ export default defineEventHandler(async (event) => {
 
 > 以下所有修改点均在 `<script setup>` 中，按代码位置从上到下排列。
 
-### 2.1 modeList — 新增模式条目
+### 2.1 tab 定义 — 新增模式条目（modeList + modeTabToPath）
+
+**已迁到单一 tab 源的工具**（Kling / Imagen4 / Ideogram，组件内用 `createToolTabs`）：只需在
+`{TOOL}_TABS` 数组追加**一行**，路由映射与反查自动派生（约定路由 = `前缀/{id}`，不符合约定时显式传 `path`）：
 
 ```js
-// 在 modeList 数组末尾（或合适位置）追加
-{ id: '{modelId}', label: '{modelLabel}', icon: '{modelIcon}' }
+// const {TOOL}_TABS = [ /* ... */ ]
+{ id: '{modelId}', label: '{modelLabel}', icon: '{modelIcon}' }   // 路由自动为 {prefix}/{modelId}
 ```
 
-### 2.2 modeTabToPath — 路由映射
+**尚未迁移的工具**（其余多 tab 组件）：仍是两套平行结构，两处必须同改、保持一致（改完后建议顺手迁到 `createToolTabs`）：
 
 ```js
+// ① modeList 数组末尾（或合适位置）追加
+{ id: '{modelId}', label: '{modelLabel}', icon: '{modelIcon}' }
+// ② modeTabToPath 同步登记
 const modeTabToPath = {
   // ...existing entries
   '{modelId}': '{pageRoute}'
 }
 ```
+
+> ⚠️ 无论哪种形态，新路由必须同步 `constants/routeToToolMap.js`；`scripts/check-route-registry.mjs`
+> 会交叉比对三套映射与 `pages/home/**`（已支持解析 `createToolTabs` 派生路径），漏登记直接阻断构建。
 
 ### 2.3 seedancePriceModelKeyMap — 价格模型映射
 
@@ -181,6 +190,10 @@ watch(mode, (m) => {
 
 ## 3. 页面文件（pages/home/seedance/{pageFile}）
 
+> 壳层样式已外提到全局 `assets/css/tool-page.css`（三变体：`.tool-page` 主流 flex 拉伸 / `.tool-page--auto` / `.tool-page--fill`），
+> 页面模板**不再写内联 `<style>` 块**，新页默认用 `class="tool-page"`（与同类已有页保持一致）。
+> `offers: { price: '0', priceCurrency: 'USD' }` 是 `useToolSEO` 的默认值，无需重复传。
+
 ```vue
 <template>
   <HomeLayout>
@@ -207,24 +220,11 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['{modelLabel}', 'multimodal video', 'lightweight AI video', 'first last frame', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Video Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per video with credits.',
   priceFromApi: { modelKey: '{priceModelKey}', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>
 ```
 
 ---
@@ -248,25 +248,39 @@ useHead(seoConfig)
 | **Technical Specs** | SEO 技术规格 | 参数表格（Prompt / References / Duration / Resolution） |
 | **升级提示** | 内链 + 转化 | pricing-tip + 同组高配模型链接 |
 
-### 4.2 FAQ JSON-LD Schema
+### 4.2 FAQ（data 层 `faqByPath` 路由键登记 + JSON-LD）
+
+FAQ 内容写在 `data/seo/{tool}.js`，渲染器 `ToolSeoContent.vue` 按当前路由取 `faqByPath[currentPath]` 拼上 `commonFaq`，再经 `useToolSeoFaqSchema(faqItems)` 注入 FAQPage JSON-LD；两者皆空时整个 FAQ 区块不渲染。
 
 ```js
-const workflowFaq = [
-  { question: '...', answer: '...' },
-  // 至少 3-4 个模型专属 FAQ
-]
-const commonFaq = [
+// data/seo/{tool}.js
+faqByPath: {
+  '/home/{tool}/{page}': [
+    { question: '...', answer: '...' }, // 2-4 条模型专属问题
+  ],
+},
+commonFaq: [
   { question: 'Do I need a local GPU for ...?', answer: '...' },
-  { question: 'How do I try ... on FuseAITools?', answer: '...' }
-]
-const faqItems = computed(() => [...workflowFaq, ...commonFaq])
-useToolSeoFaqSchema(faqItems)  // ← 必须调用，注入 JSON-LD
+  { question: 'How do I try ... on FuseAITools?', answer: '...' },
+],
 ```
+
+**commonFaq 全量兑底（硬约定，2026-11 起）**：每个 `data/seo/*.js` 都必须带 `commonFaq`（通用 2 条：GPU/安装、how-to-try 或 pricing），保证即使 `faqByPath` 某路由漏登记页面仍有可见 FAQ 与 JSON-LD；同文件内 commonFaq 问句不得与 `faqByPath` 专属问句重复（合并后同页展示，重复即同页两条相同问题）。现存 59 个数据文件已全部达标（2026-11 补齐最后 7 个：flux-kontext-v1 / gpt4o-image / kling30-omni-transformation / luma / qwen-zimage / sora-watermark / wan30-video）。
+
+**键登记规则（闸门强制）**：`introByPath` / `definitionByPath` / `faqByPath` 三族的键集合必须**等于**挂载该 SEO 组件的路由集合——
+
+- 键指向不存在的页 / 指向挂了其它 SEO 组件的页 = 死键（复制兄弟页模板遗留，本页 FAQ 空渲染 + JSON-LD 为空）；
+- 挂载路由漏登记 = 静默降级为空 FAQ，同样不报错。
+
+新增路由时必须在对应 `data/seo/{tool}.js` 把三族**同步补齐**；`node scripts/check-route-registry.mjs` 的 `[seoByPath]` 节会双向拦截。历史缺陷（wan30-video / kling30-omni-transformation / qwen-zimage / sora-watermark / gpt4o-image / flux-kontext-v1 / seedance v2-mini / v2-5 共 8 文件 10 处漂移）已于 2026-11 归位。
 
 ### 4.3 路由滚动监听
 
+写在数据文件里（渲染器 `ToolSeoContent.vue` 统一调 `watchRouteScroll`，组件内不再手写）：
+
 ```js
-watchRouteScroll((path) => path === '{pageRoute}' || path === '{pageRoute}/')
+// data/seo/{tool}.js
+watchPathIncludes: '{pathFragment}'   // 如 'v3-0-video'，命中则回顶/滚动
 ```
 
 ### 4.4 样式
@@ -376,7 +390,8 @@ watchRouteScroll((path) => path === '{pageRoute}' || path === '{pageRoute}/')
 
 工具页预览/配置标题、弹窗标题一律使用 class `panel-title`，**不再**新增 `video-header`/`image-header`/`result-header`/`results-header` 等散落命名。
 
-- 新工具页的左右面板直接用壳组件 `ToolResultPanel.vue` / `ToolConfigPanel.vue`（已内置 `panel-title` + `actions` 插槽，flux 令牌化外观），**不要**再复制粘贴数百行 scoped 样式。
+- 新工具页的左右面板统一使用 `config-panel` / `result-panel` 类名（与全站 25+ 现有工具组件一致，外观已由 `assets/css/flux-theme.css`、`flux-tool-form-overrides.css`、`flux-tool-responsive.css` 全局接管），**不要**再复制粘贴数百行 scoped 样式。
+- 曾经提供过壳组件 `ToolConfigPanel.vue` / `ToolResultPanel.vue`（`components/tools/common/`，用 `tool-config-panel`/`tool-result-panel` 类名），但全站从未实际接入，与上述真实约定类名不同、也不受 flux 全局样式覆盖，属于孤立死代码，已于 P3 删除；不要再引用该组件名。
 - `flux-theme.css` 对标题的覆盖已收敛为 `.home-layout--flux .panel-title, .home-layout--flux .section-label`，无需再枚举旧命名。
 
 ## 6.5 z-index：只用 `:root` 刻度，禁止随手写数值
@@ -420,7 +435,7 @@ watchRouteScroll((path) => path === '{pageRoute}' || path === '{pageRoute}/')
 
 同工具的新 tab 一般**不需要**动 `routeRules`（旧路由 301 表）和 `constants/footerNav.js`；父页 `/home/{tool}` 也无需重复加（通常已在册）。但**新增工具（新父页）必须加 `components/ImageGallery.vue` 的对应分类行**；`constants/footerNav.js` 是精选清单（不含 Midjourney、GPT 4o Image），按运营判断取舍、脚本不强制。
 
-自检脚本（列出所有 `pages/home/**.vue` 路由与三张登记表的差集，并双向校验首页画廊入口）：
+自检脚本（列出所有 `pages/home/**.vue` 路由与三张登记表的差集，双向校验首页画廊入口，并双向校验 `data/seo/*.js` 的 `introByPath` / `definitionByPath` / `faqByPath` 路由键 ↔ 挂载页一致性）：
 
 ```bash
 node scripts/check-route-registry.mjs
@@ -431,6 +446,17 @@ node scripts/check-route-registry.mjs
 - 孤儿旧别名页——`/home/gpt-image/generate`、`/home/ideogram/generate`（全站无入链，故意不进 sitemap）
 
 chat 工具页（`/home/{gpt,deepseek,claude,gemini,grok-chat,kimi}/generate`）已于 2026-10 全部补齐三张表（含 `TOOL_PARENT_LABEL_BY_SLUG` 的 chat 段），**不再属于例外**；新增 chat 通道时按同一口径登记。另需注意：chat 为 TOKEN 计费，不进 `/api/common/models/price`，页面 `priceSpecification` 必须按 `docs/PRICING_MAPPING.md` 「### 22. Chat 通道」的区间手算。
+
+## 6.8 结构封存清单（⚠️ 暂时保持现状，不动）
+
+以下两个工具页族的**结构**（页面组织、SEO 内容组件形态、目录布局）暂时封存，新增模型时不要以其为模板扩散，也不要做结构性重构：
+
+| 范围 | 现状 | 封存含义 |
+|---|---|---|
+| **Sora**（`pages/home/sora/**` 六页 + `data/seo/sora-pro.js` / `sora-v2.js` / `sora-watermark.js`） | 六页各自挂 SEO 内容组件，数据文件为旧形态 | 不重构页面与组件组织、不迁移形态；仅允许数据内容层面的修正（2026-11 的 `sora-watermark.js` faqByPath 死键归位属数据修复，不算结构变动） |
+| **Midjourney**（`pages/home/midjourney/{imagine,upscale,vary}.vue`） | 三页维持 head-only（无可见 SEO 内容组件、无 `data/seo` 数据文件） | 不补 SEO 内容组件、不建数据文件；FAQ 空档为已知封存状态，非待修缺陷 |
+
+> 解封时机另行评估；在此之前 `[seoByPath]` 闸门对 sora 数据文件照常生效（键≠挂载页仍会报错），对 midjourney 无约束（没有数据文件可查）。
 
 ---
 
@@ -452,9 +478,9 @@ chat 工具页（`/home/{gpt,deepseek,claude,gemini,grok-chat,kimi}/generate`）
 | 12 | watch(mode) 默认值 | `{ParentTool}.vue` |
 | 13 | fillFormFromOriginalData 覆盖新字段（如有） | `{ParentTool}.vue` |
 | 14 | 页面文件创建（含 useToolSEOAsync） | `pages/.../{pageFile}` |
-| 15 | SEO 内容组件创建（含全部区块） | `components/tools/{SeoComponent}.vue` |
-| 16 | FAQ JSON-LD Schema 注入 | `{SeoComponent}.vue` |
-| 17 | watchRouteScroll 路由监听 | `{SeoComponent}.vue` |
+| 15 | SEO 内容数据文件 + 薄壳组件创建（含全部区块） | `data/seo/{tool}.js` + `components/tools/{SeoComponent}.vue` |
+| 16 | `introByPath` / `definitionByPath` / `faqByPath` 三族键 = 本页路由（`[seoByPath]` 闸门强制） | `data/seo/{tool}.js` |
+| 17 | 路由滚动监听（`watchPathIncludes`，由 ToolSeoContent 渲染器统一实现） | `data/seo/{tool}.js` |
 | 18 | toolOverviews.js intro 更新 | `data/toolOverviews.js` |
 | 19 | toolOverviews.js features 新增 | `data/toolOverviews.js` |
 | 20 | toolOverviews.js Core capabilities 新增 | `data/toolOverviews.js` |
@@ -465,7 +491,7 @@ chat 工具页（`/home/{gpt,deepseek,claude,gemini,grok-chat,kimi}/generate`）
 | 23c | scoped CSS 无硬编码色值，全部使用 flux 令牌 | `{ParentTool}.vue` / 新建页面 |
 | 23d | 弹窗一律用 `BaseModal`，标题用 `panel-title` | 含弹窗的组件 |
 | 23e | z-index 只取 `:root` 刻度（`--z-*`），无硬编码数值 | 含层级样式的组件 |
-| 23f | 工具面板优先用 `ToolResultPanel` / `ToolConfigPanel` 壳 | `{ParentTool}.vue` |
+| 23f | 工具面板统一用 `config-panel` / `result-panel` 类名（外观由 flux 全局 CSS 接管，无需壳组件） | `{ParentTool}.vue` |
 | 23g | sitemap 新增各新页面 `loc` 条目 | `server/routes/sitemap.xml.js` |
 | 23h | 面包屑短标签新增各新页面路由 | `utils/toolBreadcrumbs.js` |
 | 23i | prerender 清单新增各新页面路由（父页缺失时一并补） | `nuxt.config.js` |

@@ -13,7 +13,7 @@ export default {
   },
   badge: '🎬 Wan 3.0 · One Entry, Five Input Modes · 2–30s · Per-Second Pricing',
   faqByPath: {
-    '/home/wan/v2-7-text-to-video': [
+    '/home/wan/v3-0-video': [
       {
         question: 'How many reference media can Wan 3.0 accept?',
         answer: 'In <strong>Reference</strong> mode you can pass up to <strong>10 images</strong>, <strong>5 videos</strong> (each 1–15s, total ≤ 15s), and <strong>5 audio clips</strong>. Reference them in the prompt as <strong>Image1 / Video1 / Audio1</strong>. Total input video duration plus your chosen output duration must stay ≤ <strong>30 seconds</strong>.'
@@ -35,29 +35,37 @@ export default {
         answer: 'No—Wan 3.0 runs in the cloud. Open the <strong>Wan 3.0</strong> tab, choose an input mode, and generate. New users get <strong>10 free credits</strong> on sign-up—see <a href="/pricing" class="seo-pricing-link">pricing</a> for top-ups.'
       }
     ],
-    '/home/wan/2-7-image-pro': [
+    '/home/wan/v3-0-video-prime': [
       {
-        question: 'How many reference media can Wan 3.0 accept?',
-        answer: 'In <strong>Reference</strong> mode you can pass up to <strong>10 images</strong>, <strong>5 videos</strong> (each 1–15s, total ≤ 15s), and <strong>5 audio clips</strong>. Reference them in the prompt as <strong>Image1 / Video1 / Audio1</strong>. Total input video duration plus your chosen output duration must stay ≤ <strong>30 seconds</strong>.'
+        question: 'What is the difference between Wan 3.0 Prime and Wan 3.0?',
+        answer: 'Prime (<code>wan-3-0-video-prime</code>) is the <strong>high-speed tier</strong> of the same contract: identical five input modes (Text / First-Last Frame / Reference / File / Link), the same <strong>2–30s</strong> duration and <strong>480p/720p/1080p</strong> output envelope—only the generation lane and per-second rate differ.'
       },
       {
-        question: 'Can I combine first/last frame with references or files?',
-        answer: 'No—<strong>first/last frame</strong>, <strong>reference</strong>, <strong>file</strong>, and <strong>link</strong> inputs are mutually exclusive. <strong>last_frame_url</strong> also requires a <strong>first_frame_url</strong>. Pick one input mode per generation.'
+        question: 'When should I pick Wan 3.0 Prime?',
+        answer: 'Choose Prime when you iterate fast—draft passes, client previews, high-volume short shoots—because it returns clips quicker on the same prompt. Switch back to <strong>Wan 3.0</strong> when final-pass quality is the priority and turnaround time is flexible.'
       },
       {
-        question: 'What resolutions and aspect ratios does Wan 3.0 support?',
-        answer: 'Resolution is <strong>480p, 720p, or 1080p</strong> (default 1080p). Aspect ratio can be <strong>adaptive</strong> (auto from inputs, default) or fixed <strong>16:9, 4:3, 1:1, 3:4, 9:16</strong>.'
+        question: 'Do reference limits change on Wan 3.0 Prime?',
+        answer: 'No—Reference mode still accepts up to <strong>10 images</strong>, <strong>5 videos</strong> (each 1–15s, total ≤ 15s), and <strong>5 audio clips</strong>, cited as <strong>Image1 / Video1 / Audio1</strong>, with input-video total + output duration ≤ <strong>30 seconds</strong>.'
       },
       {
-        question: 'How is Wan 3.0 priced on FuseAITools?',
-        answer: 'Credits are billed <strong>per second × resolution</strong>. The form shows the estimate before you generate: it takes the per-second rate for your chosen resolution and multiplies by the duration in seconds.'
-      },
-      {
-        question: 'Do I need a local GPU, and how do I start?',
-        answer: 'No—Wan 3.0 runs in the cloud. Open the <strong>Wan 3.0</strong> tab, choose an input mode, and generate. New users get <strong>10 free credits</strong> on sign-up—see <a href="/pricing" class="seo-pricing-link">pricing</a> for top-ups.'
+        question: 'How is Wan 3.0 Prime priced on FuseAITools?',
+        answer: 'Same model as Wan 3.0: credits are billed <strong>per second × resolution</strong>, but against the Prime rate card. The form shows the exact estimate for your duration and resolution before you generate. New users get <strong>10 free credits</strong> on sign-up—see <a href="/pricing" class="seo-pricing-link">pricing</a> for top-ups.'
       }
     ]
   },
+  commonFaq: [
+    {
+      question: 'Where can I find my generated videos?',
+      answer:
+        'Results preview on the page right after generation and stay in your FuseAITools account <strong>generation history</strong>, where you can re-download any earlier render.'
+    },
+    {
+      question: 'Can I use Wan 3.0 and Wan 3.0 Prime from the same account?',
+      answer:
+        'Yes—your credit balance is account-wide, so the same credits work on both the Wan 3.0 and Wan 3.0 Prime pages. Only the rate card differs: Prime bills the same per-second × resolution formula against a higher tier.'
+    }
+  ],
   sections: [
     {
       type: 'intro',

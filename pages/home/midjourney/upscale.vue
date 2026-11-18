@@ -1,6 +1,6 @@
 <template>
   <HomeLayout>
-    <div class="tool-page">
+    <div class="tool-page--fill">
       <MidjourneyTool />
     </div>
   </HomeLayout>
@@ -18,13 +18,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Midjourney', 'Upscale', 'AI image', 'image upscale'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Image Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per upscale with credits.',
   priceFromApi: { modelKey: 'midjourney_upscale', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page { width: 100%; height: 100%; }
-</style>

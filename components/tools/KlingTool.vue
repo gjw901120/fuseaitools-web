@@ -676,6 +676,7 @@ import { useToast } from '../../composables/useToast'
 import { useApi } from '../../composables/useApi'
 import { useRecordPolling } from '../../composables/useRecordPolling'
 import { useModelPrice } from '~/composables/useModelPrice'
+import { createToolTabs } from '~/composables/useToolTabs'
 
 const router = useRouter()
 const route = useRoute()
@@ -686,7 +687,9 @@ const { fetchPrices, getPrice, formatCredits, discount } = useModelPrice()
 const batchUploadUrl = useBatchUploadUrl()
 const { getUrlsForFiles } = useFileUploadUrlCache()
 
-const modeList = [
+// tab 单一数据源：id/label/icon 一次声明，modeTabToPath / pathToMode 由路由约定 /home/kling/{id} 自动派生
+// （历史上 modeList 与 modeTabToPath 是两套平行结构，加 tab 极易漏登记造成漂移，详见 useToolTabs）
+const KLING_TABS = [
   { id: 'v2-5-turbo-image-to-video-pro', label: 'v2.5 Turbo I2V Pro', icon: 'fas fa-image' },
   { id: 'v2-5-turbo-text-to-video-pro', label: 'v2.5 Turbo T2V Pro', icon: 'fas fa-keyboard' },
   { id: 'v3-turbo-text-to-video', label: 'V3 Turbo T2V', icon: 'fas fa-bolt' },
@@ -705,28 +708,7 @@ const modeList = [
   { id: '4-0-flash-keyframe-to-video', label: '4.0 Flash Keyframe', icon: 'fas fa-bolt' },
   { id: '4-0-flash-reference-to-video', label: '4.0 Flash Reference', icon: 'fas fa-layer-group' }
 ]
-
-const modeTabToPath = {
-  'v2-5-turbo-image-to-video-pro': '/home/kling/v2-5-turbo-image-to-video-pro',
-  'v2-5-turbo-text-to-video-pro': '/home/kling/v2-5-turbo-text-to-video-pro',
-  'v3-turbo-text-to-video': '/home/kling/v3-turbo-text-to-video',
-  'v3-turbo-image-to-video': '/home/kling/v3-turbo-image-to-video',
-  'v2-6-text-to-video': '/home/kling/v2-6-text-to-video',
-  'v2-6-image-to-video': '/home/kling/v2-6-image-to-video',
-  'v2-6-motion-control': '/home/kling/v2-6-motion-control',
-  'v3-0-motion-control': '/home/kling/v3-0-motion-control',
-  'ai-avatar-standard': '/home/kling/ai-avatar-standard',
-  'ai-avatar-pro': '/home/kling/ai-avatar-pro',
-  'v3-0-video': '/home/kling/v3-0-video',
-  '3-0-omni-text-to-video': '/home/kling/3-0-omni-text-to-video',
-  '3-0-omni-image-to-video': '/home/kling/3-0-omni-image-to-video',
-  '3-0-omni-reference-to-video': '/home/kling/3-0-omni-reference-to-video',
-  '3-0-omni-transformation': '/home/kling/3-0-omni-transformation',
-  '4-0-flash-keyframe-to-video': '/home/kling/4-0-flash-keyframe-to-video',
-  '4-0-flash-reference-to-video': '/home/kling/4-0-flash-reference-to-video'
-}
-const pathToMode = {}
-Object.keys(modeTabToPath).forEach(k => { pathToMode[modeTabToPath[k]] = k })
+const { modeList, tabToPath: modeTabToPath, pathToTab: pathToMode } = createToolTabs(KLING_TABS, '/home/kling')
 
 const mode = ref('v2-5-turbo-image-to-video-pro')
 function goToTab(m) {

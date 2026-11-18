@@ -236,7 +236,7 @@ Try [Kling 2.6 →](/home/kling/v2-6-text-to-video) for optional audio on T2V/I2
 **子页额外（AEO）**：
 
 3. **`FAQPage`** — 在 `*SeoContent.vue` 中调用 `useToolSeoFaqSchema(faqItems)`，与 FAQ 折叠列表同源  
-4. **`aggregateRating`** — 全站 `useToolSEO.js` 仍有占位评分；**新内容禁止**在正文写与之矛盾的评分；后续应统一移除或改为真实数据
+4. ~~**`aggregateRating`**~~ — 已移除（2026-11）：`useToolSEO.js` 的占位评分（4.5/100）无真实评价数据支撑，不符合 Google 结构化数据政策；`SoftwareApplication` 不再输出该字段。若将来接入真实评分体系，须与页面可见内容同源后再恢复
 
 ### 4.6 Sitemap
 
@@ -246,8 +246,9 @@ Try [Kling 2.6 →](/home/kling/v2-6-text-to-video) for optional audio on T2V/I2
 ### 4.7 llms.txt（GEO 站点索引）
 
 - 路径：`public/llms.txt` → `https://fuseaitools.com/llms.txt`  
-- Wan 区块：`## Video — Wan 2.6 & 2.7`，含 Overview + 7 视频 + 2 图像链接  
-- 维护规则：新增工作流时追加一行；URL 与 canonical 一致；不写 `/api/` 或需登录 URL
+- 覆盖口径（2026-11 全量补齐）：与 sitemap 实际输出对齐——全部 `/home` 父页+功能页（含 Wan 3.0、Kling 4.0、PixVerse、Vidu、Gemini Omni、OmniHuman、Grok 全家族、Seedream 5 Pro/Flash/5.5、Qwen v2.1/v3、Suno/ElevenLabs 子页等）；**例外**：Midjourney 四页（`MIDJOURNEY_ENABLED=false`，运行时 sitemap 同样过滤，见封存清单）、两个孤儿旧别名页（`/home/gpt-image/generate`、`/home/ideogram/generate`）  
+- Wan 区块：`## Video — Wan 2.6, 2.7 & 3.0`，含 Overview + 7 视频 + 2 图像 + 3.0/3.0 Prime 链接  
+- 维护规则：新增工作流时追加一行（URL 与 canonical 一致，不写 `/api/` 或需登录 URL）；每轮新增后用「pages/home ↔ sitemap ↔ llms.txt 三向差集」对账（解析 `server/routes/sitemap.xml.js` 的 staticPages 与 `public/llms.txt` 的链接集合比对，预期差集只有上述两类例外）
 
 ---
 
@@ -274,7 +275,11 @@ Try [Kling 2.6 →](/home/kling/v2-6-text-to-video) for optional audio on T2V/I2
 | 问法 | `How does Wan 2.6 video-to-video differ from Wan 2.7 R2V?`（无 `1.` 编号） |
 | 数量 | 4 条左右：2 专属 + 2 通用（GPU、credits、pricing） |
 | 答案 | 首句 Yes/No 或结论 + `<strong>` 数字 |
-| JSON-LD | `useToolSeoFaqSchema(computed(() => [...workflowFaqs, ...commonFaq]))` |
+| JSON-LD | 渲染器 `ToolSeoContent.vue` 统一取 `faqByPath[currentPath] + commonFaq` 后调 `useToolSeoFaqSchema(faqItems)`；两者皆空时 FAQ 区块不渲染 |
+
+**路由键登记硬规则**：`data/seo/*.js` 里 `faqByPath` / `introByPath` / `definitionByPath` 的键集合必须等于挂载该 SEO 组件的路由集合（复制兄弟页模板时须换键归位），由 `scripts/check-route-registry.mjs` 的 `[seoByPath]` 节双向拦截。历史 8 文件 10 处死键已于 2026-11 修正。
+
+> 封存注记：Sora 数据文件维持旧形态（仅允许内容修正，不动结构）；Midjourney 三页（imagine/upscale/vary）维持 head-only，不补 FAQ 与可见 SEO 内容，见 `docs/NEW_MODEL_CHECKLIST.md` §6.8。
 
 ### 5.4 对比表 & 能力简表
 
@@ -361,6 +366,18 @@ Definition → Capability table → FAQ → vs table → Workflow grid（Wan 均
 - 仅使用 `assets/css/tool-seo-content.css`  
 - 不要为 Wan 单独做橙/蓝品牌色主题
 
+### 7.4 TOC 目录导航与 scrollspy（ToolSeoContent 内置，2026-11 起）
+
+`ToolSeoContent.vue` 自动从 `sections` 推导页内目录（`.seo-toc`），渲染在 badge 之后、段落之前；**数据文件无需任何配置**，59 个挂载页（含 chat 六页）自动生效。
+
+- **推导规则**（与模板各段 `v-if` 严格镜像）：锚点键复用各段 `h2` 的现有 id（intro → `workflow-intro-heading`，definition → `definition-heading`，其余 → `section.id`，无 id / 无 title 的段跳过）；intro/definition 无内容、faq 无条目时不进 TOC；标题自动剥离开头 emoji
+- **门槛**：可展示段落 ≥3 才渲染 TOC
+- **高亮**：`IntersectionObserver`（`rootMargin: '-{页头实测高度+TOC实测高度+20}px 0px -60% 0px'`，仅 TOC 下沿到视口 40% 视为当前区，被 TOC 遮住的段不算可见）取 DOM 顺序最靠前的可见段；点击锚点平滑滚动（`scrollIntoView` + `.info-section { scroll-margin-top: calc(var(--seo-header-offset) + var(--seo-toc-height) + 20px) }` 同时避让 sticky 页头与 sticky TOC 条自身），600ms 加锁防滚途抖动；路由切换时重置 `activeTocId`（section id 跨数据文件共享，防陈旧高亮）
+- **偏移动态测量**：sticky 页头（`.app-header`）含未登录顶部横幅（≈135px、随登录态变化），sticky TOC 条桌面可换行 / 移动端单行，两者都非常量；`ToolSeoContent` 用同一个 `ResizeObserver` 盯页头与 TOC，mount / 路由切换 / 高度变化时实测写入 `--seo-header-offset` / `--seo-toc-height`，TOC 的 `sticky top`、`scroll-margin-top` 与 IO `rootMargin` 共用，不可硬编码
+- **不改 URL**：TOC 用 `button`，不写 `location.hash`，与 §7.2 「跨版本链接不用 `#锚点`」约定一致；与侧边栏/面包屑/tab 等**路由驱动高亮完全隔离**（独立 `.seo-toc-*` 类名）
+- **预留位**：`toc: false` 可在数据层显式关闭（目前无文件使用；sora / midjourney 封存文件不因此改动）
+- 样式在 `tool-seo-content.css`（桌面 sticky 于页头下沿；≤768px 横向滑动 chip 条）
+
 ---
 
 ## 8. 全站商业文案常量
@@ -399,7 +416,7 @@ Definition → Capability table → FAQ → vs table → Workflow grid（Wan 均
 - `components/tools/Wan27ImageSeoContent.vue` — 2.7 图像两页  
 - `composables/useToolSeoFaqSchema.js` — FAQ JSON-LD  
 - `composables/useToolSeoPageScroll.js` — 回顶与路由滚动  
-- `public/llms.txt` — `## Video — Wan 2.6 & 2.7`
+- `public/llms.txt` — `## Video — Wan 2.6, 2.7 & 3.0`
 
 **Wan image ↔ video 互链**：`Wan27ImageSeoContent` 链到 2.7/2.6 视频；`Wan26/27VideoSeoContent` 链到 2.7 Image / Image Pro；`WanTool.vue` 按 image/video 模式切换简介。
 
@@ -469,7 +486,7 @@ wan: {
 
 **待全站处理（非 Wan 独有）**
 
-- [ ] `useToolSEO.js` 中 `aggregateRating` 移除或改为真实数据  
+- [x] `useToolSEO.js` 中 `aggregateRating` 已移除（2026-11，占位评分不再输出）  
 - [x] 图像 2 页已补 `Wan27ImageSeoContent` + 与视频页互链  
 
 ---

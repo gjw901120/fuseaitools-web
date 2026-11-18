@@ -22,6 +22,10 @@ FuseAITools integrates third-party and in-house models (GPT, Claude, Wan, HappyH
 - [Gemini Generate](https://www.fuseaitools.com/home/gemini/generate): Gemini chat workspace.
 - [DeepSeek](https://www.fuseaitools.com/home/deepseek): DeepSeek overview.
 - [DeepSeek Generate](https://www.fuseaitools.com/home/deepseek/generate): DeepSeek chat workspace.
+- [Grok Chat](https://www.fuseaitools.com/home/grok-chat): xAI Grok conversational models overview—real-time context, direct answers, science and coding reasoning.
+- [Grok Chat Generate](https://www.fuseaitools.com/home/grok-chat/generate): Grok 4 chat workspace on the OpenAI Responses protocol with switchable deep thinking and document/image input.
+- [Kimi](https://www.fuseaitools.com/home/kimi): Moonshot AI long-context reasoning models overview.
+- [Kimi Generate](https://www.fuseaitools.com/home/kimi/generate): Kimi k3 chat workspace with streamed thinking content for inspecting how an answer was reached.
 
 ## Image
 
@@ -32,16 +36,49 @@ FuseAITools integrates third-party and in-house models (GPT, Claude, Wan, HappyH
 - [GPT Image 1.5 Image to Image](https://www.fuseaitools.com/home/gpt-image/image-to-image): Classic I2I—edit 1 reference image with prompt, quality control.
 - [GPT Image v2 Text to Image](https://www.fuseaitools.com/home/gpt-image/v2-text-to-image): Modern T2I—prompt ≤20000 chars, 6 aspect ratios, 1K/2K/4K resolution.
 - [GPT Image v2 Image to Image](https://www.fuseaitools.com/home/gpt-image/v2-image-to-image): Modern I2I—up to 16 reference images, resolution tiers, 6 aspect ratios.
+- [GPT Image 2.5 Flare Text to Image](https://www.fuseaitools.com/home/gpt-image/v2-5-flare-text-to-image): Flare-tier T2I—prompts up to 20000 chars, 13 aspect ratios, 1K/2K/4K tiers, optional background control at 1K.
+- [GPT Image 2.5 Flare Image to Image](https://www.fuseaitools.com/home/gpt-image/v2-5-flare-image-to-image): Flare-tier editing—up to 16 reference images, 13 aspect ratios, 1K/2K/4K resolution tiers.
+- [GPT Image 2.5 Sunburst Text to Image](https://www.fuseaitools.com/home/gpt-image/v2-5-sunburst-text-to-image): Sunburst-tier T2I—prompts up to 20000 chars, 13 aspect ratios, 1K/2K/4K tiers.
+- [GPT Image 2.5 Sunburst Image to Image](https://www.fuseaitools.com/home/gpt-image/v2-5-sunburst-image-to-image): Sunburst-tier editing—up to 16 reference images, 13 aspect ratios, 1K/2K/4K resolution tiers.
 - [Ideogram](https://www.fuseaitools.com/home/ideogram): Ideogram image tools overview.
+- [Ideogram V3 Text to Image](https://www.fuseaitools.com/home/ideogram/v3-text-to-image): TURBO/BALANCED/QUALITY speed tiers, MagicPrompt, six aspect ratios, negative prompts.
+- [Ideogram V3 Image Edit](https://www.fuseaitools.com/home/ideogram/v3-edit): Mask-based image edit—upload image + mask, inpaint with prompt.
+- [Ideogram V3 Remix](https://www.fuseaitools.com/home/ideogram/v3-remix): Source image + prompt, strength 0.01–1, 1–4 outputs, style control.
+- [Ideogram V3 Reframe](https://www.fuseaitools.com/home/ideogram/v3-reframe): New square, portrait, or landscape aspect ratios from one image, 1–4 outputs.
+- [Ideogram Character](https://www.fuseaitools.com/home/ideogram/character): Reference-driven identity placement in new scenes, REALISTIC/FICTION styles, 1–4 outputs.
+- [Ideogram Character Edit](https://www.fuseaitools.com/home/ideogram/character-edit): Image + mask + character reference—identity-preserving inpaint.
+- [Ideogram Character Remix](https://www.fuseaitools.com/home/ideogram/character-remix): Character reference remix with strength control, 1–4 outputs, negative prompt.
+- [Imagen 4 Overview](https://www.fuseaitools.com/home/imagen4): Google Imagen 4 text-to-image—Generate, Fast (1–4 images), and Ultra tiers; 10 free credits on sign-up.
+- [Imagen 4 Generate](https://www.fuseaitools.com/home/imagen4/imagen4-generate): Balanced text-to-image—prompt up to 5000 chars, five aspect ratios, optional negative prompt and seed string.
+- [Imagen 4 Fast](https://www.fuseaitools.com/home/imagen4/imagen4-fast): Speed tier—1–4 images per request, integer seed, five aspect ratios (default 16:9).
+- [Imagen 4 Ultra](https://www.fuseaitools.com/home/imagen4/imagen4-ultra): Flagship fidelity—one high-quality image per prompt; pairs with Veo 3.1 video.
 - [Flux Kontext](https://www.fuseaitools.com/home/flux-kontext): FLUX image generation overview.
+- [Flux Kontext Generate](https://www.fuseaitools.com/home/flux-kontext/generate): Flux Kontext Pro and Max—text-to-image and single-image edit, six aspect ratios, prompt enhancement.
+- [Flux 2 Text to Image](https://www.fuseaitools.com/home/flux-kontext/flux-2-text-to-image): Prompts 3–5000 chars, 1K/2K resolution, eight aspect ratios plus auto.
+- [Flux 2 Image to Image](https://www.fuseaitools.com/home/flux-kontext/flux-2-image-to-image): 1–8 reference images, prompt-guided editing, 1K/2K, eight aspect ratios plus auto.
+- [Flux 2 Pro Text to Image](https://www.fuseaitools.com/home/flux-kontext/flux-2-pro-text-to-image): Higher-fidelity 1K/2K output, prompts 3–5000 chars.
+- [Flux 2 Pro Image to Image](https://www.fuseaitools.com/home/flux-kontext/flux-2-pro-image-to-image): Pro-tier editing of 1–8 reference images with prompts 3–5000 chars.
+- [Flux 3 Klein Text to Image](https://www.fuseaitools.com/home/flux-kontext/flux-3-klein-text-to-image): Prompts up to 5000 chars, 1K/2K/4K, nine aspect ratios plus auto, 1–4 images per run; credits scale by resolution and count.
+- [Flux 3 Klein Image Editing](https://www.fuseaitools.com/home/flux-kontext/flux-3-klein-edit-image): Upload 1–10 reference images, 1K/2K/4K, nine aspect ratios, 1–4 outputs; credits scale by resolution and count.
 - [Nano Banana Overview](https://www.fuseaitools.com/home/nano-banana): Google Gemini Flash Image—T2I, I2I, Pro 4K, NB2; 10 free credits on sign-up.
 - [Nano Banana Text to Image](https://www.fuseaitools.com/home/nano-banana/generate): Prompt-only, eleven aspect ratios, PNG/JPEG, up to 5000 chars.
 - [Nano Banana Image to Image](https://www.fuseaitools.com/home/nano-banana/edit): Edit 1–10 images with natural-language prompts.
 - [Nano Banana Pro Generate](https://www.fuseaitools.com/home/nano-banana/pro-generate): 1–10 reference images, 1K/2K/4K resolution.
 - [Nano Banana 2](https://www.fuseaitools.com/home/nano-banana/nano-banana-2): Up to 20k prompt, optional 0–14 images, fifteen aspect ratios.
-- [Seedream Overview](https://www.fuseaitools.com/home/seedream): ByteDance Seedream 5 Lite image tools; pairs with Seedance video; 10 free credits on sign-up.
+- [Nano Banana 2 Lite](https://www.fuseaitools.com/home/nano-banana/nano-banana-2-lite): Unified T2I & I2I in one mode—prompts up to 20k chars, optional 0–10 references, fifteen aspect ratios, single flat price.
+- [Nano Banana 2.1](https://www.fuseaitools.com/home/nano-banana/nano-banana-2-1): High-resolution 1K/2K/4K output, prompts up to 20k chars, optional 0–10 references, fifteen aspect ratios; per-resolution pricing.
+- [Seedream Overview](https://www.fuseaitools.com/home/seedream): ByteDance Seedream image tools—5 Lite, 5 Pro, 5 Flash, and 5.5 tiers; pairs with Seedance video; 10 free credits on sign-up.
 - [Seedream 5 Lite Text to Image](https://www.fuseaitools.com/home/seedream/5-lite-text-to-image): Text-to-image at 2K/3K, nine aspect ratios, prompts up to 2995 chars.
 - [Seedream 5 Lite Image to Image](https://www.fuseaitools.com/home/seedream/5-lite-image-to-image): Edit 1–5 images with prompts—style, lighting, or frame prep for Seedance.
+- [Seedream 5 Pro Text to Image](https://www.fuseaitools.com/home/seedream/5-pro-text-to-image): Premium tier—prompts up to 5000 chars, eight aspect ratios, 1K/2K output, PNG/JPEG.
+- [Seedream 5 Pro Image to Image](https://www.fuseaitools.com/home/seedream/5-pro-image-to-image): Up to 10 reference images, 5000-char prompt-guided editing at 1K/2K.
+- [Seedream 5 Pro Layer Decomposition](https://www.fuseaitools.com/home/seedream/5-pro-layer-decomposition): Split one image into editable PNG layers, optional <bbox> targeting.
+- [Seedream 5 Flash Text to Image](https://www.fuseaitools.com/home/seedream/5-flash-text-to-image): Fast ByteDance generation—prompts up to 5000 chars, eight aspect ratios, 1K/1.5K/2K at one price.
+- [Seedream 5 Flash Image to Image](https://www.fuseaitools.com/home/seedream/5-flash-image-to-image): Up to 10 references (30MB each), 5000-char prompt, 1K/1.5K/2K.
+- [Seedream 5 Flash Layer Decomposition](https://www.fuseaitools.com/home/seedream/5-flash-layer-decomposition): One source image into editable PNG layers with optional <bbox> targeting.
+- [Seedream 5.5 Text to Image](https://www.fuseaitools.com/home/seedream/5-5-text-to-image): Latest ByteDance image model—prompts up to 5000 chars, eight aspect ratios, background control, 1K/1.5K/2K.
+- [Seedream 5.5 Image to Image](https://www.fuseaitools.com/home/seedream/5-5-image-to-image): Edit or composite 1–10 references with prompt up to 5000 chars, optional auto aspect ratio.
+- [Seedream 5.5 Layer Decomposition](https://www.fuseaitools.com/home/seedream/5-5-layer-decomposition): PNG layer decomposition with optional <bbox> targeting, 2–100 outputs, text recognition.
 - [Qwen Image](https://www.fuseaitools.com/home/qwen): Qwen image tools overview.
 - [Qwen v1 Text to Image](https://www.fuseaitools.com/home/qwen/text-to-image): Full-parameter T2I—5000-char prompts, steps 2–250, guidance, acceleration, negative prompt.
 - [Qwen v1 Image to Image](https://www.fuseaitools.com/home/qwen/image-to-image): Transform reference images with denoising strength 0–1 and full controls.
@@ -49,24 +86,29 @@ FuseAITools integrates third-party and in-house models (GPT, Claude, Wan, HappyH
 - [Qwen Z-Image](https://www.fuseaitools.com/home/qwen/z-image): Fast T2I with 5 aspect ratios (1:1–9:16), 3–15s generation.
 - [Qwen v2 Text to Image](https://www.fuseaitools.com/home/qwen/v2-text-to-image): Streamlined T2I with 5 aspect ratios, prompt up to 800 chars.
 - [Qwen v2 Image Edit](https://www.fuseaitools.com/home/qwen/v2-image-edit): Reference-based editing with 8 aspect ratios including 21:9.
-- [Imagen 4 Overview](https://www.fuseaitools.com/home/imagen4): Google Imagen 4 text-to-image—Generate, Fast (1–4 images), and Ultra tiers; 10 free credits on sign-up.
-- [Imagen 4 Generate](https://www.fuseaitools.com/home/imagen4/imagen4-generate): Balanced text-to-image—prompt up to 5000 chars, five aspect ratios, optional negative prompt and seed string.
-- [Imagen 4 Fast](https://www.fuseaitools.com/home/imagen4/imagen4-fast): Speed tier—1–4 images per request, integer seed, five aspect ratios (default 16:9).
-- [Imagen 4 Ultra](https://www.fuseaitools.com/home/imagen4/imagen4-ultra): Flagship fidelity—one high-quality image per prompt; pairs with Veo 3.1 video.
+- [Qwen v2.1 Text to Image](https://www.fuseaitools.com/home/qwen/v21-text-to-image): Prompts up to 5000 chars, 9 aspect ratios, 1K/2K, transparent background, PNG/WebP/JPEG output.
+- [Qwen v2.1 Image to Image](https://www.fuseaitools.com/home/qwen/v21-image-to-image): 1–10 reference images plus prompt, optional local-edit mask, 1K/2K output.
+- [Qwen v3 Text to Image](https://www.fuseaitools.com/home/qwen/v3-text-to-image): Prompts up to 5000 chars, 8 aspect ratios, 1K/2K, smart prompt rewriting, negative prompt.
+- [Qwen v3 Image to Image](https://www.fuseaitools.com/home/qwen/v3-image-to-image): 1–3 images plus prompt, 1K/2K, smart rewriting, PNG/JPEG output.
+- [Qwen v3 Pro Text to Image](https://www.fuseaitools.com/home/qwen/v3-pro-text-to-image): Premium tier—5000-char prompts, 8 aspect ratios, 1K/2K, smart rewriting, negative prompt.
+- [Qwen v3 Pro Image to Image](https://www.fuseaitools.com/home/qwen/v3-pro-image-to-image): Premium tier—1–3 input images, 1K/2K, smart prompt rewriting.
 
-## Video — HappyHorse v1
+## Video — HappyHorse v1 & v1.1
 
-HappyHorse v1 focuses on native audio-video joint generation (lip-sync, ambient sound, multi-shot narrative).
+HappyHorse focuses on native audio-video joint generation (lip-sync, ambient sound, multi-shot narrative). v1 covers four workflows; v1.1 adds T2V, I2V, and reference-to-video at 720p/1080p.
 
-- [HappyHorse Overview](https://www.fuseaitools.com/home/happy-horse): Four v1 workflows with native audio-video sync; 10 free credits on sign-up.
+- [HappyHorse Overview](https://www.fuseaitools.com/home/happy-horse): v1 and v1.1 workflows with native audio-video sync; 10 free credits on sign-up.
 - [HappyHorse v1 Text to Video](https://www.fuseaitools.com/home/happy-horse/v1-text-to-video): Generate video from text; 3–15s, 720p/1080p, multiple aspect ratios.
 - [HappyHorse v1 Image to Video](https://www.fuseaitools.com/home/happy-horse/v1-image-to-video): Animate one input image with optional prompt.
 - [HappyHorse v1 Reference to Video](https://www.fuseaitools.com/home/happy-horse/v1-reference-to-video): 1–9 reference images with character placeholders.
 - [HappyHorse v1 Video Edit](https://www.fuseaitools.com/home/happy-horse/v1-video-edit): Edit existing video with natural-language instructions.
+- [HappyHorse v1.1 Text to Video](https://www.fuseaitools.com/home/happy-horse/v1-1-text-to-video): Nine aspect ratios (16:9 to 21:9), 3–15s at 720p/1080p, credits per second.
+- [HappyHorse v1.1 Image to Video](https://www.fuseaitools.com/home/happy-horse/v1-1-image-to-video): Animate one still with optional prompt; output keeps the input aspect ratio.
+- [HappyHorse v1.1 Reference to Video](https://www.fuseaitools.com/home/happy-horse/v1-1-reference-to-video): 1–9 reference images cited as [Image 1], [Image 2]… in the prompt, nine aspect ratios, 3–15s.
 
-## Video — Wan 2.6 & 2.7
+## Video — Wan 2.6, 2.7 & 3.0
 
-Wan 2.6 covers text, image, and video-to-video (5–15s, multi-shot); Wan 2.7 adds image tools (1K/2K/4K stills), frame-controlled I2V, Video Edit, and R2V (up to 5 references). Image and video workflows cross-link on each tool page.
+Wan 2.6 covers text, image, and video-to-video (5–15s, multi-shot); Wan 2.7 adds image tools (1K/2K/4K stills), frame-controlled I2V, Video Edit, and R2V (up to 5 references). Wan 3.0 is a single unified entry for five input modes (text, first/last frame, all-capability references, file, link) at 2–30s, with a high-speed Prime tier on the same contract. Image and video workflows cross-link on each tool page.
 
 - [Wan Overview](https://www.fuseaitools.com/home/wan): Wan image and video tools hub.
 - [Wan 2.6 Text to Video](https://www.fuseaitools.com/home/wan/text-to-video): Role-play oriented text-to-video.
@@ -78,6 +120,79 @@ Wan 2.6 covers text, image, and video-to-video (5–15s, multi-shot); Wan 2.7 ad
 - [Wan 2.7 R2V](https://www.fuseaitools.com/home/wan/v2-7-r2v): Up to 5 reference images/videos for ensemble scenes.
 - [Wan 2.7 Image](https://www.fuseaitools.com/home/wan/2-7-image): Wan 2.7 image generation.
 - [Wan 2.7 Image Pro](https://www.fuseaitools.com/home/wan/2-7-image-pro): Wan 2.7 Image Pro (higher quality tier).
+- [Wan 3.0 Video](https://www.fuseaitools.com/home/wan/v3-0-video): One entry for text-to-video, first/last frame, all-capability references (Image1/Video1/Audio1), file, and link—2–30s at 480p/720p/1080p, billed per second.
+- [Wan 3.0 Prime Video](https://www.fuseaitools.com/home/wan/v3-0-video-prime): High-speed tier of the same Wan 3.0 contract—five input modes, 2–30s, faster generation lane at a different per-second rate.
+
+## Video — Kling
+
+Kling spans v2.5 Turbo through 4.0 Flash: text/image-to-video, motion control, 3.0 Omni (native audio, multi-shot, reference fusion, video transformation), and talking-head avatars. Most recent tiers bill per second × resolution.
+
+- [Kling Overview](https://www.fuseaitools.com/home/kling): Kling video and avatar tools overview.
+- [Kling v2.5 Turbo Text to Video Pro](https://www.fuseaitools.com/home/kling/v2-5-turbo-text-to-video-pro): Text-to-video with 16:9/9:16/1:1, 5/10s duration, negative prompt and CFG scale.
+- [Kling v2.5 Turbo Image to Video Pro](https://www.fuseaitools.com/home/kling/v2-5-turbo-image-to-video-pro): Animate images with optional tail frame, 5/10s clips, negative prompt and CFG scale.
+- [Kling 2.6 Text to Video](https://www.fuseaitools.com/home/kling/v2-6-text-to-video): Prompt-driven clips with optional sound, aspect 1:1/16:9/9:16, 5/10s duration.
+- [Kling 2.6 Image to Video](https://www.fuseaitools.com/home/kling/v2-6-image-to-video): Animate a single image with optional sound, 5/10s clips.
+- [Kling 2.6 Motion Control](https://www.fuseaitools.com/home/kling/v2-6-motion-control): Transfer motion from a reference video to a character image at 720p/1080p, per-second pricing.
+- [Kling 3.0 Video](https://www.fuseaitools.com/home/kling/v3-0-video): Single or multi-shot generation, 3–15s clips, std/pro/4K mode, optional frames and elements.
+- [Kling 3.0 Motion Control](https://www.fuseaitools.com/home/kling/v3-0-motion-control): Reference image + video with std/pro quality and background source control.
+- [Kling V3 Turbo Text to Video](https://www.fuseaitools.com/home/kling/v3-turbo-text-to-video): Fast text-to-video, 3–15s clips at 720p/1080p, billed per second.
+- [Kling V3 Turbo Image to Video](https://www.fuseaitools.com/home/kling/v3-turbo-image-to-video): Animate one image with a prompt, 3–15s at 720p/1080p, billed per second.
+- [Kling 3.0 Omni Text to Video](https://www.fuseaitools.com/home/kling/3-0-omni-text-to-video): Prompt up to 3072 chars, 3–15s at 720p/1080p/4K, native audio, smart or custom multi-shot, subject elements.
+- [Kling 3.0 Omni Image to Video](https://www.fuseaitools.com/home/kling/3-0-omni-image-to-video): Animate one first-frame image with prompt ≤3072, 3–15s, native audio, multi-shot.
+- [Kling 3.0 Omni Reference to Video](https://www.fuseaitools.com/home/kling/3-0-omni-reference-to-video): Up to 7 reference images and 3 role videos, 3–15s at 720p/1080p/4K; with-video pricing when a reference video is used.
+- [Kling 3.0 Omni Video Transformation](https://www.fuseaitools.com/home/kling/3-0-omni-transformation): Restyle one uploaded source video (3–15.5s) with prompt and optional references; billing follows actual uploaded length.
+- [Kling 4.0 Flash Keyframe to Video](https://www.fuseaitools.com/home/kling/4-0-flash-keyframe-to-video): Animate an optional @first_frame image with prompt up to 8000 chars, 3–20s at 720p/1080p, billed per second.
+- [Kling 4.0 Flash Reference to Video](https://www.fuseaitools.com/home/kling/4-0-flash-reference-to-video): Up to 10 reference images, 5 videos and 7 named subjects, 3–20s at 720p/1080p, no_video/with_video pricing.
+- [Kling AI Avatar Standard](https://www.fuseaitools.com/home/kling/ai-avatar-standard): Talking-head video from avatar image, audio, and prompt up to 5000 chars.
+- [Kling AI Avatar Pro](https://www.fuseaitools.com/home/kling/ai-avatar-pro): High-quality talking-head video from avatar image, audio, and prompt.
+
+## Video — Seedance
+
+Seedance covers ByteDance video models: v1 Lite/Pro (5/10s up to 1080p), 1.5 Pro (4/8/12s with optional audio), and the Seedance 2 family—2 Fast / 2 / 2 Mini / 2.5 multimodal with first/last frame and reference media (4–30s). Pairs with Seedream for ByteDance image-to-video pipelines.
+
+- [Seedance Overview](https://www.fuseaitools.com/home/seedance): Ten workflows from v1 Lite/Pro through Seedance 2.5; 10 free credits on sign-up.
+- [Seedance v1 Lite Text to Video](https://www.fuseaitools.com/home/seedance/v1-lite-text-to-video): Text-to-video with 16:9–9:21 ratios, 480p–1080p, 5s/10s.
+- [Seedance v1 Lite Image to Video](https://www.fuseaitools.com/home/seedance/v1-lite-image-to-video): Animate one image with optional end frame.
+- [Seedance v1 Pro Text to Video](https://www.fuseaitools.com/home/seedance/v1-pro-text-to-video): Pro T2V with 21:9 ultra-wide support.
+- [Seedance v1 Pro Image to Video](https://www.fuseaitools.com/home/seedance/v1-pro-image-to-video): Pro image animation with full controls.
+- [Seedance v1 Pro Fast Image to Video](https://www.fuseaitools.com/home/seedance/v1-pro-fast-image-to-video): Speed-optimized I2V at 720p/1080p.
+- [Seedance 1.5 Pro](https://www.fuseaitools.com/home/seedance/v1-5-pro): Unified T2V/I2V with optional audio, 4/8/12s.
+- [Seedance 2 Fast](https://www.fuseaitools.com/home/seedance/v2-fast): Multimodal video with up to 3 reference videos.
+- [Seedance 2](https://www.fuseaitools.com/home/seedance/v2): Full multimodal with up to 5 reference videos.
+- [Seedance 2 Mini](https://www.fuseaitools.com/home/seedance/v2-mini): Lightweight multimodal—first/last frame and up to 3 reference videos, 4–15s at 480p/720p.
+- [Seedance 2.5](https://www.fuseaitools.com/home/seedance/v2-5): Multimodal video with first/last frame and up to 3 reference videos, 4–30s at 480p/720p/1080p.
+
+## Video — Veo3
+
+- [Veo3 Overview](https://www.fuseaitools.com/home/veo3): Google Veo 3.1 video tools overview—Standard, Fast, and Lite tiers.
+- [Veo 3.1 Text to Video](https://www.fuseaitools.com/home/veo3/text-to-video): Google DeepMind video from prompts up to 1000 chars, 16:9/9:16/Auto, Standard/Fast/Lite.
+- [Veo 3.1 First and Last Frames to Video](https://www.fuseaitools.com/home/veo3/first-and-last-to-video): Animate 1–2 keyframe images with Standard, Fast, or Lite.
+- [Veo 3.1 Reference to Video](https://www.fuseaitools.com/home/veo3/reference-to-video): Animate 1–3 reference images, Fast or Lite.
+- [Veo 3.1 Video Extend](https://www.fuseaitools.com/home/veo3/extend): Continue prior Veo3 clips with extension prompts.
+
+## Video — Sora
+
+- [Sora](https://www.fuseaitools.com/home/sora): OpenAI Sora video tools overview; two tiers (Sora 2 standard and Sora 2 Pro) plus a standalone watermark remover; 10 free credits on sign-up.
+- [Sora 2 Text to Video](https://www.fuseaitools.com/home/sora/text-to-video): Standard T2V—prompt ≤10000 chars, portrait/landscape, 10s/15s, optional watermark removal.
+- [Sora 2 Image to Video](https://www.fuseaitools.com/home/sora/image-to-video): Standard I2V—animate up to 3 reference images with prompt, aspect ratio and duration controls.
+- [Sora 2 Pro Text to Video](https://www.fuseaitools.com/home/sora/pro-text-to-video): Pro T2V—standard/high size control, 10s/15s, watermark removal.
+- [Sora 2 Pro Image to Video](https://www.fuseaitools.com/home/sora/pro-image-to-video): Pro I2V—size control (standard/high), up to 3 ref images, watermark removal.
+- [Sora 2 Pro Storyboard](https://www.fuseaitools.com/home/sora/pro-storyboard): Multi-scene narrative builder—per-shot descriptions, 10s/15s/25s, optional reference images.
+- [Sora Watermark Remover](https://www.fuseaitools.com/home/sora/watermark-remover): Standalone utility—upload Sora videos/images and remove OpenAI watermark, no prompt or aspect ratio needed.
+
+## Video — Grok Imagine
+
+- [Grok Overview](https://www.fuseaitools.com/home/grok): Grok image and video tools overview.
+- [Grok Text to Image](https://www.fuseaitools.com/home/grok/text-to-image): xAI still generation from prompts up to 5000 characters, 1:1 output.
+- [Grok Image to Image](https://www.fuseaitools.com/home/grok/image-to-image): Transform one uploaded image with optional prompt guidance (max 5000 chars).
+- [Grok Image 2.0 Text to Image](https://www.fuseaitools.com/home/grok/image-2-0-text-to-image): Image 2.0 still generation from prompts up to 8000 chars, 1:1 through 9:16 aspect ratios.
+- [Grok Image 2.0 Edit](https://www.fuseaitools.com/home/grok/image-2-0-image-edit): Restyle or transform 1–5 reference images with an optional prompt up to 8000 chars.
+- [Grok Image 2.0 Segment Edit](https://www.fuseaitools.com/home/grok/image-2-0-segment-edit): Refine a prior Image 2.0 text-to-image task with prompt up to 65000 chars and optional segment indexes.
+- [Grok Text to Video](https://www.fuseaitools.com/home/grok/text-to-video): Prompt up to 5000 chars, fun/normal/spicy motion, 6–30s at 480p/720p/1080p, five aspect ratios, billed per second.
+- [Grok Image to Video](https://www.fuseaitools.com/home/grok/image-to-video): Animate up to 7 stills with optional prompt, 6–30s at 480p/720p/1080p, billed per second.
+- [Grok Video 1.5 Preview](https://www.fuseaitools.com/home/grok/video-1-5-preview): Unified T2V/I2V entry—prompt up to 4096 chars or up to 7 reference images, 1–15s at 480p/720p, billed per second.
+- [Grok Video Extend](https://www.fuseaitools.com/home/grok/extend): Continue a Grok clip with prompt and extend_at, 6s/10s at 480p/720p.
+- [Grok Video Upscale](https://www.fuseaitools.com/home/grok/upscale): Enhance a completed Grok generation by task ID to 720p or 1080p; credits match source resolution and duration.
 
 ## Video — Runway
 
@@ -95,46 +210,61 @@ Luma Dream Machine on FuseAITools is video modification only—upload MP4/MOV/AV
 - [Luma Overview](https://www.fuseaitools.com/home/luma): Single video-modification workflow; 10 free credits on sign-up.
 - [Luma Video Modification](https://www.fuseaitools.com/home/luma/generate): English prompt + uploaded clip; modelKey Luma; per-run credits.
 
-## Video — Other models
-
-- [Veo3](https://www.fuseaitools.com/home/veo3): Google Veo 3 video tools overview.
-- [Sora](https://www.fuseaitools.com/home/sora): OpenAI Sora video tools overview; two tiers (Sora 2 standard and Sora 2 Pro) plus a standalone watermark remover; 10 free credits on sign-up.
-- [Sora 2 Text to Video](https://www.fuseaitools.com/home/sora/text-to-video): Standard T2V—prompt ≤10000 chars, portrait/landscape, 10s/15s, optional watermark removal.
-- [Sora 2 Image to Video](https://www.fuseaitools.com/home/sora/image-to-video): Standard I2V—animate up to 3 reference images with prompt, aspect ratio and duration controls.
-- [Sora 2 Pro Text to Video](https://www.fuseaitools.com/home/sora/pro-text-to-video): Pro T2V—standard/high size control, 10s/15s, watermark removal.
-- [Sora 2 Pro Image to Video](https://www.fuseaitools.com/home/sora/pro-image-to-video): Pro I2V—size control (standard/high), up to 3 ref images, watermark removal.
-- [Sora 2 Pro Storyboard](https://www.fuseaitools.com/home/sora/pro-storyboard): Multi-scene narrative builder—per-shot descriptions, 10s/15s/25s, optional reference images.
-- [Sora Watermark Remover](https://www.fuseaitools.com/home/sora/watermark-remover): Standalone utility—upload Sora videos/images and remove OpenAI watermark, no prompt or aspect ratio needed.
-- [Kling](https://www.fuseaitools.com/home/kling): Kling video and avatar tools overview.
-
-## Video — Seedance
-
-Seedance covers ByteDance video models: v1 Lite/Pro (5/10s up to 1080p), 1.5 Pro (4/8/12s with optional audio), and Seedance 2 multimodal (4–15s, first/last frame, reference media). Pairs with Seedream for ByteDance image-to-video pipelines.
-
-- [Seedance Overview](https://www.fuseaitools.com/home/seedance): Eight workflows from v1 Lite/Pro through Seedance 2; 10 free credits on sign-up.
-- [Seedance v1 Lite Text to Video](https://www.fuseaitools.com/home/seedance/v1-lite-text-to-video): Text-to-video with 16:9–9:21 ratios, 480p–1080p, 5s/10s.
-- [Seedance v1 Lite Image to Video](https://www.fuseaitools.com/home/seedance/v1-lite-image-to-video): Animate one image with optional end frame.
-- [Seedance v1 Pro Text to Video](https://www.fuseaitools.com/home/seedance/v1-pro-text-to-video): Pro T2V with 21:9 ultra-wide support.
-- [Seedance v1 Pro Image to Video](https://www.fuseaitools.com/home/seedance/v1-pro-image-to-video): Pro image animation with full controls.
-- [Seedance v1 Pro Fast Image to Video](https://www.fuseaitools.com/home/seedance/v1-pro-fast-image-to-video): Speed-optimized I2V at 720p/1080p.
-- [Seedance 1.5 Pro](https://www.fuseaitools.com/home/seedance/v1-5-pro): Unified T2V/I2V with optional audio, 4/8/12s.
-- [Seedance 2 Fast](https://www.fuseaitools.com/home/seedance/v2-fast): Multimodal video with up to 3 reference videos.
-- [Seedance 2](https://www.fuseaitools.com/home/seedance/v2): Full multimodal with up to 5 reference videos.
-
 ## Video — Hailuo
 
 Hailuo 2.3 (MiniMax) image-to-video: one image + prompt, 6s/10s at 768P/1080P (10s → 768P only). Pro for max fidelity; Standard for faster drafts. Not text-to-video.
 
 - [Hailuo Overview](https://www.fuseaitools.com/home/hailuo): Pro and Standard I2V tiers; 10 free credits on sign-up.
-- [Hailuo 2.3 Pro Image to Video](https://www.fuseaitools.com/home/hailuo/image-to-video-pro): Cinematic I2V—prompt ≤5000, one image, RULE credits by duration and quality.
+- [Hailuo 2.3 Pro Image to Video](https://www.fuseaitools.com/home/hailuo/image-to-video-pro): Cinematic I2V—prompt ≤5000, one image, credits by duration and quality.
 - [Hailuo 2.3 Standard Image to Video](https://www.fuseaitools.com/home/hailuo/image-to-video-standard): Same controls as Pro—optimized for iteration speed.
 
-- [Grok Video](https://www.fuseaitools.com/home/grok): Grok image and video tools overview.
+## Video — OmniHuman
 
-## Audio
+- [OmniHuman Overview](https://www.fuseaitools.com/home/omnihuman): ByteDance audio-driven digital-human video family; 10 free credits on sign-up.
+- [OmniHuman 1.5 Portrait Animation](https://www.fuseaitools.com/home/omnihuman/1-5): Lip-sync a single portrait to your own audio (under 60s), optional masks, 720p/1080p; billed per second of audio.
+- [OmniHuman 2.0 Audio to Video](https://www.fuseaitools.com/home/omnihuman/2-0): Animate one source image from a 4–300s audio track with optional prompt and watermark toggle; billed per second of audio.
 
-- [Suno](https://www.fuseaitools.com/home/suno): AI music generation (generate, extend, vocals, and more).
-- [ElevenLabs](https://www.fuseaitools.com/home/elevenlabs): Text-to-speech, sound effects, and audio tools.
+## Video — Gemini Omni
+
+- [Gemini Omni Overview](https://www.fuseaitools.com/home/gemini-omni): Google Gemini Omni Flash 1.2 video family; 10 free credits on sign-up.
+- [Gemini Omni 1.2 Video](https://www.fuseaitools.com/home/gemini-omni/1-2): Unified entry—text, up to 6 reference images, character IDs, first/last frame or video edit; 3–15s, 360p–4K, billed per second × resolution.
+- [Gemini Omni 1.2 Extend](https://www.fuseaitools.com/home/gemini-omni/extend): Continue any completed 1.2 clip by a new 3–10s segment with prompt and up to 3 references; billed per second × source resolution.
+
+## Video — Vidu
+
+- [Vidu Overview](https://www.fuseaitools.com/home/vidu): Vidu Q4 video family; 10 free credits on sign-up.
+- [Vidu Q4 Image to Video](https://www.fuseaitools.com/home/vidu/q4-image-to-video): Animate a single first-frame image and inherit its aspect ratio; optional motion prompt, 3–16s, 540p–4K, billed per second × resolution.
+- [Vidu Q4 Reference to Video](https://www.fuseaitools.com/home/vidu/q4-reference-to-video): Compose a scene from 1–15 reference images plus up to 3 voice clips; 3–16s, 540p–4K, synced audio.
+
+## Video — PixVerse
+
+- [PixVerse Overview](https://www.fuseaitools.com/home/pixverse): PixVerse V6 video family—seven tools; 10 free credits on sign-up.
+- [PixVerse V6 Text to Video](https://www.fuseaitools.com/home/pixverse/v6-text-to-video): Prompt 3–5000 chars, 8 aspect ratios, 360p–1080p, 1–15s, optional synced audio, multi-clip and seed; billed per second × quality × audio.
+- [PixVerse V6 Image to Video](https://www.fuseaitools.com/home/pixverse/v6-image-to-video): Animate 1–2 images (first is the opening frame), optional effect template ID; same billing.
+- [PixVerse V6 Transition](https://www.fuseaitools.com/home/pixverse/v6-transition): Keyframe a smooth move between a required first-frame and last-frame image, guided by a prompt.
+- [PixVerse V6 Extend](https://www.fuseaitools.com/home/pixverse/v6-extend): Continue any successful V6 task by task ID with a 1–15s extension and required seed.
+- [PixVerse V6 Reference to Video](https://www.fuseaitools.com/home/pixverse/v6-reference-to-video): Fuse 1–7 named reference images (subject/background), cited in the prompt as @ref_name.
+- [PixVerse V6 Max Text to Video](https://www.fuseaitools.com/home/pixverse/v6-max-text-to-video): Max-tier generation from a prompt (1–5000 chars), 8 aspect ratios, 360p–1080p, 1–15s.
+- [PixVerse V6 Max Image to Video](https://www.fuseaitools.com/home/pixverse/v6-max-image-to-video): Max-tier generation from exactly one first-frame image; output follows the image aspect ratio.
+
+## Audio — Suno
+
+- [Suno](https://www.fuseaitools.com/home/suno): AI music generation overview (generate, extend, vocals, and more).
+- [Suno Music Generation](https://www.fuseaitools.com/home/suno/generate): Create tracks from text with Simple or Custom mode, models V3.5–V5, instrumental or vocal.
+- [Suno Music Extension](https://www.fuseaitools.com/home/suno/extend): Continue Suno tracks—pick Audio ID from Music Generation, optional continueAt and custom style/title.
+- [Suno Audio Cover](https://www.fuseaitools.com/home/suno/upload-cover): Upload MP3/WAV/M4A (≤2 min) and reimagine style, title, and lyrics.
+- [Suno Audio Expansion](https://www.fuseaitools.com/home/suno/upload-extend): Upload short clips (≤2 min) and expand into fuller tracks.
+- [Suno Accompaniment](https://www.fuseaitools.com/home/suno/add-instrumental): Add backing instruments to uploaded audio via include/exclude tags.
+- [Suno Vocal Generation](https://www.fuseaitools.com/home/suno/add-vocals): Add sung vocals to uploaded audio with prompts up to 5000 chars and style control.
+
+## Audio — ElevenLabs
+
+- [ElevenLabs](https://www.fuseaitools.com/home/elevenlabs): Text-to-speech, sound effects, and audio tools overview.
+- [ElevenLabs Multilingual v2 TTS](https://www.fuseaitools.com/home/elevenlabs/multilingual-v2): Natural text-to-speech with voice picker, stability/style sliders, optional timestamps, MP3/PCM output.
+- [ElevenLabs Turbo 2.5 TTS](https://www.fuseaitools.com/home/elevenlabs/turbo-2-5): Fast, low-latency text-to-speech with voice controls and context text for assistants and batch narration.
+- [ElevenLabs Speech-to-Text](https://www.fuseaitools.com/home/elevenlabs/speech-to-text): Upload audio up to 200MB for transcripts with diarization, event tags, and word-level timeline.
+- [ElevenLabs Sound Effect v2](https://www.fuseaitools.com/home/elevenlabs/sound-effect-v2): Generate SFX from text descriptions with duration, loop, and intensity controls.
+- [ElevenLabs Audio Isolation](https://www.fuseaitools.com/home/elevenlabs/audio-isolation): Extract vocals or instruments from mixed audio uploads up to 10MB.
 
 ## Optional
 

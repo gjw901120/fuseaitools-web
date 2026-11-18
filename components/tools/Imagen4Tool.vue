@@ -98,6 +98,7 @@ import { useToast } from '~/composables/useToast'
 import { useApi } from '~/composables/useApi'
 import { useRecordPolling } from '~/composables/useRecordPolling'
 import { useModelPrice } from '~/composables/useModelPrice'
+import { createToolTabs } from '~/composables/useToolTabs'
 
 const router = useRouter()
 const route = useRoute()
@@ -107,18 +108,13 @@ const { fetchRecordDetailOnce, pollRecordByStatus } = useRecordPolling()
 const { fetchPrices, getPrice, formatCredits, discount } = useModelPrice()
 onMounted(() => { fetchPrices() })
 
-const modeList = [
+// tab 单一数据源：modeTabToPath / pathToMode 由路由约定 /home/imagen4/{id} 自动派生（详见 useToolTabs）
+const IMAGEN4_TABS = [
   { id: 'imagen4-generate', label: 'Imagen4 Generate', icon: 'fas fa-image' },
   { id: 'imagen4-fast', label: 'Imagen4 Fast', icon: 'fas fa-bolt' },
   { id: 'imagen4-ultra', label: 'Imagen4 Ultra', icon: 'fas fa-star' }
 ]
-const modeTabToPath = {
-  'imagen4-generate': '/home/imagen4/imagen4-generate',
-  'imagen4-fast': '/home/imagen4/imagen4-fast',
-  'imagen4-ultra': '/home/imagen4/imagen4-ultra'
-}
-const pathToMode = {}
-Object.keys(modeTabToPath).forEach(k => { pathToMode[modeTabToPath[k]] = k })
+const { modeList, tabToPath: modeTabToPath, pathToTab: pathToMode } = createToolTabs(IMAGEN4_TABS, '/home/imagen4')
 
 const mode = ref('imagen4-generate')
 function goToTab(m) {

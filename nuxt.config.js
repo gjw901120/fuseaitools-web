@@ -310,7 +310,9 @@ export default defineNuxtConfig({
     // 移动端全局基础层：必须晚于 container.css，以便用 !important 覆盖 .simply-container 的硬编码内边距
     '@/assets/css/mobile-base.css',
     '@/assets/css/flux-theme.css',
-    '@/assets/css/flux-content-pages.css'
+    '@/assets/css/flux-content-pages.css',
+    // 工具页壳层布局（原 153 个 pages 内联 .tool-page scoped 样式外提，三变体独立类）
+    '@/assets/css/tool-page.css'
   ],
 
   modules: ['@nuxt/eslint'],

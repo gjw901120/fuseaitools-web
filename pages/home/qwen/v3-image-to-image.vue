@@ -1,6 +1,6 @@
 <template>
   <HomeLayout>
-    <div class="tool-page">
+    <div class="tool-page--auto">
       <QwenTool />
     </div>
     <template #below-main>
@@ -22,13 +22,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Qwen v3', 'Qwen3', 'Image to Image', 'I2I', 'image editing', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Image Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Billed by resolution (1K/2K) with credits.',
   priceFromApi: { modelKey: 'qwen3-image-to-image', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page { width: 100%; height: auto; overflow: visible; }
-</style>

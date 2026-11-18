@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Wan', 'Wan 2.7 Image Pro', '4K AI image', 'AI image generation', 'FuseAITools'],
   applicationCategory: 'DesignApplication',
   applicationSubCategory: 'Image Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per generation with credits.',
   priceFromApi: { modelKey: 'wan-2-7-image-pro', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

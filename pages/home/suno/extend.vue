@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Suno', 'Music Extension', 'extend AI music', 'continue song', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Music Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per generation with credits.',
   priceFromApi: { modelKey: 'suno_extend', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

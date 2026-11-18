@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Wan 3.0', 'Wan', 'wan-3-0-video', 'text to video', 'reference to video', 'first last frame', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Video Generation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per second of video with credits.',
   priceFromApi: { modelKey: 'wan-3-0-video', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

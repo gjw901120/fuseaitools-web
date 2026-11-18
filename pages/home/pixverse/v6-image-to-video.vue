@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['PixVerse', 'PixVerse V6', 'image to video', 'AI video', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Video',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per second with credits.',
   priceFromApi: { modelKey: 'pixverse-v6-image-to-video', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

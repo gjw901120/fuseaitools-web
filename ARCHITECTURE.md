@@ -291,7 +291,7 @@ Nitro 静态路由优先于 catch-all，以下接口因行为差异保留独立�
   - 运行镜像只复制 `.output` 与 `package.json`，不再重复复制 `public/`（`.output/public` 已包含全部静态资源）。
 - **预渲染**：`nuxt.config.js` 中 `nitro.prerender.routes` 列出需预渲染的路径，提升首屏与 SEO。`crawlLinks: true` 会沿着页面内链接继续抓取，因此**页面里必须使用带前导 `/` 的绝对路径**；相对链接会被按当前页 URL 解析成嵌套路径（如 `/home/qwen/home/qwen/x`），爬虫必然 404。
 - **构建前质量闸门**：`prebuild` 自动执行 `node scripts/smoke-test.mjs`，任一失败则构建中断：
-  1. **路由登记与首页入口**：`pages/home/**` 新增页面是否已登记到 sitemap / prerender / 面包屑三张表，且每个工具父页（`pages/home/{tool}.vue`）在首页「100+ AI Models」画廊 `components/ImageGallery.vue` 有入口卡片（反向也查：画廊链到不存在的页即悬空）；脚本 `scripts/check-route-registry.mjs`；
+  1. **路由登记与首页入口**：`pages/home/**` 新增页面是否已登记到 sitemap / prerender / 面包屑三张表，且每个工具父页（`pages/home/{tool}.vue`）在首页「100+ AI Models」画廊 `components/ImageGallery.vue` 有入口卡片（反向也查：画廊链到不存在的页即悬空）；另外与**三套路径映射**双向交叉比对：`constants/routeToToolMap.js`（键位路径，漏登硬失败：侧边栏无法识别当前工具会回退 `/home/gpt/generate`）、`useHomeLayout.js` 的 `modelToPath`（值位路径，历史点击跳转目标必须指真实页）、`components/tools/*.vue` 内各 Tool 组件的 `*TabToPath` / `pathToMode`（值位必须指真实页；键位旧 URL 若在 routeRules 有 301 规则则合法豁免；覆盖方向对动态拼接与别名页只提示不阻断）；以及第四路 `data/seo/*.js` 的 `introByPath` / `definitionByPath` / `faqByPath` 路由键 ↔ 挂载页双向校验（键无对应页 / 挂其它 SEO 组件 = 死键，挂载路由漏登记 = 静默降级为空 FAQ，均判失败；节名 `[seoByPath]`）；脚本 `scripts/check-route-registry.mjs`；
   2. **白名单格式**：`server/utils/apiProxyRoutes.js` 每条必须是 `METHOD /path` 且不以 `/` 结尾；
   3. **调用与白名单对齐**：扫描 `components/`、`composables/`、`pages/` 里的 `/api` 调用点与 `server/api/**` 文件路由，未登记的调用直接失败；
   4. **SEO 数据完整性**：`data/seo/*.js` 必填字段（`component` / `rootId` / `meta` / `sections`）+ 薄壳组件必须显式 import `ToolSeoContent`；
@@ -307,6 +307,8 @@ Nitro 静态路由优先于 catch-all，以下接口因行为差异保留独立�
 
 ## 八、扩展与约定
 
+- **工具页壳层样式**：153 个 `pages/home/**` 的 wrapper 样式已外提为全局 `assets/css/tool-page.css`（三变体独立类：`.tool-page` flex 拉伸满高主流形 / `.tool-page--auto` 高度自适应 / `.tool-page--fill` 固定满高，历史来源不同不可互替），页面模板不再写内联 `<style>` 块；新页默认 `class="tool-page"`，与同类已有页保持一致。
+- **工具多 tab 单一数据源**：巨型多 mode 组件历史上各维护 `modeList`（id/label/icon）与 `modeTabToPath`（id→路由）两套以相同 id 为键的平行结构，再手写反查 `pathToMode`，加 tab 漏登记即漂移（即本文件「三套路径映射」第 3 源）。`composables/useToolTabs.js` 的 `createToolTabs(defs, pathPrefix)` 把 tab 收敛为一个数组，一次声明即派生 `modeList`/`tabToPath`/`pathToTab`（路由按 `{prefix}/{id}` 约定生成，不合约定可显式传 `path`）。已落地 Kling/Imagen4/Ideogram（组件内用别名解构 `{ modeList, tabToPath: modeTabToPath, pathToTab: pathToMode }` 保持下游引用不变）；其余同构工具待按增量迁移。**注意**：`check-route-registry.mjs` 已能解析 `createToolTabs` 派生路径，迁移后校验不失明。
 - **新增 AI 工具页**：在 `pages/home/` 下增加或复用路由，在 `home/index.vue` 的导航/工具列表中注册对应 Tool 组件；**首页「100+ AI Models」画廊 `components/ImageGallery.vue`（Chat / Image / Audio / Video 四行硬编码列表）与 `constants/footerNav.js` 也要加入口，否则用户从首页点不进去**——前者已由 `check-route-registry.mjs` 强制校验，后者是精选清单不做强校验；如需新接口，在 `server/utils/apiProxyRoutes.js` 白名单加一行 `POST /xxx/yyy` 即可，不需要新建代理文件。
 - **新增对话模型**：先在后端 `ChatChannelEnum` 确认通道协议与档位白名单；新通道才需要在 `server/api/chat/` 加 `xxx.post.js`（SSE 代理，镜像 `chatgpt.post.js`，**不**加进 `API_PROXY_ROUTES`，由 `smoke-test` 的 `collectNitroApiRoutes()` 覆盖），并在 `ChatInterface.vue` 的 `CHAT_CHANNELS` 登记 `endpoint` / `webSearch`（未登记的分类直接拒绝发送，不再回落 chatgpt）；新模型则只需把 `models_category.name` 加进该表 key 与各处路由登记。思考明文**不在前端配置**：服务端只要收到 thinking delta 就下发 `{reasoning}` 事件，前端收到就渲染（后端 `ChatChannelEnum.thoughtVisible` 也是个只被赋值、从未被读取的字段）。字段能力必须与后端 DTO 对齐：`enableWebSearch` 仅 GPT/Claude/Gemini，`enableDeep` 全通道且**必须显式传值**（不传等于「未表态」，后端取通道默认档）。
 - **统一请求与错误**：新接口尽量通过 `useApi` 调用，失败时由后端返回 `errorMessage`，代理透传，前端统一 Toast 展示并重置状态，避免「失败后无法再次发起」。
@@ -319,7 +321,8 @@ Nitro 静态路由优先于 catch-all，以下接口因行为差异保留独立�
   5. 薄壳组件（如 `QwenV3SeoContent.vue`）只保留三件事：`<ToolSeoContent :data="seo" />`、**显式** `import ToolSeoContent from '~/components/tools/ToolSeoContent.vue'`、引入数据文件与 `assets/css/tool-seo-content.css`。显式 import 不可省略——Nuxt 自动导入会解析为 `ToolsToolSeoContent`，导致 SSR 渲染为空且不报错；
   6. 迁移或改写后用 `node scripts/check-seo-content.mjs <组件名>`（或 `--all`）做文案比对，确认无丢字；脚本会把旧组件文案与 `data/seo/*.js` 做去标签/折叠空白后的子串比对，类名、`v-for` 表达式与跨标签碎片会自动忽略；片段只从**模板区**取文本节点（`<script>` / `<style>` 与注释先剔除，否则薄壳组件的 import 行会被当成一个巨型文案报假差异），`<script>` 里的长正文则通过单/双引号与**反引号模板字面量**补齐（`${}` 插值当分段边界）。
   7. 模板结构（标题层级、FAQ 折叠、内链事件委托、JSON-LD FAQ schema）统一由 `ToolSeoContent.vue` 维护，**不要在数据文件里写模板逻辑**；
-  8. `npm run build` 的 prebuild 会自动跑 `smoke-test`，其中 [4/6] 会校验「每个数据文件字段完整 + 薄壳引用正确」，新增数据文件无需改脚本。
+  8. `npm run build` 的 prebuild 会自动跑 `smoke-test`，其中 [4/6] 会校验「每个数据文件字段完整 + 薄壳引用正确」，新增数据文件无需改脚本；
+  9. **`introByPath` / `definitionByPath` / `faqByPath` 三族的键集合必须等于挂载该 SEO 组件的路由集合**：取不到键时渲染器静默降级（`faqByPath?.[currentPath] || []`），错键（复制兄弟页模板遗留）与漏登记都不报错、只留下空内容，因此由 `check-route-registry.mjs` 的 `[seoByPath]` 节双向拦截；FAQ 区块在专属问题与 `commonFaq` 皆空时整段不渲染。注：Sora 与 Midjourney 的页面结构暂时封存不动（仅允许数据内容修正），见 `docs/NEW_MODEL_CHECKLIST.md` §6.8。
 - **域名与 URL**：canonical / og:url / sitemap / llms.txt 一律从 `constants/site.js` 的 `SITE_ORIGIN` 拼接，不要在页面里硬编码域名。
 - **前后端契约（改请求参数必读）**：
   1. `npm run check:backend` 手动跑契约校验；`prebuild` 也会跑（后端目录缺失时跳过），保证「改路由/改字段/改枚举」不会静默失效；

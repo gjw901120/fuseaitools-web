@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['GeminiOmni', 'Gemini Omni Flash', 'Google', 'extend', 'video extend', 'continue clip', 'reference images', 'AI video', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Video Extend',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per second with credits.',
   priceFromApi: { modelKey: 'gemini-omni-flash-1-2-extend', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

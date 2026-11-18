@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['ElevenLabs', 'Multilingual v2', 'TTS', 'text to speech', 'voice synthesis', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Text to Speech',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per 1K characters with credits.',
   priceFromApi: { modelKey: 'elevenlabs_text_to_speech_multilingual', eligibleQuantityName: 'Credits per 1K characters' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

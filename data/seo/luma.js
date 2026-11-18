@@ -44,6 +44,18 @@ export default {
       }
     ]
   },
+  commonFaq: [
+    {
+      question: 'Do I need a local GPU for Luma?',
+      answer:
+        'No—Luma video modification runs in the cloud on FuseAITools. Use any modern browser; your clip is uploaded to cloud storage before submission.'
+    },
+    {
+      question: 'How is Luma priced on FuseAITools?',
+      answer:
+        'One flat credit charge per successful modification (ONCE), shown on the Modify Video button before you submit. New users get <strong>10 free credits</strong> on sign-up—see <a href="/pricing" class="seo-pricing-link">pricing</a> for plans and credit top-ups.'
+    }
+  ],
   sections: [
     {
       type: 'intro'

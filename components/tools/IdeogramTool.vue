@@ -264,6 +264,7 @@ import { useToast } from '~/composables/useToast'
 import { useApi } from '~/composables/useApi'
 import { useAuth } from '~/composables/useAuth'
 import { useModelPrice } from '~/composables/useModelPrice'
+import { createToolTabs } from '~/composables/useToolTabs'
 import { useRouter, useRoute } from 'vue-router'
 import { useRecordPolling } from '~/composables/useRecordPolling'
 
@@ -277,7 +278,9 @@ const { getUrlsForFiles } = useFileUploadUrlCache()
 const router = useRouter()
 const route = useRoute()
 
-const modeList = [
+// tab 单一数据源：modeTabToPath / pathToMode 由路由约定 /home/ideogram/{id} 自动派生（详见 useToolTabs）
+// 模板渲染读 m.id / m.icon，故 tab 定义不写 label
+const IDEOGRAM_TABS = [
   { id: 'v3-text-to-image', icon: 'fas fa-keyboard' },
   { id: 'v3-edit', icon: 'fas fa-paint-brush' },
   { id: 'v3-remix', icon: 'fas fa-sync-alt' },
@@ -286,18 +289,7 @@ const modeList = [
   { id: 'character-edit', icon: 'fas fa-user-edit' },
   { id: 'character-remix', icon: 'fas fa-users' }
 ]
-
-const modeTabToPath = {
-  'v3-text-to-image': '/home/ideogram/v3-text-to-image',
-  'v3-edit': '/home/ideogram/v3-edit',
-  'v3-remix': '/home/ideogram/v3-remix',
-  'v3-reframe': '/home/ideogram/v3-reframe',
-  'character': '/home/ideogram/character',
-  'character-edit': '/home/ideogram/character-edit',
-  'character-remix': '/home/ideogram/character-remix'
-}
-const pathToMode = {}
-Object.keys(modeTabToPath).forEach(k => { pathToMode[modeTabToPath[k]] = k })
+const { modeList, tabToPath: modeTabToPath, pathToTab: pathToMode } = createToolTabs(IDEOGRAM_TABS, '/home/ideogram')
 
 const mode = ref('v3-text-to-image')
 function goToTab (m) {

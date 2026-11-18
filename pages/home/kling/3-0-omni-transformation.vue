@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Kling', 'Kuaishou', '3.0 Omni', 'Video Transformation', 'video to video', 'AI video restyle', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Video to Video',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Billed by the actual uploaded video length with credits.',
   priceFromApi: { modelKey: 'kling-3.0-omni-transformation', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

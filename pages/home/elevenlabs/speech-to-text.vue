@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['ElevenLabs', 'Speech to Text', 'STT', 'transcription', 'diarization', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Speech to Text',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per minute with credits.',
   priceFromApi: { modelKey: 'elevenlabs_speech_to_text', eligibleQuantityName: 'Credits per minute' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

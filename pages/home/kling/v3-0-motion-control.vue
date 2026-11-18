@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Kling', 'Motion Control', '3.0', 'Kuaishou', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Motion Control',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per second with credits.',
   priceFromApi: { modelKey: 'kling-3.0-motion-control', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

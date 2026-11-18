@@ -13,45 +13,19 @@ export default {
   },
   badge: '🎬 Seedance 2 Mini · Lightweight Multimodal Video',
   introByPath: {
-    '/home/seedance/v2': {
-      title: '🎬 Seedance 2 Mini',
-      lead: 'Seedance 2 Mini (<code>seedance-2-mini</code>) is a lightweight multimodal video model on FuseAITools—same controls as Seedance 2 at <strong>480p or 720p</strong>. Set <strong>4–15 seconds</strong> on a slider, add optional <strong>first/last frames</strong> and reference <strong>images, videos, and audio</strong>, and enable the required <strong>web search</strong> switch.'
-    },
-    '/home/seedance/v2-5': {
+    '/home/seedance/v2-mini': {
       title: '🎬 Seedance 2 Mini',
       lead: 'Seedance 2 Mini (<code>seedance-2-mini</code>) is a lightweight multimodal video model on FuseAITools—same controls as Seedance 2 at <strong>480p or 720p</strong>. Set <strong>4–15 seconds</strong> on a slider, add optional <strong>first/last frames</strong> and reference <strong>images, videos, and audio</strong>, and enable the required <strong>web search</strong> switch.'
     }
   },
   definitionByPath: {
-    '/home/seedance/v2': {
-      title: 'What is Seedance 2 Mini?',
-      body: '<strong>Seedance 2 Mini</strong> on FuseAITools is a lightweight variant of Seedance 2—same multimodal inputs (prompt up to <strong>20,000 characters</strong>, first/last frames, reference images/videos/audio) at <strong>480p or 720p</strong> resolution. Duration is <strong>4–15 seconds</strong>; ideal for fast iteration, social clips, and cost-effective generation when 1080p/4K is not required.'
-    },
-    '/home/seedance/v2-5': {
+    '/home/seedance/v2-mini': {
       title: 'What is Seedance 2 Mini?',
       body: '<strong>Seedance 2 Mini</strong> on FuseAITools is a lightweight variant of Seedance 2—same multimodal inputs (prompt up to <strong>20,000 characters</strong>, first/last frames, reference images/videos/audio) at <strong>480p or 720p</strong> resolution. Duration is <strong>4–15 seconds</strong>; ideal for fast iteration, social clips, and cost-effective generation when 1080p/4K is not required.'
     }
   },
   faqByPath: {
-    '/home/seedance/v2': [
-      {
-        question: 'How is Seedance 2 Mini different from Seedance 2?',
-        answer: 'Seedance 2 Mini outputs at <strong>480p or 720p</strong> only (no 1080p/4K) and supports up to <strong>3 reference videos</strong> (vs 5 on Seedance 2). All other controls—prompt length, duration, aspect ratios, audio generation—are identical.'
-      },
-      {
-        question: 'How many reference files can Seedance 2 Mini use?',
-        answer: 'Up to <strong>9 images total</strong> (first frame + last frame + reference images), <strong>3 reference videos</strong>, and <strong>3 reference audios</strong>. First and last frames count toward the nine-image cap.'
-      },
-      {
-        question: 'Why is web search required on Seedance 2 Mini?',
-        answer: 'The form includes a mandatory <strong>web search</strong> toggle—the API expects this flag on every Seedance 2 Mini request. Leave it on unless product guidance changes.'
-      },
-      {
-        question: 'How is Seedance 2 Mini billed when I upload reference videos?',
-        answer: 'Pricing uses a <strong>per-second</strong> rate. With reference videos, credits multiply by <strong>ceil(reference video duration) + output duration</strong> (output clamped 4–15s). Without reference videos, only output seconds apply—see the Generate button for the exact total.'
-      }
-    ],
-    '/home/seedance/v2-5': [
+    '/home/seedance/v2-mini': [
       {
         question: 'How is Seedance 2 Mini different from Seedance 2?',
         answer: 'Seedance 2 Mini outputs at <strong>480p or 720p</strong> only (no 1080p/4K) and supports up to <strong>3 reference videos</strong> (vs 5 on Seedance 2). All other controls—prompt length, duration, aspect ratios, audio generation—are identical.'

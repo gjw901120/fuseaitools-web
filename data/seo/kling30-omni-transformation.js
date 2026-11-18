@@ -13,51 +13,7 @@ export default {
   },
   badge: '🎬 Kling 3.0 Omni · Video Transformation · Video-to-Video · 720p/1080p/4K',
   faqByPath: {
-    '/home/kling/3-0-omni-text-to-video': [
-      {
-        question: 'How is the cost calculated for Video Transformation?',
-        answer: 'The tool reads your uploaded video\'s duration, rounds it up to whole seconds, and matches that length against the selected resolution (720p, 1080p or 4K). There is no per-second selector and no audio or scene surcharge. Before you upload a video, a 5-second example price is shown.'
-      },
-      {
-        question: 'What are the source video requirements?',
-        answer: 'Exactly one MP4 or MOV file, between 3 and 15.5 seconds long, with edges between 700 and 4553 pixels, an aspect ratio between 0.4 and 2, and a frame rate between 24 and 60fps.'
-      },
-      {
-        question: 'When can I choose an aspect ratio?',
-        answer: 'With a video-only upload the aspect ratio stays <code>auto</code> and follows the source. Once you attach reference images, you can pick 16:9, 9:16 or 1:1 for the transformed output.'
-      },
-      {
-        question: 'Does Video Transformation generate audio?',
-        answer: 'No. Because a source video is always present, the vendor does not generate new audio, and the audio flag is kept off without affecting the credit cost.'
-      },
-      {
-        question: 'Do I need a local GPU?',
-        answer: 'No—Video Transformation runs in the cloud on FuseAITools. Credits are shown on the Generate button before you submit.'
-      }
-    ],
-    '/home/kling/3-0-omni-image-to-video': [
-      {
-        question: 'How is the cost calculated for Video Transformation?',
-        answer: 'The tool reads your uploaded video\'s duration, rounds it up to whole seconds, and matches that length against the selected resolution (720p, 1080p or 4K). There is no per-second selector and no audio or scene surcharge. Before you upload a video, a 5-second example price is shown.'
-      },
-      {
-        question: 'What are the source video requirements?',
-        answer: 'Exactly one MP4 or MOV file, between 3 and 15.5 seconds long, with edges between 700 and 4553 pixels, an aspect ratio between 0.4 and 2, and a frame rate between 24 and 60fps.'
-      },
-      {
-        question: 'When can I choose an aspect ratio?',
-        answer: 'With a video-only upload the aspect ratio stays <code>auto</code> and follows the source. Once you attach reference images, you can pick 16:9, 9:16 or 1:1 for the transformed output.'
-      },
-      {
-        question: 'Does Video Transformation generate audio?',
-        answer: 'No. Because a source video is always present, the vendor does not generate new audio, and the audio flag is kept off without affecting the credit cost.'
-      },
-      {
-        question: 'Do I need a local GPU?',
-        answer: 'No—Video Transformation runs in the cloud on FuseAITools. Credits are shown on the Generate button before you submit.'
-      }
-    ],
-    '/home/kling/3-0-omni-reference-to-video': [
+    '/home/kling/3-0-omni-transformation': [
       {
         question: 'How is the cost calculated for Video Transformation?',
         answer: 'The tool reads your uploaded video\'s duration, rounds it up to whole seconds, and matches that length against the selected resolution (720p, 1080p or 4K). There is no per-second selector and no audio or scene surcharge. Before you upload a video, a 5-second example price is shown.'
@@ -80,6 +36,18 @@ export default {
       }
     ]
   },
+  commonFaq: [
+    {
+      question: 'How do I try Kling 3.0 Omni Video Transformation on FuseAITools?',
+      answer:
+        'Open the Video Transformation page, upload exactly one source clip (MP4 or MOV, 3–15.5 seconds), describe the change in your prompt, optionally attach reference images to unlock fixed aspect ratios, then click Generate—credits show on the button before you submit. New users get <strong>10 free credits</strong> on sign-up.'
+    },
+    {
+      question: 'Where can I find my transformed videos?',
+      answer:
+        'Results preview on the page right after generation and stay in your FuseAITools account <strong>generation history</strong>, where you can re-download any earlier render.'
+    }
+  ],
   sections: [
     {
       type: 'intro',

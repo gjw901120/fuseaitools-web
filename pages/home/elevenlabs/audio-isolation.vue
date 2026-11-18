@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['ElevenLabs', 'Audio Isolation', 'vocal isolation', 'stem separation', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Audio Isolation',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per minute with credits.',
   priceFromApi: { modelKey: 'elevenlabs_audio_isolation', eligibleQuantityName: 'Credits per minute' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>

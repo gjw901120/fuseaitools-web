@@ -13,25 +13,7 @@ export default {
   },
   badge: '⚡ Qwen Z-Image · Fast T2I · Five Aspect Ratios',
   faqByPath: {
-    '/home/qwen/v2-text-to-image': [
-      {
-        question: 'What aspect ratios does Qwen Z-Image support?',
-        answer: 'Five options: <strong>1:1</strong> (square), <strong>4:3</strong> (landscape), <strong>3:4</strong> (portrait), <strong>16:9</strong> (widescreen), and <strong>9:16</strong> (vertical). Pick the one that fits your output format.'
-      },
-      {
-        question: 'How fast is Qwen Z-Image compared to v1 Classic?',
-        answer: 'Z-Image generates in <strong>3–15 seconds</strong>—significantly faster than v1 Classic with full parameters. It is optimized for rapid output with no steps or acceleration tuning needed.'
-      },
-      {
-        question: 'Do I need a local GPU for Qwen Z-Image?',
-        answer: 'No—Z-Image runs in the cloud on FuseAITools. Use any modern browser; credits are charged per successful generation.'
-      },
-      {
-        question: 'How is Qwen Z-Image priced on FuseAITools?',
-        answer: 'Credits are based on the aspect ratio selected—the exact amount appears on the Generate button. New users get <strong>10 free credits</strong> on sign-up—see <a href="/pricing" class="seo-pricing-link">pricing</a> for plans and member discounts.'
-      }
-    ],
-    '/home/qwen/v2-image-edit': [
+    '/home/qwen/z-image': [
       {
         question: 'What aspect ratios does Qwen Z-Image support?',
         answer: 'Five options: <strong>1:1</strong> (square), <strong>4:3</strong> (landscape), <strong>3:4</strong> (portrait), <strong>16:9</strong> (widescreen), and <strong>9:16</strong> (vertical). Pick the one that fits your output format.'
@@ -50,6 +32,18 @@ export default {
       }
     ]
   },
+  commonFaq: [
+    {
+      question: 'How do I try Qwen Z-Image on FuseAITools?',
+      answer:
+        'Open the Z-Image page, write a prompt (up to <strong>1000 characters</strong>), pick one of the <strong>5 aspect ratios</strong>, and click Generate—no advanced parameters to tune. Renders typically land in 3–15 seconds. New users get <strong>10 free credits</strong> on sign-up.'
+    },
+    {
+      question: 'Where can I find my generated images?',
+      answer:
+        'Results preview on the page right after generation and stay in your FuseAITools account <strong>generation history</strong>, where you can re-download any earlier image.'
+    }
+  ],
   sections: [
     {
       type: 'intro',

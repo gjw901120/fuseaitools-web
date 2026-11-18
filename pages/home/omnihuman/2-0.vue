@@ -23,21 +23,8 @@ const seoConfig = await useToolSEOAsync({
   keywords: ['Omnihuman', 'ByteDance', '2.0', 'Audio to Video', 'audio-driven', 'lip sync', 'digital human', 'AI video', 'FuseAITools'],
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Audio to Video',
-  offers: { price: '0', priceCurrency: 'USD' },
   offerDescription: 'Pay per second with credits.',
   priceFromApi: { modelKey: 'omnihuman-2-0', eligibleQuantityName: 'Credits Required' }
 })
 useHead(seoConfig)
 </script>
-
-<style scoped>
-.tool-page {
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-</style>
