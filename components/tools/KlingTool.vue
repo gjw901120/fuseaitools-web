@@ -13,7 +13,7 @@
     <div class="mode-tabs-wrap">
       <div class="mode-tabs">
         <div
-          v-for="m in modeList"
+          v-for="m in visibleModeList"
           :key="m.id"
           class="mode-tab"
           :class="tabClass(m.id)"
@@ -902,7 +902,15 @@ const KLING_TABS = [
 ]
 const { modeList, tabToPath: modeTabToPath, pathToTab: pathToMode } = createToolTabs(KLING_TABS, '/home/kling')
 
+// 图像/视频上下文切分（同 GrokToolCore tabsByCtx 模式）：4.0 Image 页只展示图像 tab，
+// 视频各 tab 页不出现 4.0 Image，避免 image 入口与 video 工具页混排
+const KLING_IMAGE_MODE_IDS = ['4-0-image']
+
 const mode = ref('v2-5-turbo-image-to-video-pro')
+const isKlingImageContext = computed(() => KLING_IMAGE_MODE_IDS.includes(mode.value))
+const visibleModeList = computed(() =>
+  modeList.filter(t => isKlingImageContext.value === KLING_IMAGE_MODE_IDS.includes(t.id))
+)
 function goToTab(m) {
   mode.value = m
   if (m === 'v3-0-motion-control' && (formData.mode !== 'std' && formData.mode !== 'pro')) formData.mode = 'std'
