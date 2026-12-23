@@ -418,6 +418,11 @@ watchPathIncludes: '{pathFragment}'   // 如 'v3-0-video'，命中则回顶/滚�
 
 > 已接入：`/pricing`、`/news`、`/about`、`/credits`。
 
+**新工具组件（工具页）暗色接入**：`/home/**` 路由本身已由 `useFluxThemeRoute` 全量放行（`path.startsWith('/home')`），但工具根容器底色靠 `assets/css/flux-theme.css` 中 `.home-layout--flux .tool-interface-slot .xxx-tool` 的**枚举白名单**着色——⚠️ 历史高频遗漏（HappyWan、SeedAudio 曾漏登出现白底）。新工具父组件落地后必须：
+
+1. 把组件根类名（如 `.seed-audio-tool`）加入该枚举块；
+2. 扫描 scoped 样式中**未被通用覆写命中的自有卡片类**（generic 已覆盖 `config-panel`/`result-panel`/`upload-area`/`tab-option`/`mode-tab`/`empty-state`/`usage-tips` 等），对仍写死浅色底的类（如 SeedAudio 的 `.audio-track`/`.ref-chip`）在同文件补 flux 令牌覆写。
+
 ---
 
 ## 6.7 路由登记：三张 SEO 表 + 首页入口（⚠️ 历史高频遗漏）
@@ -495,7 +500,8 @@ chat 工具页（`/home/{gpt,deepseek,claude,gemini,grok-chat,kimi}/generate`）
 | 23g | sitemap 新增各新页面 `loc` 条目 | `server/routes/sitemap.xml.js` |
 | 23h | 面包屑短标签新增各新页面路由 | `utils/toolBreadcrumbs.js` |
 | 23i | prerender 清单新增各新页面路由（父页缺失时一并补） | `nuxt.config.js` |
-| 23j | 首页「100+ AI Models」画廊对应分类行加入口卡片（新工具父页必需） | `components/ImageGallery.vue` |
+| 23j | 首页「100+ AI Models」画廊对应分类行加入口卡片（新工具父页必需，注意放对 Chat/Image/Audio/Video 行） | `components/ImageGallery.vue` |
+| 23k | 工具根类名已加入 flux-theme 枚举白名单，自有浅色卡片类已补覆写（见 §6.6，漏登即白底） | `assets/css/flux-theme.css` |
 | 24 | 后端价格接口已有 `{priceModelKey}` 定价规则 | 后端（非前端） |
 | 25 | 后端 API 已部署 `{backendPath}` 接口 | 后端（非前端） |
 

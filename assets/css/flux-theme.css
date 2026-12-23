@@ -391,6 +391,8 @@
 .home-layout--flux .tool-interface-slot .pixverse-tool,
 .home-layout--flux .tool-interface-slot .vidu-tool,
 .home-layout--flux .tool-interface-slot .gemini-omni-tool,
+.home-layout--flux .tool-interface-slot .happywan-tool,
+.home-layout--flux .tool-interface-slot .seed-audio-tool,
 .home-layout--flux .tool-interface-slot .omnihuman-tool {
   background: var(--flux-card) !important;
   border: 1px solid var(--flux-border) !important;
@@ -840,6 +842,17 @@
 
 .home-layout--flux .file-preview {
   background: var(--flux-bg-elevated) !important;
+}
+
+/* Seed Audio：音频轨卡片 / 参考音色 chips */
+.home-layout--flux .audio-track,
+.home-layout--flux .ref-chip {
+  background: var(--flux-card) !important;
+  border-color: var(--flux-border) !important;
+}
+
+.home-layout--flux .action-btn:hover {
+  background: var(--flux-card-hover) !important;
 }
 
 /* ChatInterface（GPT/Claude 等） */

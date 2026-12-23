@@ -84,7 +84,7 @@ export const routeToToolMap = {
   '/home/kling/4-0-flash-reference-to-video': 'Kling',
   '/home/kling/4-0-keyframe-to-video': 'Kling',
   '/home/kling/4-0-reference-to-video': 'Kling',
-  '/home/kling/4-0-image': 'Kling',
+  '/home/kling/4-0-image': 'KlingImage',
   '/home/grok/text-to-video': 'GrokVideo',
   '/home/grok/image-to-video': 'GrokVideo',
   '/home/grok/video-1-5-preview': 'GrokVideo',

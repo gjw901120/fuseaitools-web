@@ -191,6 +191,12 @@ const imageModelsList = [
     title: 'Grok',
     logo: '/tools-logo/Grok.png',
     route: '/home/grok'
+  },
+  {
+    // 与 Video 行同指聚合页（同 Grok 模式）；工具页内 4.0 Image 已通过 routeKey KlingImage 归入 Image 分类
+    title: 'Kling',
+    logo: '/tools-logo/Kling.png',
+    route: '/home/kling'
   }
 ]
 
@@ -208,6 +214,11 @@ const audioModels = ref([
     title: 'Elevenlabs',
     logo: '/tools-logo/Elevenlabs.png',
     route: '/home/elevenlabs'
+  },
+  {
+    title: 'SeedAudio',
+    logo: '/tools-logo/Seed.png',
+    route: '/home/seed-audio'
   }
 ])
 
@@ -286,11 +297,6 @@ const videoModels = ref([
     title: 'HappyWan',
     logo: '/tools-logo/HappyWan.png',
     route: '/home/happywan'
-  },
-  {
-    title: 'SeedAudio',
-    logo: '/tools-logo/Seed.png',
-    route: '/home/seed-audio'
   }
 ])
 </script>

@@ -132,6 +132,7 @@ export const useHomeLayout = () => {
     'Imagen4': '/home/imagen4/imagen4-generate',
     'Grok': '/home/grok/text-to-image',
     'GrokVideo': '/home/grok/text-to-video',
+    'KlingImage': '/home/kling/4-0-image',
     'Omnihuman': '/home/omnihuman/1-5',
     'GeminiOmni': '/home/gemini-omni/1-2',
     'Vidu': '/home/vidu/q4-image-to-video',
@@ -410,6 +411,17 @@ export const useHomeLayout = () => {
       name: 'Kling',
       type: 'video',
       description: 'Kling is the latest AI video generation model from Kuaishou Kling, designed for text-to-video and image-to-video creation. Compared to earlier versions, it features better prompt adherence, more fluid motion, consistent artistic styles, and realistic physics simulation.',
+      icon: '/tools-logo/Kling.png',
+      rating: 4.6,
+      usageCount: 0
+    },
+    {
+      // 图像通道独立身份（同 Grok/GrokVideo 模式）：/home/kling/4-0-image 归入 Image 分类
+      id: 36,
+      name: 'Kling',
+      routeKey: 'KlingImage',
+      type: 'image',
+      description: 'Kling image: 4.0 text-to-image, image-to-image and subject referencing, up to 8K with 2–10 coherent images per run',
       icon: '/tools-logo/Kling.png',
       rating: 4.6,
       usageCount: 0
