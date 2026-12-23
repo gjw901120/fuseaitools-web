@@ -253,6 +253,7 @@ const toolRouteMap = {
   'Seedance': '/home/seedance/v1-lite-text-to-video',
   'Hailuo': '/home/hailuo/image-to-video-pro',
   'Kling': '/home/kling/v2-5-turbo-image-to-video-pro',
+  'KlingImage': '/home/kling/4-0-image',
   'Seedream': '/home/seedream/5-lite-text-to-image',
   'Qwen': '/home/qwen/text-to-image',
   'Imagen4': '/home/imagen4/imagen4-generate',
@@ -705,6 +706,17 @@ const allToolsList = [
     name: 'Kling',
     type: 'video',
     description: 'Kling is the latest AI video generation model from Kuaishou Kling, designed for text-to-video and image-to-video creation. Compared to earlier versions, it features better prompt adherence, more fluid motion, consistent artistic styles, and realistic physics simulation.',
+    icon: '/tools-logo/Kling.png',
+    rating: 4.6,
+    usageCount: 0
+  },
+  {
+    // 图像通道独立身份（同 Wan/WanVideo 模式）：Image 分类下只链 4.0 Image，Video 分类不受影响
+    id: 26,
+    name: 'Kling',
+    routeKey: 'KlingImage',
+    type: 'image',
+    description: '可灵 Kling：4.0 图像生成（文生图 / 图生图 / 主体参考，最高 8K）',
     icon: '/tools-logo/Kling.png',
     rating: 4.6,
     usageCount: 0
