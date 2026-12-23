@@ -281,6 +281,16 @@ const videoModels = ref([
     title: 'PixVerse',
     logo: '/tools-logo/PixVerse.svg',
     route: '/home/pixverse'
+  },
+  {
+    title: 'HappyWan',
+    logo: '/tools-logo/HappyWan.png',
+    route: '/home/happywan'
+  },
+  {
+    title: 'SeedAudio',
+    logo: '/tools-logo/Seed.png',
+    route: '/home/seed-audio'
   }
 ])
 </script>

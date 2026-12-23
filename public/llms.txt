@@ -60,13 +60,17 @@ FuseAITools integrates third-party and in-house models (GPT, Claude, Wan, HappyH
 - [Flux 2 Pro Image to Image](https://www.fuseaitools.com/home/flux-kontext/flux-2-pro-image-to-image): Pro-tier editing of 1–8 reference images with prompts 3–5000 chars.
 - [Flux 3 Klein Text to Image](https://www.fuseaitools.com/home/flux-kontext/flux-3-klein-text-to-image): Prompts up to 5000 chars, 1K/2K/4K, nine aspect ratios plus auto, 1–4 images per run; credits scale by resolution and count.
 - [Flux 3 Klein Image Editing](https://www.fuseaitools.com/home/flux-kontext/flux-3-klein-edit-image): Upload 1–10 reference images, 1K/2K/4K, nine aspect ratios, 1–4 outputs; credits scale by resolution and count.
-- [Nano Banana Overview](https://www.fuseaitools.com/home/nano-banana): Google Gemini Flash Image—T2I, I2I, Pro 4K, NB2; 10 free credits on sign-up.
+- [Nano Banana Overview](https://www.fuseaitools.com/home/nano-banana): Google Gemini Flash Image—T2I, I2I, Pro 4K, NB2, and the NB3 family (8K generation, layers, segment, upscale); 10 free credits on sign-up.
 - [Nano Banana Text to Image](https://www.fuseaitools.com/home/nano-banana/generate): Prompt-only, eleven aspect ratios, PNG/JPEG, up to 5000 chars.
 - [Nano Banana Image to Image](https://www.fuseaitools.com/home/nano-banana/edit): Edit 1–10 images with natural-language prompts.
 - [Nano Banana Pro Generate](https://www.fuseaitools.com/home/nano-banana/pro-generate): 1–10 reference images, 1K/2K/4K resolution.
 - [Nano Banana 2](https://www.fuseaitools.com/home/nano-banana/nano-banana-2): Up to 20k prompt, optional 0–14 images, fifteen aspect ratios.
 - [Nano Banana 2 Lite](https://www.fuseaitools.com/home/nano-banana/nano-banana-2-lite): Unified T2I & I2I in one mode—prompts up to 20k chars, optional 0–10 references, fifteen aspect ratios, single flat price.
 - [Nano Banana 2.1](https://www.fuseaitools.com/home/nano-banana/nano-banana-2-1): High-resolution 1K/2K/4K output, prompts up to 20k chars, optional 0–10 references, fifteen aspect ratios; per-resolution pricing.
+- [Nano Banana 3](https://www.fuseaitools.com/home/nano-banana/nano-banana-3): Unified generation and editing up to 8K—20k prompts, optional 0–14 images, reference video, mask editing, background control; flat per-job price by resolution.
+- [Nano Banana 3 Layer Decomposition](https://www.fuseaitools.com/home/nano-banana/nano-banana-3-layer-decomposition): Split one image into a base plus 3–6 reusable PNG element layers, up to 8K; billed per job, not per layer.
+- [Nano Banana 3 Segment](https://www.fuseaitools.com/home/nano-banana/nano-banana-3-segment): Cut 1–6 objects out of one image as transparent PNGs by text description or a red-marked annotation; original or centered placement.
+- [Nano Banana 3 Upscale](https://www.fuseaitools.com/home/nano-banana/nano-banana-3-upscale): Enlarge one image to 2K, 4K, or 8K with auto/JPEG/PNG/WebP output; flat credit price by target resolution.
 - [Seedream Overview](https://www.fuseaitools.com/home/seedream): ByteDance Seedream image tools—5 Lite, 5 Pro, 5 Flash, and 5.5 tiers; pairs with Seedance video; 10 free credits on sign-up.
 - [Seedream 5 Lite Text to Image](https://www.fuseaitools.com/home/seedream/5-lite-text-to-image): Text-to-image at 2K/3K, nine aspect ratios, prompts up to 2995 chars.
 - [Seedream 5 Lite Image to Image](https://www.fuseaitools.com/home/seedream/5-lite-image-to-image): Edit 1–5 images with prompts—style, lighting, or frame prep for Seedance.
@@ -76,7 +80,7 @@ FuseAITools integrates third-party and in-house models (GPT, Claude, Wan, HappyH
 - [Seedream 5 Flash Text to Image](https://www.fuseaitools.com/home/seedream/5-flash-text-to-image): Fast ByteDance generation—prompts up to 5000 chars, eight aspect ratios, 1K/1.5K/2K at one price.
 - [Seedream 5 Flash Image to Image](https://www.fuseaitools.com/home/seedream/5-flash-image-to-image): Up to 10 references (30MB each), 5000-char prompt, 1K/1.5K/2K.
 - [Seedream 5 Flash Layer Decomposition](https://www.fuseaitools.com/home/seedream/5-flash-layer-decomposition): One source image into editable PNG layers with optional <bbox> targeting.
-- [Seedream 5.5 Text to Image](https://www.fuseaitools.com/home/seedream/5-5-text-to-image): Latest ByteDance image model—prompts up to 5000 chars, eight aspect ratios, background control, 1K/1.5K/2K.
+- [Seedream 5.5 Text to Image](https://www.fuseaitools.com/home/seedream/5-5-text-to-image): Latest ByteDance image model—prompts up to 5000 chars, eight aspect ratios, background control, 1K/1.5K/2K/3K.
 - [Seedream 5.5 Image to Image](https://www.fuseaitools.com/home/seedream/5-5-image-to-image): Edit or composite 1–10 references with prompt up to 5000 chars, optional auto aspect ratio.
 - [Seedream 5.5 Layer Decomposition](https://www.fuseaitools.com/home/seedream/5-5-layer-decomposition): PNG layer decomposition with optional <bbox> targeting, 2–100 outputs, text recognition.
 - [Qwen Image](https://www.fuseaitools.com/home/qwen): Qwen image tools overview.
@@ -143,6 +147,9 @@ Kling spans v2.5 Turbo through 4.0 Flash: text/image-to-video, motion control, 3
 - [Kling 3.0 Omni Video Transformation](https://www.fuseaitools.com/home/kling/3-0-omni-transformation): Restyle one uploaded source video (3–15.5s) with prompt and optional references; billing follows actual uploaded length.
 - [Kling 4.0 Flash Keyframe to Video](https://www.fuseaitools.com/home/kling/4-0-flash-keyframe-to-video): Animate an optional @first_frame image with prompt up to 8000 chars, 3–20s at 720p/1080p, billed per second.
 - [Kling 4.0 Flash Reference to Video](https://www.fuseaitools.com/home/kling/4-0-flash-reference-to-video): Up to 10 reference images, 5 videos and 7 named subjects, 3–20s at 720p/1080p, no_video/with_video pricing.
+- [Kling 4.0 Keyframe to Video](https://www.fuseaitools.com/home/kling/4-0-keyframe-to-video): Chain a first frame, up to 8 ordered middle keyframes and a last frame, prompt up to 8000 chars, 3–30s at 720p/1080p/4K with SDR or HDR, billed per second.
+- [Kling 4.0 Reference to Video](https://www.fuseaitools.com/home/kling/4-0-reference-to-video): Up to 10 images, 5 videos, 7 subjects and 3 voices (15 assets), 3–30s up to 4K HDR, no_video/with_video pricing.
+- [Kling 4.0 Image](https://www.fuseaitools.com/home/kling/4-0-image): One entry for text-to-image, image-to-image and subject referencing—prompt up to 20000 chars, ≤10 references or subjects, 2K/4K/8K, series mode 1–10 images billed per image.
 - [Kling AI Avatar Standard](https://www.fuseaitools.com/home/kling/ai-avatar-standard): Talking-head video from avatar image, audio, and prompt up to 5000 chars.
 - [Kling AI Avatar Pro](https://www.fuseaitools.com/home/kling/ai-avatar-pro): High-quality talking-head video from avatar image, audio, and prompt.
 
@@ -150,7 +157,7 @@ Kling spans v2.5 Turbo through 4.0 Flash: text/image-to-video, motion control, 3
 
 Seedance covers ByteDance video models: v1 Lite/Pro (5/10s up to 1080p), 1.5 Pro (4/8/12s with optional audio), and the Seedance 2 family—2 Fast / 2 / 2 Mini / 2.5 multimodal with first/last frame and reference media (4–30s). Pairs with Seedream for ByteDance image-to-video pipelines.
 
-- [Seedance Overview](https://www.fuseaitools.com/home/seedance): Ten workflows from v1 Lite/Pro through Seedance 2.5; 10 free credits on sign-up.
+- [Seedance Overview](https://www.fuseaitools.com/home/seedance): Eleven workflows from v1 Lite/Pro through Seedance 2.6; 10 free credits on sign-up.
 - [Seedance v1 Lite Text to Video](https://www.fuseaitools.com/home/seedance/v1-lite-text-to-video): Text-to-video with 16:9–9:21 ratios, 480p–1080p, 5s/10s.
 - [Seedance v1 Lite Image to Video](https://www.fuseaitools.com/home/seedance/v1-lite-image-to-video): Animate one image with optional end frame.
 - [Seedance v1 Pro Text to Video](https://www.fuseaitools.com/home/seedance/v1-pro-text-to-video): Pro T2V with 21:9 ultra-wide support.
@@ -160,7 +167,8 @@ Seedance covers ByteDance video models: v1 Lite/Pro (5/10s up to 1080p), 1.5 Pro
 - [Seedance 2 Fast](https://www.fuseaitools.com/home/seedance/v2-fast): Multimodal video with up to 3 reference videos.
 - [Seedance 2](https://www.fuseaitools.com/home/seedance/v2): Full multimodal with up to 5 reference videos.
 - [Seedance 2 Mini](https://www.fuseaitools.com/home/seedance/v2-mini): Lightweight multimodal—first/last frame and up to 3 reference videos, 4–15s at 480p/720p.
-- [Seedance 2.5](https://www.fuseaitools.com/home/seedance/v2-5): Multimodal video with first/last frame and up to 3 reference videos, 4–30s at 480p/720p/1080p.
+- [Seedance 2.5](https://www.fuseaitools.com/home/seedance/v2-5): Multimodal video with first/last frame and up to 3 reference videos, 4–30s at 480p/720p/1080p/4K.
+- [Seedance 2.6](https://www.fuseaitools.com/home/seedance/v2-6): Flagship omni multimodal—up to 30 images/10 videos/10 audios, optional prompt, reference/edit/extend tasks, 4–30s at 720p/1080p/4K, MP4/MOV.
 
 ## Video — Veo3
 
@@ -247,6 +255,12 @@ Hailuo 2.3 (MiniMax) image-to-video: one image + prompt, 6s/10s at 768P/1080P (1
 - [PixVerse V6 Max Text to Video](https://www.fuseaitools.com/home/pixverse/v6-max-text-to-video): Max-tier generation from a prompt (1–5000 chars), 8 aspect ratios, 360p–1080p, 1–15s.
 - [PixVerse V6 Max Image to Video](https://www.fuseaitools.com/home/pixverse/v6-max-image-to-video): Max-tier generation from exactly one first-frame image; output follows the image aspect ratio.
 
+## Video — HappyWan
+
+- [HappyWan Overview](https://www.fuseaitools.com/home/happywan): HappyWan unified-entry video family; 10 free credits on sign-up.
+- [HappyWan Video](https://www.fuseaitools.com/home/happywan/video): One form for text, first/last frame, or up to 50 images + 10 videos + 10 audio with auto/reference/edit/extend task types; 2–45s, 480p–1080p, billed per second × resolution.
+- [HappyWan Prime Video](https://www.fuseaitools.com/home/happywan/video-prime): Premium lane—same inputs plus 4K with HDR, UHD/DCI ratios, and input_video/output_video pricing scenes.
+
 ## Audio — Suno
 
 - [Suno](https://www.fuseaitools.com/home/suno): AI music generation overview (generate, extend, vocals, and more).
@@ -265,6 +279,16 @@ Hailuo 2.3 (MiniMax) image-to-video: one image + prompt, 6s/10s at 768P/1080P (1
 - [ElevenLabs Speech-to-Text](https://www.fuseaitools.com/home/elevenlabs/speech-to-text): Upload audio up to 200MB for transcripts with diarization, event tags, and word-level timeline.
 - [ElevenLabs Sound Effect v2](https://www.fuseaitools.com/home/elevenlabs/sound-effect-v2): Generate SFX from text descriptions with duration, loop, and intensity controls.
 - [ElevenLabs Audio Isolation](https://www.fuseaitools.com/home/elevenlabs/audio-isolation): Extract vocals or instruments from mixed audio uploads up to 10MB.
+
+## Audio — Seed Audio 1.5
+
+ByteDance Seed Audio 1.5 covers four per-second-billed audio workflows: scripted text-to-audio with voice references, video scoring, 30-language video dubbing, and promptable stem separation.
+
+- [Seed Audio Overview](https://www.fuseaitools.com/home/seed-audio): Four audio workflows from ByteDance; 10 free credits on sign-up.
+- [Seed Audio Text to Audio](https://www.fuseaitools.com/home/seed-audio/text-to-audio): Quoted script (≤10000 chars) to performed audio; ≤6 voice references or one scene image; 1–3600s.
+- [Seed Audio Video to Audio](https://www.fuseaitools.com/home/seed-audio/video-to-audio): Score an MP4/MOV clip (4–360s, ≤200MB) with voiceover, dialogue, and music from a prompt.
+- [Seed Audio Video Dubbing](https://www.fuseaitools.com/home/seed-audio/video-dubbing): Translate a Chinese or English video into 30 languages with original timing kept.
+- [Seed Audio Separation](https://www.fuseaitools.com/home/seed-audio/audio-separation): Split MP3/WAV tracks (2–360s, ≤90MB) into dialogue, effects, and music—or custom stems.
 
 ## Optional
 

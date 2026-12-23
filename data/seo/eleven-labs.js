@@ -307,6 +307,10 @@ export default {
     {
       pricing: false,
       html: '🔗 <strong>ElevenLabs pipeline tip</strong> Narrate with <a href="/home/elevenlabs/multilingual-v2" class="seo-inline-link" >Multilingual v2</a> or <a href="/home/elevenlabs/turbo-2-5" class="seo-inline-link" >Turbo 2.5</a> , transcribe meetings via <a href="/home/elevenlabs/speech-to-text" class="seo-inline-link" >Speech-to-Text</a> , design SFX with <a href="/home/elevenlabs/sound-effect-v2" class="seo-inline-link" >Sound Effect v2</a> , and split stems with <a href="/home/elevenlabs/audio-isolation" class="seo-inline-link" >AI Audio Isolation</a> . For full music tracks, pair with <a href="/home/suno/generate" class="seo-inline-link" >Suno Music Generation</a> .'
+    },
+    {
+      pricing: false,
+      html: '🎙️ Working from video instead of a voice library? <a href="/home/seed-audio/video-to-audio" class="seo-inline-link">Seed Audio Video to Audio</a> scores a clip from a script, <a href="/home/seed-audio/video-dubbing" class="seo-inline-link">Video Dubbing</a> translates it into 30 languages, and <a href="/home/seed-audio/audio-separation" class="seo-inline-link">Audio Separation</a> pulls stems—all billed per second.'
     }
   ]
 }

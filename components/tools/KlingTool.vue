@@ -6,7 +6,7 @@
       </div>
       <div class="tool-details">
         <h3>Kling</h3>
-        <p class="tool-description">Kling on FuseAITools—video generation across v2.5 Turbo, 2.6, and 3.0 tiers, plus a separate AI Avatar line for audio-driven talking heads.</p>
+        <p class="tool-description">Kling on FuseAITools—video generation across v2.5 Turbo, 2.6, and 3.0 tiers, a separate AI Avatar line for audio-driven talking heads, and <strong>4.0 Image</strong> for text-to-image / image-to-image up to 8k with series mode.</p>
       </div>
     </div>
 
@@ -589,6 +589,185 @@
               </div>
             </div>
 
+            <!-- Kling 4.0（正式版）keyframe / reference to video -->
+            <div v-if="isKling40Mode">
+              <div class="form-group" v-if="isK40Keyframe">
+                <label class="form-label">First frame image (optional)</label>
+                <UploadImage :readonly="isDetailView" ref="k40FirstFrameRef" input-id="kling-k40-first" label="" upload-text="Click to upload first frame" upload-hint="Referenced as @first_frame; JPEG/PNG/WebP; max 10MB" :max-files="1" :max-file-size="10*1024*1024" accept="image/jpeg,image/png,image/webp" :multiple="false" @update:files="handleK40FirstFrame" />
+                <span v-if="isUploadingK40FirstFrame" class="form-hint">Uploading...</span>
+                <p v-else class="form-hint">When a first frame is set, the output follows its aspect ratio.</p>
+              </div>
+              <div class="form-group" v-if="isK40Keyframe">
+                <label class="form-label">Middle keyframes (optional)</label>
+                <UploadImage :readonly="isDetailView" ref="k40KeyframeRef" input-id="kling-k40-keyframes" label="" upload-text="Click to upload keyframes" upload-hint="Up to 8 images in chronological order; referenced as @keyframe_1, @keyframe_2, …" :max-files="8" :max-file-size="10*1024*1024" accept="image/jpeg,image/png,image/webp" :multiple="true" @update:files="handleK40Keyframes" />
+                <span v-if="isUploadingK40Keyframes" class="form-hint">Uploading...</span>
+                <p v-else-if="formData.k40_keyframe_urls.length" class="form-hint">{{ formData.k40_keyframe_urls.length }} / 8 keyframes — the clip passes through them in order.</p>
+              </div>
+              <div class="form-group" v-if="isK40Keyframe">
+                <label class="form-label">Last frame image (optional)</label>
+                <UploadImage :readonly="isDetailView" ref="k40LastFrameRef" input-id="kling-k40-last" label="" upload-text="Click to upload last frame" upload-hint="Referenced as @last_frame; JPEG/PNG/WebP; max 10MB" :max-files="1" :max-file-size="10*1024*1024" accept="image/jpeg,image/png,image/webp" :multiple="false" @update:files="handleK40LastFrame" />
+                <span v-if="isUploadingK40LastFrame" class="form-hint">Uploading...</span>
+              </div>
+              <div class="form-group" v-if="isK40Reference">
+                <label class="form-label">Reference images (optional)</label>
+                <UploadImage :readonly="isDetailView" ref="k40RefImageRef" input-id="kling-k40-r2v-img" label="" upload-text="Click to upload images" upload-hint="Up to 10 images; referenced as @image_1, @image_2, …" :max-files="10" :max-file-size="10*1024*1024" accept="image/jpeg,image/jpg,image/png" :multiple="true" @update:files="handleK40RefImages" />
+                <span v-if="isUploadingK40RefImage" class="form-hint">Uploading...</span>
+              </div>
+              <div class="form-group" v-if="isK40Reference">
+                <label class="form-label">Reference videos (optional)</label>
+                <div class="kling-video-upload">
+                  <div class="kling-video-trigger" :class="{ 'has-video': formData.k40_ref_video_urls.length }">
+                    <input ref="k40RefVideoInput" type="file" accept="video/mp4,video/quicktime,video/x-matroska" class="kling-video-file-input" @change="handleK40RefVideo" />
+                    <div class="kling-video-trigger-inner" @click="k40RefVideoInput && k40RefVideoInput.click()">
+                      <i class="fas fa-cloud-upload-alt"></i>
+                      <span>Click to upload videos</span>
+                      <small>Up to 5 videos (MP4/MOV/MKV); referenced as @video_1, @video_2, …</small>
+                    </div>
+                  </div>
+                  <div v-if="isUploadingK40RefVideo" class="kling-video-uploading"><i class="fas fa-spinner fa-spin"></i> Uploading video...</div>
+                  <div v-if="formData.k40_ref_video_urls.length && !isUploadingK40RefVideo" class="kling-video-display">
+                    <div v-for="(u, i) in formData.k40_ref_video_urls" :key="'k40-rv-' + i" class="kling-video-preview-wrap">
+                      <video :src="u" class="kling-video-preview" controls preload="metadata"></video>
+                    </div>
+                  </div>
+                </div>
+                <p class="form-hint">Uploading a reference video switches billing to the with_video rate.</p>
+              </div>
+              <div class="form-group" v-if="isK40Reference && formData.k40_ref_video_urls.length">
+                <label class="form-label">Keep original sound</label>
+                <div class="tab-group">
+                  <button type="button" class="tab-option" :class="k40SoundOffClass()" @click="formData.k40_keep_original_sound = false">Off</button>
+                  <button type="button" class="tab-option" :class="k40SoundOnClass()" @click="formData.k40_keep_original_sound = true">On</button>
+                </div>
+                <p class="form-hint">Preserve the reference videos' original audio (only applies when videos are uploaded).</p>
+              </div>
+              <div class="form-group" v-if="isK40Reference">
+                <label class="form-label">Subject elements (optional)</label>
+                <p class="form-hint">Reusable subjects referenced as @name in the prompt (up to 7, ≤3 video). An optional voice audio can be bound to each subject.</p>
+                <div class="shots-list">
+                  <div class="shot-card" v-for="(el, idx) in formData.k40_elements" :key="'k40-el-' + idx">
+                    <div class="shot-title">Element {{ idx + 1 }}</div>
+                    <input v-model="el.name" type="text" class="form-input" placeholder="Name (e.g. dog)" />
+                    <textarea v-model="el.description" class="shot-text" rows="2" placeholder="Description"></textarea>
+                    <UploadImage :readonly="isDetailView" :ref="(x) => setK40ElementRef(idx, x)" :input-id="'kling-k40-el-' + idx" label="" upload-text="Upload subject media" upload-hint="Images or video" :max-files="8" :max-file-size="10*1024*1024" accept="image/jpeg,image/jpg,image/png,video/mp4,video/quicktime" :multiple="true" @update:files="(files) => handleK40ElementImages(idx, files)" />
+                    <label class="btn-secondary k40-voice-btn">
+                      <input type="file" accept="audio/mpeg,audio/wav,audio/x-wav,audio/aac,audio/mp4,audio/ogg" class="file-input-hidden" @change="handleK40ElementVoice($event, idx)" />
+                      <i class="fas fa-microphone"></i> {{ el.voice_url ? 'Voice uploaded — replace' : 'Bind voice (optional)' }}
+                    </label>
+                    <button type="button" class="btn-secondary" @click="removeK40Element(idx)">Remove element</button>
+                  </div>
+                </div>
+                <button v-if="formData.k40_elements.length < 7" type="button" class="add-shot" @click="addK40Element"><i class="fas fa-plus"></i> Add element</button>
+              </div>
+              <div class="form-group" v-if="isK40Reference">
+                <label class="form-label">Voice references (optional)</label>
+                <p class="form-hint">Standalone voice clips referenced as @name in the prompt (up to 3).</p>
+                <div class="shots-list">
+                  <div class="shot-card" v-for="(v, idx) in formData.k40_voices" :key="'k40-voice-' + idx">
+                    <div class="shot-title">Voice {{ idx + 1 }}</div>
+                    <input v-model="v.name" type="text" class="form-input" placeholder="Name (e.g. narrator)" />
+                    <label class="btn-secondary k40-voice-btn">
+                      <input type="file" accept="audio/mpeg,audio/wav,audio/x-wav,audio/aac,audio/mp4,audio/ogg" class="file-input-hidden" @change="handleK40VoiceAudio($event, idx)" />
+                      <i class="fas fa-volume-up"></i> {{ v.audio_url ? 'Audio uploaded — replace' : 'Upload voice audio' }}
+                    </label>
+                    <audio v-if="v.audio_url" :src="v.audio_url" controls class="detail-ref-audio"></audio>
+                    <button type="button" class="btn-secondary" @click="removeK40Voice(idx)">Remove voice</button>
+                  </div>
+                </div>
+                <button v-if="formData.k40_voices.length < 3" type="button" class="add-shot" @click="addK40Voice"><i class="fas fa-plus"></i> Add voice</button>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Resolution</label>
+                <div class="tab-group">
+                  <button type="button" class="tab-option" :class="k40ResClass('720p')" @click="setK40Res('720p')">720p</button>
+                  <button type="button" class="tab-option" :class="k40ResClass('1080p')" @click="setK40Res('1080p')">1080p</button>
+                  <button type="button" class="tab-option" :class="k40ResClass('4k')" @click="setK40Res('4k')">4K</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Dynamic range</label>
+                <div class="tab-group">
+                  <button type="button" class="tab-option" :class="k40DrClass('sdr')" @click="setK40Dr('sdr')">SDR</button>
+                  <button type="button" class="tab-option" :class="k40DrClass('hdr')" @click="setK40Dr('hdr')">HDR</button>
+                </div>
+                <p class="form-hint">HDR is only available at 1080p or 4K; choosing 720p falls back to SDR.</p>
+              </div>
+              <div class="form-group" v-if="isK40Reference || !formData.k40_first_frame_url">
+                <label class="form-label">Aspect ratio</label>
+                <div class="tab-group">
+                  <button v-if="isK40Reference" type="button" class="tab-option" :class="k40AspectClass('auto')" @click="setK40Aspect('auto')">Auto</button>
+                  <button type="button" class="tab-option" :class="k40AspectClass('16:9')" @click="setK40Aspect('16:9')">16:9</button>
+                  <button type="button" class="tab-option" :class="k40AspectClass('9:16')" @click="setK40Aspect('9:16')">9:16</button>
+                  <button type="button" class="tab-option" :class="k40AspectClass('1:1')" @click="setK40Aspect('1:1')">1:1</button>
+                  <button type="button" class="tab-option" :class="k40AspectClass('21:9')" @click="setK40Aspect('21:9')">21:9</button>
+                  <button type="button" class="tab-option" :class="k40AspectClass('4:3')" @click="setK40Aspect('4:3')">4:3</button>
+                  <button type="button" class="tab-option" :class="k40AspectClass('3:4')" @click="setK40Aspect('3:4')">3:4</button>
+                </div>
+                <p v-if="isK40Keyframe" class="form-hint">Applies only when no first frame image is set.</p>
+                <p v-else class="form-hint">Auto keeps the dominant reference media's ratio; with no media the default is 16:9.</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Duration: {{ formData.k40_duration }}s</label>
+                <input v-model.number="formData.k40_duration" type="range" min="3" max="30" step="1" class="duration-range" />
+                <span class="form-hint">3–30 seconds, billed per second at the selected resolution.</span>
+              </div>
+            </div>
+
+            <!-- Kling 4.0 Image（文生图 / 图生图 / 主体引用合一） -->
+            <div v-if="isK40ImageMode">
+              <div class="form-group">
+                <label class="form-label">Reference images (optional)</label>
+                <UploadImage :readonly="isDetailView" ref="k40ImgRefImageRef" input-id="kling-k40img-ref" label="" upload-text="Click to upload images" upload-hint="Up to 10 total with subjects; JPEG/PNG; referenced as @image_1, @image_2, …" :max-files="10" :max-file-size="10*1024*1024" accept="image/jpeg,image/jpg,image/png" :multiple="true" @update:files="handleK40ImgRefImages" />
+                <span v-if="isUploadingK40ImgRefImage" class="form-hint">Uploading...</span>
+                <p v-else class="form-hint">Empty = pure text-to-image; add references to guide restyle / composition.</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Subject elements (optional)</label>
+                <p class="form-hint">Subjects created for this task, referenced as @name in the prompt (up to 10; together with reference images ≤10).</p>
+                <div class="shots-list">
+                  <div class="shot-card" v-for="(el, idx) in formData.k40img_elements" :key="'k40img-el-' + idx">
+                    <div class="shot-title">Subject {{ idx + 1 }}</div>
+                    <input v-model="el.name" type="text" class="form-input" placeholder="Name (e.g. dog)" />
+                    <textarea v-model="el.description" class="shot-text" rows="2" placeholder="Description"></textarea>
+                    <UploadImage :readonly="isDetailView" :ref="(x) => setK40ImgElementRef(idx, x)" :input-id="'kling-k40img-el-' + idx" label="" upload-text="Upload subject images" upload-hint="JPEG/PNG images" :max-files="8" :max-file-size="10*1024*1024" accept="image/jpeg,image/jpg,image/png" :multiple="true" @update:files="(files) => handleK40ImgElementImages(idx, files)" />
+                    <button type="button" class="btn-secondary" @click="removeK40ImgElement(idx)">Remove subject</button>
+                  </div>
+                </div>
+                <button v-if="formData.k40img_elements.length < 10" type="button" class="add-shot" @click="addK40ImgElement"><i class="fas fa-plus"></i> Add subject</button>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mode</label>
+                <div class="tab-group">
+                  <button type="button" class="tab-option" :class="{ active: formData.k40img_mode === 'default' }" @click="setK40ImgMode('default')">Default</button>
+                  <button type="button" class="tab-option" :class="{ active: formData.k40img_mode === 'series' }" @click="setK40ImgMode('series')">Series</button>
+                </div>
+                <p class="form-hint">Series produces a coherent image set and requires 2–10 images; default allows 1–9.</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Resolution <span class="required">*</span></label>
+                <div class="tab-group">
+                  <button type="button" class="tab-option" :class="{ active: formData.k40img_resolution === '2k' }" @click="formData.k40img_resolution = '2k'">2K</button>
+                  <button type="button" class="tab-option" :class="{ active: formData.k40img_resolution === '4k' }" @click="formData.k40img_resolution = '4k'">4K</button>
+                  <button type="button" class="tab-option" :class="{ active: formData.k40img_resolution === '8k' }" @click="formData.k40img_resolution = '8k'">8K</button>
+                </div>
+                <p class="form-hint">Billing dimension — the per-image rate follows this tier.</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Aspect ratio</label>
+                <div class="tab-group">
+                  <button v-for="r in K40IMG_ASPECTS" :key="r" type="button" class="tab-option" :class="{ active: formData.k40img_aspect_ratio === r }" @click="formData.k40img_aspect_ratio = r">{{ r === 'auto' ? 'Auto' : r }}</button>
+                </div>
+                <p class="form-hint">Auto lets the model decide from the prompt and references.</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Number of images <span class="required">*</span></label>
+                <div class="tab-group">
+                  <button v-for="n in 10" :key="n" type="button" class="tab-option" :class="{ active: Number(formData.k40img_count) === n, disabled: formData.k40img_mode === 'default' && n === 10 }" @click="setK40ImgCount(String(n))">{{ n }}</button>
+                </div>
+                <p class="form-hint">Total credits = per-image rate × this count.</p>
+              </div>
+            </div>
+
             <div class="form-actions">
               <div v-if="isDetailView && detailKlingImageUrls.length" class="detail-ref-urls">
                 <span class="form-label">Input images (this task)</span>
@@ -634,7 +813,7 @@
                 <i v-else class="fas fa-play"></i>
                 <span v-if="isGenerating">Generating...</span>
                 <span v-else>
-                  Generate Video
+                  {{ isK40ImageMode ? 'Generate Images' : 'Generate Video' }}
                   <span v-if="klingPriceText" class="price-tag">{{ klingPriceText }}</span>
                 </span>
               </button>
@@ -651,6 +830,16 @@
           <i class="fas fa-spinner fa-spin detail-spinner"></i>
           <p>Generating...</p>
         </div>
+        <div v-else-if="isK40ImageMode && displayImageUrls.length" class="image-result">
+          <div class="image-grid">
+            <div v-for="(imgUrl, idx) in displayImageUrls" :key="imgUrl + idx" class="image-grid-item">
+              <img :src="imgUrl" class="image-element" :alt="`Generated image ${idx + 1}`" loading="lazy" decoding="async" />
+              <div class="video-actions image-item-actions">
+                <button type="button" @click="downloadImageAsset(imgUrl, idx)" class="action-btn"><i class="fas fa-download"></i> Download</button>
+              </div>
+            </div>
+          </div>
+        </div>
         <div v-else-if="displayVideoUrl" class="video-result">
           <div class="video-player">
             <video :src="displayVideoUrl" controls preload="metadata" class="video-element"></video>
@@ -660,8 +849,8 @@
           </div>
         </div>
         <div v-else class="empty-state">
-          <h4>No video generated yet</h4>
-          <p>Fill in the form and click &quot;Generate Video&quot; to start.</p>
+          <h4>{{ isK40ImageMode ? 'No images generated yet' : 'No video generated yet' }}</h4>
+          <p>Fill in the form and click &quot;{{ isK40ImageMode ? 'Generate Images' : 'Generate Video' }}&quot; to start.</p>
         </div>
       </div>
     </div>
@@ -706,7 +895,10 @@ const KLING_TABS = [
   { id: '3-0-omni-reference-to-video', label: '3.0 Omni R2V', icon: 'fas fa-wand-magic-sparkles' },
   { id: '3-0-omni-transformation', label: '3.0 Omni Transform', icon: 'fas fa-random' },
   { id: '4-0-flash-keyframe-to-video', label: '4.0 Flash Keyframe', icon: 'fas fa-bolt' },
-  { id: '4-0-flash-reference-to-video', label: '4.0 Flash Reference', icon: 'fas fa-layer-group' }
+  { id: '4-0-flash-reference-to-video', label: '4.0 Flash Reference', icon: 'fas fa-layer-group' },
+  { id: '4-0-keyframe-to-video', label: '4.0 Keyframe', icon: 'fas fa-circle-play' },
+  { id: '4-0-reference-to-video', label: '4.0 Reference', icon: 'fas fa-shapes' },
+  { id: '4-0-image', label: '4.0 Image', icon: 'fas fa-image' }
 ]
 const { modeList, tabToPath: modeTabToPath, pathToTab: pathToMode } = createToolTabs(KLING_TABS, '/home/kling')
 
@@ -765,7 +957,27 @@ const formData = reactive({
   flash_ref_image_urls: [],
   flash_ref_video_urls: [],
   flash_keep_original_sound: false,
-  flash_elements: []
+  flash_elements: [],
+  // Kling 4.0（正式版 keyframe / reference）：首帧/中间关键帧≤8/尾帧、4k、SDR/HDR、独立 voices
+  k40_first_frame_url: '',
+  k40_keyframe_urls: [],
+  k40_last_frame_url: '',
+  k40_duration: 5,
+  k40_resolution: '1080p',
+  k40_dynamic_range: 'sdr',
+  k40_aspect_ratio: '16:9',
+  k40_ref_image_urls: [],
+  k40_ref_video_urls: [],
+  k40_keep_original_sound: false,
+  k40_elements: [],
+  k40_voices: [],
+  // Kling 4.0 Image（文生图/图生图/主体引用合一）：resolution 2k/4k/8k 与 count 为计费维度（每张单价 × count）
+  k40img_image_urls: [],
+  k40img_elements: [],
+  k40img_mode: 'default',
+  k40img_resolution: '2k',
+  k40img_aspect_ratio: 'auto',
+  k40img_count: '1'
 })
 
 onMounted(() => { fetchPrices() })
@@ -790,6 +1002,14 @@ const flashFirstFrameRef = ref(null)
 const flashRefImageRef = ref(null)
 const flashRefVideoInput = ref(null)
 const flashElementUploadRefs = ref({})
+const k40FirstFrameRef = ref(null)
+const k40KeyframeRef = ref(null)
+const k40LastFrameRef = ref(null)
+const k40RefImageRef = ref(null)
+const k40RefVideoInput = ref(null)
+const k40ElementUploadRefs = ref({})
+const k40ImgRefImageRef = ref(null)
+const k40ImgElementUploadRefs = ref({})
 const klingElementUploadRefs = ref({})
 const klingShotElementUploadRefs = ref({})
 
@@ -812,6 +1032,15 @@ const isUploadingFlashFirstFrame = ref(false)
 const isUploadingFlashRefImage = ref(false)
 const isUploadingFlashRefVideo = ref(false)
 const isUploadingFlashElement = ref(false)
+const isUploadingK40FirstFrame = ref(false)
+const isUploadingK40Keyframes = ref(false)
+const isUploadingK40LastFrame = ref(false)
+const isUploadingK40RefImage = ref(false)
+const isUploadingK40RefVideo = ref(false)
+const isUploadingK40Element = ref(false)
+const isUploadingK40Voice = ref(false)
+const isUploadingK40ImgRefImage = ref(false)
+const isUploadingK40ImgElement = ref(false)
 const omniTransVideoDurationSec = ref(0)
 const isUploadingKlingElement = ref(false)
 
@@ -943,6 +1172,37 @@ const klingPriceText = computed(() => {
     const str = formatCredits(totalCredits)
     return str ? `· ${str} credits${discountText.value}` : ''
   }
+  if (m === '4-0-keyframe-to-video') {
+    modelKey = 'kling-4.0-keyframe-to-video'
+    const dur = Math.max(3, Math.min(30, Number(formData.k40_duration) || 0))
+    if (!dur) return ''
+    const perSecond = getPrice(modelKey, { duration: 1, quality: formData.k40_resolution })
+    if (perSecond == null) return ''
+    const totalCredits = perSecond * dur
+    const str = formatCredits(totalCredits)
+    return str ? `· ${str} credits${discountText.value}` : ''
+  }
+  if (m === '4-0-reference-to-video') {
+    modelKey = 'kling-4.0-reference-to-video'
+    const scene = (formData.k40_ref_video_urls || []).length > 0 ? 'with_video' : 'no_video'
+    const dur = Math.max(3, Math.min(30, Number(formData.k40_duration) || 0))
+    if (!dur) return ''
+    const perSecond = getPrice(modelKey, { duration: 1, quality: formData.k40_resolution, scene })
+    if (perSecond == null) return ''
+    const totalCredits = perSecond * dur
+    const str = formatCredits(totalCredits)
+    return str ? `· ${str} credits${discountText.value}` : ''
+  }
+  if (m === '4-0-image') {
+    // PER_BATCH_SIZE_QUALITY：每张单价（quality=2k/4k/8k）× count；同 wan-2-7-image 先例，batchSize/quality 双尝试
+    modelKey = 'kling-4-0-image'
+    const count = Math.max(1, Math.min(10, Number(formData.k40img_count) || 1))
+    const perImage = getPrice(modelKey, { quality: formData.k40img_resolution, batchSize: 1 }) ?? getPrice(modelKey, { quality: formData.k40img_resolution })
+    if (perImage == null) return ''
+    const totalCredits = perImage * count
+    const str = formatCredits(totalCredits)
+    return str ? `· ${str} credits${discountText.value}` : ''
+  }
   if (m === 'v2-6-motion-control') {
     modelKey = 'kling-2.6-motion-control'
     const quality = formData.mode === '1080p' ? '1080p' : '720p'
@@ -992,13 +1252,31 @@ const klingPriceText = computed(() => {
   return ''
 })
 
-const showPrompt = computed(() => ['v2-5-turbo-image-to-video-pro', 'v2-5-turbo-text-to-video-pro', 'v3-turbo-text-to-video', 'v3-turbo-image-to-video', '3-0-omni-text-to-video', '3-0-omni-image-to-video', '3-0-omni-reference-to-video', '3-0-omni-transformation', '4-0-flash-keyframe-to-video', '4-0-flash-reference-to-video', 'v2-6-text-to-video', 'v2-6-image-to-video', 'v2-6-motion-control', 'v3-0-motion-control', 'ai-avatar-standard', 'ai-avatar-pro'].includes(mode.value))
+const showPrompt = computed(() => ['v2-5-turbo-image-to-video-pro', 'v2-5-turbo-text-to-video-pro', 'v3-turbo-text-to-video', 'v3-turbo-image-to-video', '3-0-omni-text-to-video', '3-0-omni-image-to-video', '3-0-omni-reference-to-video', '3-0-omni-transformation', '4-0-flash-keyframe-to-video', '4-0-flash-reference-to-video', '4-0-keyframe-to-video', '4-0-reference-to-video', 'v2-6-text-to-video', 'v2-6-image-to-video', 'v2-6-motion-control', 'v3-0-motion-control', 'ai-avatar-standard', 'ai-avatar-pro', '4-0-image'].includes(mode.value))
 const modeAvatar = computed(() => mode.value === 'ai-avatar-standard' || mode.value === 'ai-avatar-pro')
 const isOmniMode = computed(() => ['3-0-omni-text-to-video', '3-0-omni-image-to-video', '3-0-omni-reference-to-video'].includes(mode.value))
 const isOmniTransformMode = computed(() => mode.value === '3-0-omni-transformation')
 const isFlashMode = computed(() => ['4-0-flash-keyframe-to-video', '4-0-flash-reference-to-video'].includes(mode.value))
-const promptMaxLength = computed(() => modeAvatar.value ? 5000 : (isFlashMode.value ? 8000 : ((isOmniMode.value || isOmniTransformMode.value) ? 3072 : 2500)))
-const promptPlaceholder = computed(() => modeAvatar.value ? 'Prompt for video generation (max 5000)' : (isFlashMode.value ? 'Text description for the video (max 8000); reference media with @first_frame / @image_N / @video_N / @name' : ((isOmniMode.value || isOmniTransformMode.value) ? 'Text description for the video (max 3072)' : 'Text description for the video (max 2500)')))
+// Kling 4.0 正式版（非 flash）：kling-4.0-keyframe-to-video / kling-4.0-reference-to-video
+const isKling40Mode = computed(() => ['4-0-keyframe-to-video', '4-0-reference-to-video'].includes(mode.value))
+const isK40ImageMode = computed(() => mode.value === '4-0-image')
+const isK40Keyframe = computed(() => mode.value === '4-0-keyframe-to-video')
+const isK40Reference = computed(() => mode.value === '4-0-reference-to-video')
+const K40IMG_ASPECTS = ['auto', '9:16', '2:3', '3:4', '1:1', '4:3', '3:2', '16:9', '21:9']
+function setK40ImgMode(next) {
+  formData.k40img_mode = next
+  const c = Number(formData.k40img_count) || 1
+  if (next === 'default' && c > 9) formData.k40img_count = '9'
+  if (next === 'series' && c < 2) formData.k40img_count = '2'
+}
+function setK40ImgCount(n) {
+  const num = Number(n) || 1
+  if (formData.k40img_mode === 'default' && num > 9) return
+  if (formData.k40img_mode === 'series' && num < 2) { formData.k40img_count = '2'; return }
+  formData.k40img_count = String(num)
+}
+const promptMaxLength = computed(() => modeAvatar.value ? 5000 : (isK40ImageMode.value ? 20000 : ((isFlashMode.value || isKling40Mode.value) ? 8000 : ((isOmniMode.value || isOmniTransformMode.value) ? 3072 : 2500))))
+const promptPlaceholder = computed(() => modeAvatar.value ? 'Prompt for video generation (max 5000)' : (isK40ImageMode.value ? 'Image description (max 20000); with references use @image_1, @image_2, … in upload order; subjects via @name' : ((isFlashMode.value || isKling40Mode.value) ? 'Text description for the video (max 8000); reference media with @first_frame / @keyframe_N / @last_frame / @image_N / @video_N / @name' : ((isOmniMode.value || isOmniTransformMode.value) ? 'Text description for the video (max 3072)' : 'Text description for the video (max 2500)'))))
 const ASPECT_16_9 = '16:9'
 const ASPECT_9_16 = '9:16'
 const ASPECT_1_1 = '1:1'
@@ -1090,6 +1368,34 @@ function addFlashElement() {
 }
 function removeFlashElement(idx) { formData.flash_elements.splice(idx, 1) }
 function setFlashElementRef(i, el) { if (el) flashElementUploadRefs.value[i] = el }
+
+// Kling 4.0（正式版）controls
+function k40ResClass(r) { return { active: formData.k40_resolution === r } }
+function setK40Res(r) {
+  formData.k40_resolution = r
+  // HDR 仅 1080p/4k 支持：降到 720p 时自动回 sdr
+  if (r === '720p') formData.k40_dynamic_range = 'sdr'
+}
+function k40AspectClass(r) { return { active: formData.k40_aspect_ratio === r } }
+function setK40Aspect(r) { formData.k40_aspect_ratio = r }
+function k40DrClass(v) { return { active: formData.k40_dynamic_range === v } }
+function setK40Dr(v) {
+  if (v === 'hdr' && !['1080p', '4k'].includes(formData.k40_resolution)) { showError('HDR requires 1080p or 4K'); return }
+  formData.k40_dynamic_range = v
+}
+function k40SoundOffClass() { return { active: !formData.k40_keep_original_sound } }
+function k40SoundOnClass() { return { active: !!formData.k40_keep_original_sound } }
+function addK40Element() {
+  if ((formData.k40_elements || []).length >= 7) return
+  formData.k40_elements.push({ name: '', description: '', element_input_urls: [], voice_url: '' })
+}
+function removeK40Element(idx) { formData.k40_elements.splice(idx, 1) }
+function setK40ElementRef(i, el) { if (el) k40ElementUploadRefs.value[i] = el }
+function addK40Voice() {
+  if ((formData.k40_voices || []).length >= 3) return
+  formData.k40_voices.push({ name: '', audio_url: '' })
+}
+function removeK40Voice(idx) { formData.k40_voices.splice(idx, 1) }
 
 async function uploadOneFile(file, isVideo = false) {
   const form = new FormData()
@@ -1426,6 +1732,176 @@ async function handleFlashElementImages(idx, files) {
     if (ref?.clearFiles) ref.clearFiles()
   } finally { isUploadingFlashElement.value = false }
 }
+// Kling 4.0（正式版）uploads：首帧/中间关键帧/尾帧 + 参考图/视频 + elements(含 voice) + voices
+async function handleK40FirstFrame(files) {
+  if (!files?.length) { formData.k40_first_frame_url = ''; return }
+  isUploadingK40FirstFrame.value = true
+  try {
+    formData.k40_first_frame_url = await uploadOneFile(Array.isArray(files) ? files[0] : files)
+  } catch (e) {
+    showError(e?.message || 'Upload failed')
+    formData.k40_first_frame_url = ''
+    k40FirstFrameRef.value?.clearFiles?.()
+  } finally { isUploadingK40FirstFrame.value = false }
+}
+async function handleK40Keyframes(files) {
+  if (!files?.length) { formData.k40_keyframe_urls = []; return }
+  isUploadingK40Keyframes.value = true
+  try {
+    const fileList = Array.isArray(files) ? files : [files]
+    if (fileList.length > 8) { showError('Max 8 middle keyframes'); return }
+    const urls = await getUrlsForFiles(fileList, async (need) => {
+      const out = []
+      for (const f of need) out.push(await uploadOneFile(f))
+      return out
+    })
+    formData.k40_keyframe_urls = urls.filter(Boolean).slice(0, 8)
+  } catch (e) {
+    showError(e?.message || 'Upload failed')
+    formData.k40_keyframe_urls = []
+    k40KeyframeRef.value?.clearFiles?.()
+  } finally { isUploadingK40Keyframes.value = false }
+}
+async function handleK40LastFrame(files) {
+  if (!files?.length) { formData.k40_last_frame_url = ''; return }
+  isUploadingK40LastFrame.value = true
+  try {
+    formData.k40_last_frame_url = await uploadOneFile(Array.isArray(files) ? files[0] : files)
+  } catch (e) {
+    showError(e?.message || 'Upload failed')
+    formData.k40_last_frame_url = ''
+    k40LastFrameRef.value?.clearFiles?.()
+  } finally { isUploadingK40LastFrame.value = false }
+}
+async function handleK40RefImages(files) {
+  if (!files?.length) { formData.k40_ref_image_urls = []; return }
+  isUploadingK40RefImage.value = true
+  try {
+    const fileList = Array.isArray(files) ? files : [files]
+    if (fileList.length > 10) { showError('Max 10 reference images'); return }
+    const urls = await getUrlsForFiles(fileList, async (need) => {
+      const out = []
+      for (const f of need) out.push(await uploadOneFile(f))
+      return out
+    })
+    formData.k40_ref_image_urls = urls.filter(Boolean)
+  } catch (e) {
+    showError(e?.message || 'Upload failed')
+    formData.k40_ref_image_urls = []
+    k40RefImageRef.value?.clearFiles?.()
+  } finally { isUploadingK40RefImage.value = false }
+}
+async function handleK40RefVideo(e) {
+  const files = e.target?.files
+  const fileList = files ? Array.from(files) : []
+  if (!fileList.length) { formData.k40_ref_video_urls = []; formData.k40_keep_original_sound = false; return }
+  if (fileList.length > 5) { showError('Max 5 reference videos'); e.target.value = ''; return }
+  isUploadingK40RefVideo.value = true
+  try {
+    const out = []
+    for (const f of fileList) out.push(await uploadOneFile(f, true))
+    formData.k40_ref_video_urls = out.filter(Boolean)
+    if (!formData.k40_ref_video_urls.length) formData.k40_keep_original_sound = false
+  } catch (err) {
+    showError(err?.message || 'Upload failed')
+    formData.k40_ref_video_urls = []
+    formData.k40_keep_original_sound = false
+  } finally { isUploadingK40RefVideo.value = false; e.target.value = '' }
+}
+async function handleK40ElementImages(idx, files) {
+  const el = formData.k40_elements[idx]
+  if (!el) return
+  if (!files?.length) { el.element_input_urls = []; return }
+  isUploadingK40Element.value = true
+  try {
+    const fileList = Array.isArray(files) ? files : [files]
+    const urls = await getUrlsForFiles(fileList, async (need) => {
+      const out = []
+      for (const f of need) out.push(await uploadOneFile(f))
+      return out
+    })
+    el.element_input_urls = urls.filter(Boolean)
+  } catch (e) {
+    showError(e?.message || 'Upload failed')
+    el.element_input_urls = []
+    const ref = k40ElementUploadRefs.value[idx]
+    if (ref?.clearFiles) ref.clearFiles()
+  } finally { isUploadingK40Element.value = false }
+}
+async function handleK40ElementVoice(e, idx) {
+  const el = formData.k40_elements[idx]
+  if (!el) return
+  const file = e.target?.files?.[0]
+  if (!file) { el.voice_url = ''; return }
+  isUploadingK40Voice.value = true
+  try {
+    el.voice_url = await uploadOneFile(file)
+  } catch (err) {
+    showError(err?.message || 'Upload failed')
+    el.voice_url = ''
+  } finally { isUploadingK40Voice.value = false; e.target.value = '' }
+}
+async function handleK40VoiceAudio(e, idx) {
+  const v = formData.k40_voices[idx]
+  if (!v) return
+  const file = e.target?.files?.[0]
+  if (!file) { v.audio_url = ''; return }
+  isUploadingK40Voice.value = true
+  try {
+    v.audio_url = await uploadOneFile(file)
+  } catch (err) {
+    showError(err?.message || 'Upload failed')
+    v.audio_url = ''
+  } finally { isUploadingK40Voice.value = false; e.target.value = '' }
+}
+// Kling 4.0 Image 上传：参考图 + 主体 elements（仅图片）
+async function handleK40ImgRefImages(files) {
+  if (!files?.length) { formData.k40img_image_urls = []; return }
+  isUploadingK40ImgRefImage.value = true
+  try {
+    const fileList = Array.isArray(files) ? files : [files]
+    if (fileList.length + formData.k40img_elements.length > 10) { showError('Reference images and subjects together cannot exceed 10'); return }
+    const urls = await getUrlsForFiles(fileList, async (need) => {
+      const out = []
+      for (const f of need) out.push(await uploadOneFile(f))
+      return out
+    })
+    formData.k40img_image_urls = urls.filter(Boolean).slice(0, 10)
+  } catch (e) {
+    showError(e?.message || 'Upload failed')
+    formData.k40img_image_urls = []
+    k40ImgRefImageRef.value?.clearFiles?.()
+  } finally { isUploadingK40ImgRefImage.value = false }
+}
+function setK40ImgElementRef(idx, el) { k40ImgElementUploadRefs.value = { ...k40ImgElementUploadRefs.value, [idx]: el } }
+function addK40ImgElement() {
+  if (formData.k40img_elements.length >= 10) return
+  if (formData.k40img_elements.length + formData.k40img_image_urls.length >= 10) { showError('Reference images and subjects together cannot exceed 10'); return }
+  formData.k40img_elements.push({ name: '', description: '', element_input_urls: [] })
+}
+function removeK40ImgElement(idx) {
+  formData.k40img_elements.splice(idx, 1)
+}
+async function handleK40ImgElementImages(idx, files) {
+  const el = formData.k40img_elements[idx]
+  if (!el) return
+  if (!files?.length) { el.element_input_urls = []; return }
+  isUploadingK40ImgElement.value = true
+  try {
+    const fileList = Array.isArray(files) ? files : [files]
+    const urls = await getUrlsForFiles(fileList, async (need) => {
+      const out = []
+      for (const f of need) out.push(await uploadOneFile(f))
+      return out
+    })
+    el.element_input_urls = urls.filter(Boolean)
+  } catch (e) {
+    showError(e?.message || 'Upload failed')
+    el.element_input_urls = []
+    const ref = k40ImgElementUploadRefs.value[idx]
+    if (ref?.clearFiles) ref.clearFiles()
+  } finally { isUploadingK40ImgElement.value = false }
+}
 function addV3Shot() {
   if (formData.v3_multi_prompt.length >= 5) return
   formData.v3_multi_prompt.push({ prompt: '', duration: 3, element: null })
@@ -1606,6 +2082,40 @@ const canGenerate = computed(() => {
     if (!flashElementsOk) return false
     return true
   }
+  if (m === '4-0-keyframe-to-video') {
+    if (p.length < 1 || p.length > 8000) return false
+    if ((formData.k40_keyframe_urls || []).length > 8) return false
+    const d = Number(formData.k40_duration) || 0
+    if (d < 3 || d > 30) return false
+    return true
+  }
+  if (m === '4-0-reference-to-video') {
+    if (p.length < 1 || p.length > 8000) return false
+    const imgs = (formData.k40_ref_image_urls || []).length
+    const vids = (formData.k40_ref_video_urls || []).length
+    const els = formData.k40_elements || []
+    const voices = formData.k40_voices || []
+    if (imgs > 10 || vids > 5 || els.length > 7 || voices.length > 3) return false
+    if (!els.every(el => (el.name || '').trim() && (el.description || '').trim())) return false
+    if (!voices.every(v => (v.name || '').trim())) return false
+    // DTO：image_urls + video_urls + elements + voices 合计 ≤15
+    if (imgs + vids + els.length + voices.length > 15) return false
+    const d = Number(formData.k40_duration) || 0
+    if (d < 3 || d > 30) return false
+    return true
+  }
+  if (m === '4-0-image') {
+    if (p.length < 1 || p.length > 20000) return false
+    const imgs = (formData.k40img_image_urls || []).length
+    const els = formData.k40img_elements || []
+    if (els.length > 10 || imgs + els.length > 10) return false
+    if (!els.every(el => (el.name || '').trim() && (el.description || '').trim())) return false
+    const c = Number(formData.k40img_count) || 0
+    if (formData.k40img_mode === 'series') {
+      if (c < 2 || c > 10) return false
+    } else if (c < 1 || c > 9) return false
+    return true
+  }
   return false
 })
 
@@ -1769,6 +2279,56 @@ function fillFormFromOriginalData(originalData) {
       }
     }
   }
+
+  // Kling 4.0（正式版）：history 使用 DTO 驼峰字段，回填到 k40_* 专属控件
+  if (isKling40Mode.value) {
+    if (o.resolution != null) formData.k40_resolution = String(o.resolution)
+    const d = o.duration != null ? o.duration : merged.duration
+    if (d != null && d !== '') formData.k40_duration = Number(d) || 5
+    if (o.aspectRatio != null && o.aspectRatio !== '') formData.k40_aspect_ratio = String(o.aspectRatio)
+    const dr = o.dynamicRange != null ? o.dynamicRange : merged.dynamic_range
+    if (dr === 'sdr' || dr === 'hdr') formData.k40_dynamic_range = dr
+    if (mode.value === '4-0-keyframe-to-video') {
+      const ff = o.firstFrameUrl != null ? o.firstFrameUrl : merged.firstFrameUrl
+      formData.k40_first_frame_url = typeof ff === 'string' ? ff : ''
+      formData.k40_keyframe_urls = normUrlList(o.keyframeUrls != null ? o.keyframeUrls : merged.keyframe_urls)
+      const lf = o.lastFrameUrl != null ? o.lastFrameUrl : merged.lastFrameUrl
+      formData.k40_last_frame_url = typeof lf === 'string' ? lf : ''
+    } else if (mode.value === '4-0-reference-to-video') {
+      formData.k40_ref_image_urls = normUrlList(o.imageUrls)
+      formData.k40_ref_video_urls = normUrlList(o.videoUrls)
+      if (o.keepOriginalSound != null) formData.k40_keep_original_sound = !!o.keepOriginalSound
+      const els = o.elements
+      if (Array.isArray(els) && els.length) {
+        formData.k40_elements = els.map(e => ({
+          name: e.name || '',
+          description: e.description || '',
+          element_input_urls: Array.isArray(e.elementInputUrls) ? e.elementInputUrls : (Array.isArray(e.element_input_urls) ? e.element_input_urls : []),
+          voice_url: e.voiceUrl || e.voice_url || ''
+        }))
+      }
+      const vs = o.voices
+      if (Array.isArray(vs) && vs.length) {
+        formData.k40_voices = vs.map(v => ({ name: v.name || '', audio_url: v.audioUrl || v.audio_url || '' }))
+      }
+    }
+  }
+  // Kling 4.0 Image：history 使用 DTO 驼峰字段，回填到 k40img_* 专属控件
+  if (mode.value === '4-0-image') {
+    formData.k40img_image_urls = normUrlList(o.imageUrls != null ? o.imageUrls : merged.image_urls).slice(0, 10)
+    if (o.mode === 'default' || o.mode === 'series') formData.k40img_mode = o.mode
+    if (o.resolution != null) formData.k40img_resolution = String(o.resolution)
+    if (o.aspectRatio != null && o.aspectRatio !== '') formData.k40img_aspect_ratio = String(o.aspectRatio)
+    if (o.count != null && o.count !== '') formData.k40img_count = String(o.count)
+    const els = o.elements
+    if (Array.isArray(els) && els.length) {
+      formData.k40img_elements = els.map(e => ({
+        name: e.name || '',
+        description: e.description || '',
+        element_input_urls: Array.isArray(e.elementInputUrls) ? e.elementInputUrls : (Array.isArray(e.element_input_urls) ? e.element_input_urls : [])
+      }))
+    }
+  }
 }
 
 const displayResult = computed(() => {
@@ -1779,8 +2339,42 @@ const displayResult = computed(() => {
   return result.value
 })
 const displayVideoUrl = computed(() => {
+  if (isK40ImageMode.value) return ''
   const r = displayResult.value
   return (r && r.videoUrl) || ''
+})
+
+// Kling 4.0 Image 多图结果（count 1-10 张，详情页从 record 提取全部 outputUrls）
+function pickDetailImageUrls(d) {
+  if (!d || typeof d !== 'object') return []
+  const out = []
+  const pushUrl = (v) => {
+    if (!v) return
+    if (typeof v === 'string') {
+      const t = v.trim()
+      if (t) out.push(t)
+      return
+    }
+    const u = typeof v?.url === 'string' ? v.url.trim() : ''
+    if (u) out.push(u)
+  }
+  pushUrl(d.imageUrl)
+  pushUrl(d.outputUrl)
+  const ou = d.outputUrls
+  if (typeof ou === 'string') pushUrl(ou)
+  else if (Array.isArray(ou)) ou.forEach(pushUrl)
+  return [...new Set(out)]
+}
+const displayImageUrls = computed(() => {
+  if (isDetailView.value) {
+    const d = detailData.value
+    if (!d || Number(d.status) !== 2) return []
+    return pickDetailImageUrls(d)
+  }
+  const r = result.value
+  if (!r) return []
+  if (Array.isArray(r.imageUrls) && r.imageUrls.length) return r.imageUrls
+  return r.imageUrl ? [r.imageUrl] : []
 })
 
 const detailKlingImageUrls = computed(() => {
@@ -1811,6 +2405,15 @@ const detailKlingImageUrls = computed(() => {
     if (formData.flash_first_frame_url) urls.push({ label: 'First frame', url: formData.flash_first_frame_url })
   } else if (m === '4-0-flash-reference-to-video') {
     ;(formData.flash_ref_image_urls || []).forEach((u, i) => urls.push({ label: `Reference image ${i + 1}`, url: u }))
+  } else if (m === '4-0-keyframe-to-video') {
+    if (formData.k40_first_frame_url) urls.push({ label: 'First frame', url: formData.k40_first_frame_url })
+    ;(formData.k40_keyframe_urls || []).forEach((u, i) => urls.push({ label: `Keyframe ${i + 1}`, url: u }))
+    if (formData.k40_last_frame_url) urls.push({ label: 'Last frame', url: formData.k40_last_frame_url })
+  } else if (m === '4-0-reference-to-video') {
+    ;(formData.k40_ref_image_urls || []).forEach((u, i) => urls.push({ label: `Reference image ${i + 1}`, url: u }))
+  } else if (m === '4-0-image') {
+    ;(formData.k40img_image_urls || []).forEach((u, i) => urls.push({ label: `Reference image ${i + 1}`, url: u }))
+    ;(formData.k40img_elements || []).forEach((el, i) => { (el.element_input_urls || []).forEach((u, j) => urls.push({ label: `Subject ${i + 1} image ${j + 1}`, url: u })) })
   }
   return urls.filter(x => x.url)
 })
@@ -1829,11 +2432,20 @@ const detailKlingVideoUrls = computed(() => {
   if (m === '4-0-flash-reference-to-video') {
     return (formData.flash_ref_video_urls || []).filter(Boolean)
   }
+  if (m === '4-0-reference-to-video') {
+    return (formData.k40_ref_video_urls || []).filter(Boolean)
+  }
   return []
 })
 const detailKlingAudioUrls = computed(() => {
   if (!isDetailView.value) return []
   if (modeAvatar.value && formData.audio_url) return [formData.audio_url]
+  if (mode.value === '4-0-reference-to-video') {
+    const out = []
+    ;(formData.k40_voices || []).forEach(v => { if (v.audio_url) out.push(v.audio_url) })
+    ;(formData.k40_elements || []).forEach(el => { if (el.voice_url) out.push(el.voice_url) })
+    return out
+  }
   return []
 })
 
@@ -1846,6 +2458,11 @@ const omniModelKeyByMode = {
 const flashModelKeyByMode = {
   '4-0-flash-keyframe-to-video': 'kling-4.0-flash-keyframe-to-video',
   '4-0-flash-reference-to-video': 'kling-4.0-flash-reference-to-video'
+}
+
+const kling40ModelKeyByMode = {
+  '4-0-keyframe-to-video': 'kling-4.0-keyframe-to-video',
+  '4-0-reference-to-video': 'kling-4.0-reference-to-video'
 }
 
 const apiPathByMode = {
@@ -1866,6 +2483,9 @@ const apiPathByMode = {
   '3-0-omni-transformation': '/api/video/kling/3-0-omni-transformation',
   '4-0-flash-keyframe-to-video': '/api/video/kling/4-0-flash-keyframe-to-video',
   '4-0-flash-reference-to-video': '/api/video/kling/4-0-flash-reference-to-video',
+  '4-0-keyframe-to-video': '/api/video/kling/4-0-keyframe-to-video',
+  '4-0-reference-to-video': '/api/video/kling/4-0-reference-to-video',
+  '4-0-image': '/api/image/kling/4-0-image',
 }
 
 async function loadDetailByRecordId(recordId) {
@@ -2141,6 +2761,69 @@ async function generate() {
           elementInputUrls: (el.element_input_urls || []).filter(Boolean)
         }))
       }
+    } else if (m === '4-0-keyframe-to-video') {
+      body = {
+        model: kling40ModelKeyByMode[m],
+        prompt: (formData.prompt || '').trim(),
+        duration: Number(formData.k40_duration) || 5,
+        resolution: formData.k40_resolution,
+        dynamicRange: formData.k40_dynamic_range || 'sdr'
+      }
+      if (formData.k40_first_frame_url) body.firstFrameUrl = formData.k40_first_frame_url
+      if ((formData.k40_keyframe_urls || []).length) body.keyframeUrls = [...formData.k40_keyframe_urls]
+      if (formData.k40_last_frame_url) body.lastFrameUrl = formData.k40_last_frame_url
+      // aspectRatio 仅在未提供首帧时生效
+      if (!formData.k40_first_frame_url && formData.k40_aspect_ratio && formData.k40_aspect_ratio !== 'auto') {
+        body.aspectRatio = formData.k40_aspect_ratio
+      }
+    } else if (m === '4-0-reference-to-video') {
+      body = {
+        model: kling40ModelKeyByMode[m],
+        prompt: (formData.prompt || '').trim(),
+        duration: Number(formData.k40_duration) || 5,
+        resolution: formData.k40_resolution,
+        dynamicRange: formData.k40_dynamic_range || 'sdr',
+        aspectRatio: formData.k40_aspect_ratio || 'auto'
+      }
+      if ((formData.k40_ref_image_urls || []).length) body.imageUrls = [...formData.k40_ref_image_urls]
+      if ((formData.k40_ref_video_urls || []).length) {
+        body.videoUrls = [...formData.k40_ref_video_urls]
+        body.keepOriginalSound = !!formData.k40_keep_original_sound
+      }
+      const k40ValidElements = (formData.k40_elements || []).filter(el => (el.name || '').trim() && (el.description || '').trim())
+      if (k40ValidElements.length) {
+        body.elements = k40ValidElements.map(el => {
+          const item = {
+            name: (el.name || '').trim(),
+            description: (el.description || '').trim(),
+            elementInputUrls: (el.element_input_urls || []).filter(Boolean)
+          }
+          if (el.voice_url) item.voiceUrl = el.voice_url
+          return item
+        })
+      }
+      const k40ValidVoices = (formData.k40_voices || []).filter(v => (v.name || '').trim() && v.audio_url)
+      if (k40ValidVoices.length) {
+        body.voices = k40ValidVoices.map(v => ({ name: (v.name || '').trim(), audioUrl: v.audio_url }))
+      }
+    } else if (m === '4-0-image') {
+      body = {
+        model: 'kling-4-0-image',
+        prompt: (formData.prompt || '').trim(),
+        mode: formData.k40img_mode,
+        resolution: formData.k40img_resolution,
+        aspectRatio: formData.k40img_aspect_ratio || 'auto',
+        count: String(formData.k40img_count || '1')
+      }
+      if ((formData.k40img_image_urls || []).length) body.imageUrls = [...formData.k40img_image_urls]
+      const k40ImgValidElements = (formData.k40img_elements || []).filter(el => (el.name || '').trim() && (el.description || '').trim())
+      if (k40ImgValidElements.length) {
+        body.elements = k40ImgValidElements.map(el => ({
+          name: (el.name || '').trim(),
+          description: (el.description || '').trim(),
+          elementInputUrls: (el.element_input_urls || []).filter(Boolean)
+        }))
+      }
     }
     const data = await post(apiPath, body)
     const rid = data?.recordId ?? data?.data?.recordId ?? data?.data?.id ?? data?.id
@@ -2151,8 +2834,13 @@ async function generate() {
       await router.push(target)
       return
     }
-    const url = data?.videoUrl ?? data?.outputUrl ?? (Array.isArray(data?.outputUrls) && data.outputUrls?.length ? data.outputUrls[0] : null)
-    result.value = url ? { videoUrl: url } : data
+    if (m === '4-0-image') {
+      const urls = pickDetailImageUrls(data)
+      result.value = urls.length ? { imageUrls: urls, imageUrl: urls[0] } : data
+    } else {
+      const url = data?.videoUrl ?? data?.outputUrl ?? (Array.isArray(data?.outputUrls) && data.outputUrls?.length ? data.outputUrls[0] : null)
+      result.value = url ? { videoUrl: url } : data
+    }
   } catch (err) {
     if (!err?.__fromApi) showError(err?.message || 'Generation failed')
   } finally {
@@ -2167,6 +2855,14 @@ function downloadVideo() {
     a.download = `kling-video-${Date.now()}.mp4`
     a.click()
   }
+}
+
+function downloadImageAsset(url, idx) {
+  if (!url) return
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `kling-image-${Date.now()}-${(idx || 0) + 1}.png`
+  a.click()
 }
 
 watch(() => route.path, (path) => {
@@ -2245,6 +2941,12 @@ watch(mode, (m) => {
 .video-player { background: #000; border-radius: 8px; overflow: hidden; }
 .video-element { width: 100%; height: auto; display: block; }
 .video-actions { display: flex; gap: 8px; }
+.image-result { display: flex; flex-direction: column; gap: 16px; }
+.image-grid { width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.image-grid-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; background: #fff; }
+.image-element { width: 100%; height: auto; border-radius: 8px; display: block; }
+.image-item-actions { margin-top: 8px; }
+.tab-option.disabled { opacity: 0.4; cursor: not-allowed; }
 .action-btn { background: var(--flux-card); color: var(--flux-muted); border: 1px solid var(--flux-border); padding: 8px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 4px; }
 .action-btn:hover { background: #e5e7eb; }
 .v3-shot-element { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #e5e7eb; display: flex; flex-direction: column; gap: 8px; }
@@ -2266,6 +2968,8 @@ watch(mode, (m) => {
 .shot-delete:hover { background: #ffe4e6; }
 .add-shot { margin-top: 8px; border: 1px dashed #3b82f6; background: #f0f7ff; color: #1d4ed8; border-radius: 8px; padding: 8px 12px; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
 .add-shot:hover { background: #e0efff; }
+.k40-voice-btn { display: inline-flex; align-items: center; gap: 6px; position: relative; overflow: hidden; }
+.k40-voice-btn i { color: #3b82f6; }
 .btn-secondary { padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; color: #64748b; font-size: 13px; cursor: pointer; }
 .btn-secondary:hover { border-color: #3b82f6; color: #3b82f6; }
 .detail-failure-state, .detail-loading-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 40px; text-align: center; }

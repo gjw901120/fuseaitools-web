@@ -86,6 +86,10 @@
 | Nano Banana 2          | `nano-banana-2`   | RULE  | 按 resolution 映射 quality（1K/2K/4K），scene: generate |
 | Nano Banana 2 Lite     | `nano-banana-2-lite` | ONCE | 单档固定价，`getPrice(key)` 直接取 `once.credits` |
 | Nano Banana 2.1        | `nano-banana-2-1` | RULE  | 按 resolution 映射 quality（1K/2K/4K），scene: generate |
+| Nano Banana 3          | `nano-banana-3` | RULE  | 整单绝对价：quality（1K/2K/4K/8K，大写 K） |
+| Nano Banana 3 Layer Decomposition | `nano-banana-3-layer-decomposition` | RULE | 整单绝对价：quality（1K/2K/4K/8K）；不随图层数乘算 |
+| Nano Banana 3 Segment  | `nano-banana-3-segment` | RULE | 整单绝对价：quality（1K/2K/4K/8K）；不随物体数乘算 |
+| Nano Banana 3 Upscale  | `nano-banana-3-upscale` | RULE | 整单绝对价：quality（2K/4K/8K，无 1K） |
 
 - **组件**：`components/tools/NanoBananaTool.vue`
 - **Nano Banana**：由 `formData.mode === 'image-to-image'` 决定用 `nano-banana-edit` 还是 `nano-banana`。
@@ -93,6 +97,7 @@
 - **Nano Banana 2（RULE）**：`quality = resolution`（1K/2K/4K）；传入 `scene: 'generate'`。其余参数（`aspect_ratio`、`image_input`、`output_format`）不参与价格匹配。
 - **Nano Banana 2 Lite（ONCE）**：文生图/图生图合一、单档固定价。`nanoBanana2LitePriceText` 直接 `getPrice('nano-banana-2-lite')`，**不传 formFields**（ONCE 忽略匹配字段）。body 传 `imageUrls`（0–10 可选）、必填 `aspectRatio`，无 `resolution` / `outputFormat`。
 - **Nano Banana 2.1（RULE）**：与 Pro / Nano Banana 2 同款口径，`quality = nano21FormData.resolution`（1K/2K/4K）为计费维度；传 `duration: 0`、`size: ''`、`batchSize: 1`、`speed: 'none'`、`scene: 'generate'`。body 传 `imageInput`（0–10 可选）、必填 `resolution`、可选 `aspectRatio`（默认 auto）、`outputFormat`（默认 jpg）。
+- **Nano Banana 3 家族（RULE 整单绝对价）**：四个模型均仅以 **quality = resolution** 匹配（后端 RULE 行只有 quality 一维，仿 seedream layer 先例**只传 quality**，多余 key 会导致 find 失败），`getPrice(key, { quality: resolution })`。`nano-banana-3` resolution 1K/2K/4K/8K；`-layer-decomposition` / `-segment` 同四档（图层数/物体数**不乘算**）；`-upscale` 仅 2K/4K/8K。不参与计价：aspectRatio（15 档）、background、outputFormat、numLayers、layerPrompts、objects、markedImageUrl、placement、videoUrl、maskUrl。互斥约束（前端 canGenerate 已拦）：mask 需 imageInput 且锁 aspect auto/background auto、与 videoUrl 互斥；segment 的 objects 与 markedImageUrl 至少其一；v3 generate prompt 必填（≤20000）、imageInput ≤14。接口：`POST /api/image/nano-banana-3/{generate,layer-decomposition,segment,upscale}`。
 
 ---
 
@@ -124,8 +129,8 @@
 | 5 Flash Text to Image    | `seedream-5-flash-text-to-image`   | RULE  | 文生图：`quality`（1K/1.5K/2K，三档同价） |
 | 5 Flash Image to Image   | `seedream-5-flash-image-to-image`  | RULE  | 同上；1–10 参考图 |
 | 5 Flash Layer Decomposition | `seedream-5-flash-layer-decomposition` | RULE | 图层拆解：`quality`（1K/1.5K/2K，三档同价） |
-| 5.5 Text to Image | `seedream-5-5-text-to-image` | RULE | 文生图：`quality`（1K/1.5K/2K，来自 Resolution；1K/1.5K 同价、2K 上浮） |
-| 5.5 Image to Image | `seedream-5-5-image-to-image` | RULE | 同上；1–10 参考图（每张 ≤10MB）；aspectRatio 可选含 auto，不传不影响计价 |
+| 5.5 Text to Image | `seedream-5-5-text-to-image` | RULE | 文生图：`quality`（1K/1.5K/2K/3K，来自 Resolution；1K/1.5K 同价、2K/3K 逐级上浮） |
+| 5.5 Image to Image | `seedream-5-5-image-to-image` | RULE | 同上（含 3K）；1–10 参考图（每张 ≤10MB）；aspectRatio 可选含 auto，不传不影响计价 |
 | 5.5 Layer Decomposition | `seedream-5-5-layer-decomposition` | RULE | 图层拆解：`quality`（1K/1.5K/2K）；可选 maxImages、textRecognition 不参与计价 |
 
 - **组件**：`components/tools/SeedreamTool.vue`
@@ -321,11 +326,15 @@
 | v1-5-pro                     | `seedance-1.5-pro`                      | RULE  | 按 duration(4/8/12)、quality(480p/720p/1080p)、scene(with_sound/without_sound) 匹配；图生时支持可选 inputUrls(0-2) |
 | seedance-2-fast | `seedance-2-fast` | RULE | **`duration: 1` = 每秒单价**；`getPrice(modelKey, { duration: 1, quality: 480p\|720p, scene })`，`scene` 为 `with_video`（已上传参考视频）或 `without_video`；总价 = `perSecond × (有参考视频 ? ceil(参考视频时长)+输出时长 : 仅输出时长)`，输出时长 clamp 4–15 |
 | seedance-2 | `seedance-2` | RULE | 与 `seedance-2-fast` 相同计价逻辑 |
+| seedance-2-mini | `seedance-2-mini` | RULE | 同上；quality 仅 480p/720p，输出时长 clamp 4–15 |
+| seedance-2-5 | `seedance-2-5` | RULE | 同上；quality 480p/720p/1080p/4K（2026-12 新增 4K 档），输出时长 clamp **4–30** |
+| seedance-2-6 | `seedance-2-6` | RULE | 同上；quality **720p/1080p/4K**（无 480p），输出时长 clamp 4–30；`aspectRatio/outputFormat/omniReferenceTaskType/returnLastFrame/generateAudio` 均不参与计价 |
 
 - **组件**：`components/tools/SeedanceTool.vue`
 - **映射**：`seedancePriceModelKeyMap` 由 `mode` 取 modelKey。
 - **formFields（v1 系列）**：`{ duration: formData.duration, quality: formData.resolution }`；`v1-5-pro` 额外传 `scene`（`generateAudio=true -> with_sound`，否则 `without_sound`）。
 - **v1.5 Pro 参数补充**：`prompt` 必填（3-2500）；`inputUrls` 可选（0-2）；`aspectRatio` 默认 `1:1`；`resolution` 默认 `720p`；`duration` 默认 `8`；支持 `fixedLens` 与 `generateAudio`。
+- **Seedance 2.6 专属字段**：`prompt` 可选（≤20480，与参考素材至少其一）；首/尾帧与 reference 互斥（前端 canGenerate 拦截，body 层只发一路）；尾帧须随首帧；参考上限 images≤30 / videos≤10 / audios≤10（单个 2-30s、总时长 ≤30s）；`omniReferenceTaskType`（auto/reference/edit/extend，仅传参考时下发）；`returnLastFrame`；`outputFormat`（mp4/mov）；`aspectRatio` 默认 `adaptive`；`webSearch` 可选。计价仍为每秒单价 ×（有参考视频 ? ceil(上传时长)+输出 : 输出）。
 
 ---
 
@@ -363,6 +372,9 @@
 | 3-0-omni-transformation           | `kling-3.0-omni-transformation`         | RULE  | **按实际时长匹配（非每秒）**：`getPrice(modelKey, { duration: 向上取整的上传视频秒数, quality })`；无 scene；未上传视频时按 5s 展示 |
 | 4-0-flash-keyframe-to-video        | `kling-4.0-flash-keyframe-to-video`     | RULE  | **`duration: 1` = 每秒单价**：`getPrice(modelKey, { duration: 1, quality })`（quality 720p/1080p）再乘 clamp(3,20) 计费秒；**无 scene** |
 | 4-0-flash-reference-to-video       | `kling-4.0-flash-reference-to-video`    | RULE  | 同上每秒单价；**额外 scene 维度**：`with_video`（存在参考视频）/ `no_video`（无参考视频） |
+| 4-0-keyframe-to-video              | `kling-4.0-keyframe-to-video`           | RULE  | **`duration: 1` = 每秒单价**：`getPrice(modelKey, { duration: 1, quality })`（quality 720p/1080p/4k）再乘 clamp(3,30) 计费秒；**无 scene**；dynamicRange/中间关键帧/尾帧不参与计价 |
+| 4-0-reference-to-video             | `kling-4.0-reference-to-video`          | RULE  | 同上每秒单价；**额外 scene 维度**：`with_video`（存在参考视频）/ `no_video`；voices/elements/aspectRatio/dynamicRange/keepOriginalSound 均不参与计价 |
+| 4-0-image                          | `kling-4-0-image`                       | RULE（PER_BATCH_SIZE_QUALITY 批量价） | **每张单价 × count**：`getPrice(modelKey, { quality, batchSize: 1 }) ?? { quality }`（quality 2k/4k/8k）再乘 count（1-10）；mode/aspectRatio/elements/imageUrls 不参与计价；series 时 count 必填 2-10 |
 
 - **组件**：`components/tools/KlingTool.vue`
 - **v2.5 Turbo**：`formFields` 为 `{ duration: formData.duration, scene: 'generate' }`。
@@ -495,7 +507,33 @@
 
 ---
 
-### 26. Chat 通道（GPT / DeepSeek / Claude / Gemini / Grok Chat / Kimi）
+### 26. HappyWan
+
+| 前端模式（tab） | modelKey | 类型 | 说明 |
+|--------------------|----------|------|------|
+| video | `happywan-video` | RULE | **`duration: 1` = 每秒单价** + **quality = resolution（小写 `480p`/`720p`/`1080p`）**：`getPrice(modelKey, { duration: 1, quality })`，再乘 clamp(`durationNum`, 2, 45)。后端 RULE 无 scene 维度（scene 恒为 generate），前端不传 |
+| video-prime | `happywan-video-prime` | RULE | 每秒单价 + **quality（`480p`/`720p`/`1080p`/`4k`/`4k_hdr`：resolution=4k 且 dynamicRange=hdr 时用 `4k_hdr`，否则=resolution 裸值）** + **scene（`input_video`/`output_video`：`referenceVideoUrls` 非空=input_video，否则=output_video）**，再乘 2–45s |
+
+- **组件**：`components/tools/HappyWanTool.vue`（路由 `/home/happywan/video` / `/home/happywan/video-prime`，代理 `POST /video/happywan/video` / `POST /video/happywan/video-prime`）
+- **不参与计价**：`audio`、`aspectRatio`（含 UHD/DCI）、`outputFormat`、`returnLastFrame`、`nsfwChecker`、`referenceTaskType`、参考数量。注意：**参考视频时长后端同样计费**（按钮价仅为输出时长展示估算）。
+- **分辨率大小写**：前端/库值小写 `480p/720p/1080p/4k`，厂商枚举大写由后端 service 转换；标准版未下发 4K 价，`resolutionOptions` 按 mode 切换（prime 才有 `4k`）。
+- **互斥约束**（DTO validateMediaWithException）：首/尾帧与 reference_* 互斥；edit/extend 需 referenceVideoUrls；无媒体时 prompt 必填（≤20000）。前端以输入模式分段器 + canGenerate 拦截。
+
+### 27. Seed Audio（Seed Audio 1.5）
+
+| 前端模式（tab） | modelKey | 类型 | 说明 |
+|--------------------|----------|------|------|
+| text-to-audio | `seed-audio-1-5-text-to-audio` | RULE | **每秒单价 × duration**：`getPrice(modelKey, { duration: 1 })` 取每秒价，再乘计费秒（1–3600，用户手填预期音频秒数）。无分辨率维度 |
+| video-to-audio | `seed-audio-1-5-video-to-audio` | RULE | 每秒单价 × duration（=输入视频秒数 4–360，上传时自动读入） |
+| video-dubbing | `seed-audio-1-5-video-dubbing` | RULE | 每秒单价 × duration（=输入视频秒数 4–360）；targetLanguage 不参与计价 |
+| audio-separation | `seed-audio-1-5-audio-separation` | RULE | 每秒单价 × duration（=输入音频秒数 2–360） |
+
+- **组件**：`components/tools/SeedAudioTool.vue`（路由 `/home/seed-audio/{text-to-audio,video-to-audio,video-dubbing,audio-separation}`，代理 `POST /audio/seed/1-5/*`）
+- **计价维度唯一**：后端为 PER_DURATION_QUALITY 但**无 quality 维度**，RULE 行仅按 duration=1 建每秒价；prompt、参考音色/场景图、videoUrl/audioUrl、targetLanguage、outputFormat 均不影响按钮价。厂商 body 无 duration 字段，仅作预扣秒数透传（后端按此预扣）。
+- **互斥约束**（text DTO validateMediaWithException）：`referenceAudioUrls`（≤6）与 `referenceImageUrl` 互斥；前端在场景图上传区直接拦截并提示。
+- **时长自动读取**：视频/音频上传用 `document.createElement('video'/'audio')` 读元数据时长，越界（视频 4–360、音频 2–360）前端报错拦截。
+
+### 28. Chat 通道（GPT / DeepSeek / Claude / Gemini / Grok Chat / Kimi）
 
 - **组件**：`components/ChatInterface.vue`（六个通道共用，端点与字段能力见其内 `CHAT_CHANNELS`）。
 - **不走价格接口**：chat 模型 `pricing_type = 2`（TOKEN），`ModelsServiceImpl.getModelsPrice()` 只输出 ONCE / RULE，故 `getPrice` 取不到值，提交按钮也不展示预估 credits（按实际 token 结算：`credits = tokens ÷ 1,000,000 × 单价`）。
@@ -522,11 +560,13 @@
 | `nano-banana-pro`           | quality（resolution：1K/2K/4K）、duration、size、batchSize、speed、scene |
 | `nano-banana-2`             | quality（resolution：1K/2K/4K）、duration、size、batchSize、speed、scene |
 | `nano-banana-2-1`           | quality（resolution：1K/2K/4K）、duration、size、batchSize、speed、scene |
+| `nano-banana-3` / `nano-banana-3-layer-decomposition` / `nano-banana-3-segment` | 仅 quality（1K/2K/4K/8K，大写 K），整单绝对价 |
+| `nano-banana-3-upscale`     | 仅 quality（2K/4K/8K，无 1K），整单绝对价 |
 | `midjourney_imagine`        | speed（relaxed/fast/turbo）、duration、quality、size、batchSize、scene |
 | `flux-2-*` / `flux-2-pro-*` | quality（1K/2K）、scene |
 | `flux-3-klein-text-to-image` / `flux-3-klein-edit-image` | quality（1K/2K/4K）、scene；底部展示价 = 单张价 × numImages（1–4），可先传 `numImages: '1'` 命中失败则回退不传 |
 | `seedream-5-lite-text-to-image` / `seedream-5-lite-image-to-image` | aspectRatio、quality（接口为 ONCE 时仍可传，多余字段不参与匹配） |
-| `seedream-5-pro-*` / `seedream-5-flash-*` / `seedream-5-5-*` | quality（1K/1.5K/2K，来自表单 Resolution；Pro 文/图为 1K/2K，5.5 按分辨率计价、2K 上浮） |
+| `seedream-5-pro-*` / `seedream-5-flash-*` / `seedream-5-5-*` | quality（来自表单 Resolution；Pro 文/图为 1K/2K，Flash 与 5.5 图层为 1K/1.5K/2K，5.5 文/图为 1K/1.5K/2K/3K，按分辨率计价、2K/3K 上浮） |
 | `ideogram-v3-*` / `ideogram-character*` | speed（TURBO/BALANCED/QUALITY）、scene |
 | `gpt-image-1.5-text-to-image` / `gpt-image-1.5-image-to-image` | size（medium/high，对应 Quality） |
 | `gpt-image-2-*` / `gpt-image-2-5-flare-*` / `gpt-image-2-5-sunburst-*` | resolution（1K/2K/4K，接口 rules 以 quality 字段承载） |
@@ -537,7 +577,7 @@
 | `wan-3-0-video-prime` | 同 `wan-3-0-video`（高速版，仅 key 不同） |
 | `seedance-v1-*`             | duration、quality（480p/720p/1080p） |
 | `seedance-1.5-pro`          | duration、quality、scene（with_sound/without_sound） |
-| `seedance-2-fast` / `seedance-2` | 展示价：`duration: 1` + quality（480p/720p）+ scene（with_video/without_video），再乘秒数（见上文「### 16. Seedance」） |
+| `seedance-2-fast` / `seedance-2` / `seedance-2-mini` / `seedance-2-5` / `seedance-2-6` | 展示价：`duration: 1` + quality + scene（with_video/without_video），再乘秒数（见上文「### 16. Seedance」） |
 | `hailuo-2-3-image-to-video-*` | duration、quality（768p/1080p）、scene |
 | `grok-imagine-text-to-video` / `grok-imagine-image-to-video` / `grok-imagine-extend` | duration、quality |
 | `grok-imagine-video-1-5-preview` | 展示价：`duration: 1`（每秒单价）+ quality（480p/720p），再乘 1-15s 秒数 |
@@ -552,6 +592,9 @@
 | `kling-3.0-omni-transformation` | duration（**上传视频实际时长向上取整**，非每秒单价、无 scene）、quality（720p/1080p/4k）；未上传时按 5s 展示 |
 | `kling-4.0-flash-keyframe-to-video` | 展示价：`duration: 1`（每秒单价）+ quality（720p/1080p），**无 scene**，再乘 3–20s 秒数 |
 | `kling-4.0-flash-reference-to-video` | 展示价：`duration: 1`（每秒单价）+ quality（720p/1080p）+ scene（`no_video`/`with_video`，按是否存在参考视频），再乘 3–20s 秒数 |
+| `kling-4.0-keyframe-to-video` | 展示价：`duration: 1`（每秒单价）+ quality（720p/1080p/4k），**无 scene**，再乘 3–30s 秒数；dynamicRange（sdr/hdr）不影响单价 |
+| `kling-4.0-reference-to-video` | 展示价：`duration: 1`（每秒单价）+ quality（720p/1080p/4k）+ scene（`no_video`/`with_video`，按是否存在参考视频），再乘 3–30s 秒数；voices/elements/HDR 不影响单价 |
+| `kling-4-0-image` | 展示价：quality（2k/4k/8k，小写 k）+ batchSize: 1（命中失败回退仅 quality）取每张单价，再乘 count（default 1-9 / series 2-10）；mode/aspectRatio/elements 不影响单价；接口 `POST /image/kling/4-0-image` |
 | `runway_generate`           | duration、quality（如 720p）、scene |
 | `qwen-text-to-image` / `qwen-image-edit` | imageSize（`image-edit` 底部价 = 单张价 × numImages，1–4） |
 | `qwen-z-image`              | aspectRatio |
@@ -569,6 +612,9 @@
 | `vidu-q4-image-to-video` | 展示价：`duration: 1`（每秒单价）+ quality（`540p`/`720p`/`1080p`/`2k`/`4k`，来自 Resolution），再乘 3–16s 秒数；aspect 继承首帧、audio 不参与 |
 | `vidu-q4-reference-to-video` | 展示价：`duration: 1`（每秒单价）+ quality（`540p`/`720p`/`1080p`/`2k`/`4k`），再乘 3–16s 秒数；aspectRatio、audio 不参与 |
 | `pixverse-v6-text-to-video` / `pixverse-v6-image-to-video` / `pixverse-v6-transition` / `pixverse-v6-extend` / `pixverse-v6-reference-to-video` / `pixverse-v6-max-text-to-video` / `pixverse-v6-max-image-to-video` | 展示价：`duration: 1`（每秒单价）+ quality（`360p`/`540p`/`720p`/`1080p`）+ scene（`with_audio`/`no_audio`，按 `generateAudioSwitch`），再乘 1–15s 秒数；aspectRatio、multi-clip、seed、templateId 不参与 |
+| `happywan-video` | 展示价：`duration: 1`（每秒单价）+ quality（`480p`/`720p`/`1080p`，来自 Resolution），再乘 2–45s 秒数；audio/aspect/outputFormat 不参与 |
+| `happywan-video-prime` | 展示价：`duration: 1`（每秒单价）+ quality（`480p`/`720p`/`1080p`/`4k`，其中 4k+hdr 命中 `4k_hdr`）+ scene（`input_video`/`output_video`，按 referenceVideoUrls 是否非空），再乘 2–45s 秒数 |
+| `seed-audio-1-5-text-to-audio` / `seed-audio-1-5-video-to-audio` / `seed-audio-1-5-video-dubbing` / `seed-audio-1-5-audio-separation` | 展示价：`duration: 1`（每秒单价，**无 quality 维度**），再乘计费秒（text 1–3600 手填；video/dubbing 4–360、separation 2–360 由上传媒体自动读入）；其余字段不参与 |
 
 ---
 

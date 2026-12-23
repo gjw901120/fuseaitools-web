@@ -6,7 +6,7 @@
       </div>
       <div class="tool-details">
         <h3>Seedance</h3>
-        <p class="tool-description">Seedance is ByteDance's AI video suite on FuseAITools—from v1 Lite/Pro through Seedance 2 multimodal clips. Pair with <strong>Seedream</strong> for 2K/3K stills and image edits before video generation.</p>
+        <p class="tool-description">Seedance is ByteDance's AI video suite on FuseAITools—from v1 Lite/Pro through Seedance 2 and 2.6 multimodal clips. Pair with <strong>Seedream</strong> for 2K/3K stills and image edits before video generation.</p>
       </div>
     </div>
 
@@ -42,7 +42,7 @@
             <p class="seedance-suspended-text">
               <strong>Videos you successfully generated previously</strong> are not affected. You can go to <strong>History</strong> to view and access them as usual.
             </p>
-            <p class="seedance-suspended-foot">Other Seedance models (v1 Lite / v1 Pro / Seedance 2 / Seedance 2.5) remain available. We apologize for the inconvenience and appreciate your understanding and support.</p>
+            <p class="seedance-suspended-foot">Other Seedance models (v1 Lite / v1 Pro / Seedance 2 / Seedance 2.5 / Seedance 2.6) remain available. We apologize for the inconvenience and appreciate your understanding and support.</p>
           </div>
         </div>
 
@@ -50,7 +50,7 @@
           <fieldset class="config-fieldset" :disabled="isGenerating || isDetailView || isV15ProSuspended">
             <div class="form-group">
               <label for="seedance-prompt" class="form-label">
-                Prompt <span class="required">*</span>
+                Prompt <span v-if="mode !== 'seedance-2-6'" class="required">*</span>
               </label>
               <textarea
                 id="seedance-prompt"
@@ -59,10 +59,10 @@
                 rows="4"
                 :placeholder="promptPlaceholder"
                 :maxlength="promptMaxLength"
-                required
+                :required="mode !== 'seedance-2-6'"
               ></textarea>
               <div class="char-count" v-if="formData.prompt">{{ formData.prompt.length }}/{{ promptMaxLength }}</div>
-              <div v-if="isSeedance2Mode" class="form-hint">Prompt length: 3-20000 characters.</div>
+              <div v-if="isSeedance2Mode" class="form-hint">{{ mode === 'seedance-2-6' ? 'Prompt optional—up to 20,480 characters. Provide a prompt and/or at least one frame or reference file.' : 'Prompt length: 3-20000 characters.' }}</div>
             </div>
 
             <template v-if="isSeedance2Mode">
@@ -118,14 +118,14 @@
                   label=""
                   upload-text="Click to upload reference image(s)"
                   upload-hint="JPEG, PNG, WebP, BMP, TIFF, GIF; max 30MB each"
-                  :max-files="9"
+                  :max-files="mode === 'seedance-2-6' ? 30 : 9"
                   :max-file-size="30 * 1024 * 1024"
                   accept="image/jpeg,image/png,image/webp,image/bmp,image/tiff,image/gif"
                   :multiple="true"
                   @update:files="handleSeedance2ReferenceImageFiles"
                 />
                 <span v-if="isUploadingSeedance2ReferenceImages" class="form-hint">Uploading...</span>
-                <div class="form-hint">Max 9 items. Combined with first/last frame total should not exceed 9 images.</div>
+                <div class="form-hint">{{ mode === 'seedance-2-6' ? 'Max 30 items. Reference images are mutually exclusive with first/last frames on Seedance 2.6.' : 'Max 9 items. Combined with first/last frame total should not exceed 9 images.' }}</div>
                 <div v-if="isDetailView && formData.referenceImageUrls.length" class="detail-input-urls">
                   <span class="form-label">Reference images (this task)</span>
                   <div class="detail-input-urls-links">
@@ -166,7 +166,8 @@
                 </div>
                 <span v-if="isUploadingSeedance2ReferenceVideos" class="form-hint">Uploading...</span>
                 <div class="form-hint">
-                  Duration: each video [2, 15]s; up to {{ mode === 'seedance-2' ? 5 : 3 }} reference videos; combined duration must not exceed 15s.
+                  <template v-if="mode === 'seedance-2-6'">Duration: each video [2, 30]s; up to 10 reference videos; combined duration must not exceed 30s. Mutually exclusive with first/last frames.</template>
+                  <template v-else>Duration: each video [2, 15]s; up to {{ mode === 'seedance-2' ? 5 : 3 }} reference videos; combined duration must not exceed 15s.</template>
                 </div>
                 <div
                   v-if="isSeedance2Mode && formData.referenceVideoUrls.length"
@@ -214,7 +215,8 @@
                 </div>
                 <span v-if="isUploadingSeedance2ReferenceAudios" class="form-hint">Uploading...</span>
                 <div class="form-hint">
-                  Duration: each audio [2, 15]s; up to 3 reference audio clips; combined duration must not exceed 15s.
+                  <template v-if="mode === 'seedance-2-6'">Duration: each audio [2, 30]s; up to 10 reference audio clips; combined duration must not exceed 30s.</template>
+                  <template v-else>Duration: each audio [2, 15]s; up to 3 reference audio clips; combined duration must not exceed 15s.</template>
                 </div>
                 <div
                   v-if="isSeedance2Mode && formData.referenceAudioUrls.length"
@@ -332,12 +334,12 @@
               <label class="form-label">Resolution</label>
               <div class="tab-group">
                 <template v-if="isSeedance2Mode">
-                  <button type="button" class="tab-option" :class="{ active: formData.resolution === '480p' }" @click="formData.resolution = '480p'">480p</button>
+                  <button v-if="mode !== 'seedance-2-6'" type="button" class="tab-option" :class="{ active: formData.resolution === '480p' }" @click="formData.resolution = '480p'">480p</button>
                   <button type="button" class="tab-option" :class="{ active: formData.resolution === '720p' }" @click="formData.resolution = '720p'">720p</button>
                   <template v-if="mode !== 'seedance-2-mini'">
                     <button type="button" class="tab-option" :class="{ active: formData.resolution === '1080p' }" @click="formData.resolution = '1080p'">1080p</button>
                   </template>
-                  <template v-if="mode === 'seedance-2' || mode === 'seedance-2-fast'">
+                  <template v-if="mode === 'seedance-2' || mode === 'seedance-2-fast' || mode === 'seedance-2-5' || mode === 'seedance-2-6'">
                     <button type="button" class="tab-option" :class="{ active: formData.resolution === '4K' }" @click="formData.resolution = '4K'">4K</button>
                   </template>
                 </template>
@@ -358,10 +360,10 @@
                     type="range"
                     class="duration-range"
                     min="4"
-                    :max="mode === 'seedance-2-5' ? 30 : 15"
+                    :max="(mode === 'seedance-2-5' || mode === 'seedance-2-6') ? 30 : 15"
                     step="1"
                   />
-                  <div class="form-hint">Duration: {{ formData.durationInt }}s (4-{{ mode === 'seedance-2-5' ? '30' : '15' }}s)</div>
+                  <div class="form-hint">Duration: {{ formData.durationInt }}s (4-{{ (mode === 'seedance-2-5' || mode === 'seedance-2-6') ? '30' : '15' }}s)</div>
                 </template>
                 <template v-else-if="mode === 'v1-5-pro'">
                   <input
@@ -437,6 +439,31 @@
                   <input v-model="formData.webSearch" type="checkbox" />
                   <span>Web search (required)</span>
                 </label>
+              </div>
+            </template>
+
+            <!-- Seedance 2.6 exclusive controls -->
+            <template v-if="mode === 'seedance-2-6'">
+              <div class="form-group">
+                <label class="form-label">Omni Reference Task</label>
+                <div class="tab-group">
+                  <button v-for="taskType in ['auto', 'reference', 'edit', 'extend']" :key="taskType" type="button" class="tab-option" :class="{ active: formData.omniReferenceTaskType === taskType }" @click="formData.omniReferenceTaskType = taskType">{{ taskType }}</button>
+                </div>
+                <div class="form-hint">Applies only when reference media is uploaded. <strong>auto</strong> lets the model decide the task type.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Output Format</label>
+                <div class="tab-group">
+                  <button type="button" class="tab-option" :class="{ active: formData.outputFormat === 'mp4' }" @click="formData.outputFormat = 'mp4'">mp4</button>
+                  <button type="button" class="tab-option" :class="{ active: formData.outputFormat === 'mov' }" @click="formData.outputFormat = 'mov'">mov</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input v-model="formData.returnLastFrame" type="checkbox" />
+                  <span>Return last frame</span>
+                </label>
+                <div class="form-hint">Also return the final video frame as a JPEG image.</div>
               </div>
             </template>
 
@@ -557,7 +584,8 @@ const modeList = [
   { id: 'seedance-2-fast', label: 'Seedance 2 Fast', icon: 'fas fa-forward' },
   { id: 'seedance-2', label: 'Seedance 2', icon: 'fas fa-film' },
   { id: 'seedance-2-mini', label: 'Seedance 2 Mini', icon: 'fas fa-compress-arrows-alt' },
-  { id: 'seedance-2-5', label: 'Seedance 2.5', icon: 'fas fa-star' }
+  { id: 'seedance-2-5', label: 'Seedance 2.5', icon: 'fas fa-star' },
+  { id: 'seedance-2-6', label: 'Seedance 2.6', icon: 'fas fa-crown' }
 ]
 
 const modeTabToPath = {
@@ -570,7 +598,8 @@ const modeTabToPath = {
   'seedance-2-fast': '/home/seedance/v2-fast',
   'seedance-2': '/home/seedance/v2',
   'seedance-2-mini': '/home/seedance/v2-mini',
-  'seedance-2-5': '/home/seedance/v2-5'
+  'seedance-2-5': '/home/seedance/v2-5',
+  'seedance-2-6': '/home/seedance/v2-6'
 }
 const pathToMode = {}
 Object.keys(modeTabToPath).forEach(k => { pathToMode[modeTabToPath[k]] = k })
@@ -612,7 +641,11 @@ const formData = reactive({
   /** Seedance 2 / 2 Fast：与后端 duration 默认 5s 对齐 */
   durationInt: 5,
   seed: -1,
-  enableSafetyChecker: true
+  enableSafetyChecker: true,
+  /** Seedance 2.6 专属 */
+  omniReferenceTaskType: 'auto',
+  outputFormat: 'mp4',
+  returnLastFrame: false
 })
 
 // 折扣文本
@@ -634,14 +667,15 @@ const seedancePriceModelKeyMap = {
   'seedance-2-fast': 'seedance-2-fast',
   'seedance-2': 'seedance-2',
   'seedance-2-mini': 'seedance-2-mini',
-  'seedance-2-5': 'seedance-2-5'
+  'seedance-2-5': 'seedance-2-5',
+  'seedance-2-6': 'seedance-2-6'
 }
 const seedancePriceText = computed(() => {
   const modelKey = seedancePriceModelKeyMap[mode.value]
   if (!modelKey) return ''
 
   // seedance-2-fast / seedance-2：RULE 中 duration=1 为「每 1 秒」单价；scene=with_video 表示已上传 Reference Videos（与接口 rules 一致）
-  if (mode.value === 'seedance-2-fast' || mode.value === 'seedance-2' || mode.value === 'seedance-2-mini' || mode.value === 'seedance-2-5') {
+  if (mode.value === 'seedance-2-fast' || mode.value === 'seedance-2' || mode.value === 'seedance-2-mini' || mode.value === 'seedance-2-5' || mode.value === 'seedance-2-6') {
     const hasRefVideos = Array.isArray(formData.referenceVideoUrls) && formData.referenceVideoUrls.length > 0
     const scene = hasRefVideos ? 'with_video' : 'without_video'
     const perSecond = getPrice(modelKey, {
@@ -650,7 +684,7 @@ const seedancePriceText = computed(() => {
       scene
     })
     if (perSecond == null) return ''
-    const durOut = Math.max(4, Math.min(mode.value === 'seedance-2-5' ? 30 : 15, Number(formData.durationInt) || 4))
+    const durOut = Math.max(4, Math.min((mode.value === 'seedance-2-5' || mode.value === 'seedance-2-6') ? 30 : 15, Number(formData.durationInt) || 4))
     const uploadCeil = Math.ceil(Number(referenceVideoUploadDurationSec.value) || 0)
     const totalCredits = hasRefVideos
       ? perSecond * (uploadCeil + durOut)
@@ -700,7 +734,8 @@ const detailData = ref(null)
 const loadingRecordId = ref(null)
 
 const isTextToVideoMode = computed(() => mode.value === 'v1-lite-text-to-video' || mode.value === 'v1-pro-text-to-video')
-const isSeedance2Mode = computed(() => mode.value === 'seedance-2-fast' || mode.value === 'seedance-2' || mode.value === 'seedance-2-mini' || mode.value === 'seedance-2-5')
+const isSeedance2Mode = computed(() => mode.value === 'seedance-2-fast' || mode.value === 'seedance-2' || mode.value === 'seedance-2-mini' || mode.value === 'seedance-2-5' || mode.value === 'seedance-2-6')
+const isSeedance26Mode = computed(() => mode.value === 'seedance-2-6')
 const isImageMode = computed(() => [
   'v1-lite-image-to-video',
   'v1-pro-image-to-video',
@@ -713,12 +748,13 @@ const aspectRatioOptions = computed(() => {
   return ['21:9', '16:9', '4:3', '1:1', '3:4', '9:16']
 })
 const promptMaxLength = computed(() => {
+  if (isSeedance26Mode.value) return 20480
   if (isSeedance2Mode.value) return 20000
   return mode.value === 'v1-5-pro' ? 2500 : 10000
 })
 const promptPlaceholder = computed(() => mode.value === 'v1-5-pro'
   ? 'Prompt for Seedance 1.5 Pro (3-2500 characters)'
-  : (isSeedance2Mode.value ? `Prompt for ${mode.value === 'seedance-2-mini' ? 'Seedance 2 Mini' : mode.value === 'seedance-2-5' ? 'Seedance 2.5' : 'Seedance 2 / 2 Fast'} (3-20000 characters)` : 'The text prompt used to generate the video (max 10000 characters)')
+  : (isSeedance2Mode.value ? `Prompt for ${mode.value === 'seedance-2-mini' ? 'Seedance 2 Mini' : mode.value === 'seedance-2-5' ? 'Seedance 2.5' : mode.value === 'seedance-2-6' ? 'Seedance 2.6 (optional, up to 20480 characters)' : 'Seedance 2 / 2 Fast'}${mode.value === 'seedance-2-6' ? '' : ' (3-20000 characters)'}` : 'The text prompt used to generate the video (max 10000 characters)')
 )
 
 async function uploadFileToUrl(file) {
@@ -895,7 +931,7 @@ async function handleSeedance2ReferenceImageFiles(files) {
   }
   isUploadingSeedance2ReferenceImages.value = true
   try {
-    const list = Array.isArray(files) ? files.slice(0, 9) : [files]
+    const list = Array.isArray(files) ? files.slice(0, mode.value === 'seedance-2-6' ? 30 : 9) : [files]
     formData.referenceImageUrls = await getUrlsForFiles(list, uploadFilesToUrls)
   } catch (e) {
     showError(e?.message || 'Upload failed')
@@ -909,7 +945,7 @@ async function handleSeedance2ReferenceImageFiles(files) {
 async function handleSeedance2ReferenceVideoFiles(e) {
   const fileList = Array.from(e.target.files || [])
   if (!fileList.length) return
-  const maxCount = mode.value === 'seedance-2' ? 5 : 3
+  const maxCount = mode.value === 'seedance-2-6' ? 10 : (mode.value === 'seedance-2' ? 5 : 3)
   const files = fileList.slice(0, maxCount)
   isUploadingSeedance2ReferenceVideos.value = true
   referenceVideoUploadDurationSec.value = 0
@@ -940,7 +976,7 @@ async function handleSeedance2ReferenceVideoFiles(e) {
 async function handleSeedance2ReferenceAudioFiles(e) {
   const fileList = Array.from(e.target.files || [])
   if (!fileList.length) return
-  const files = fileList.slice(0, 3)
+  const files = fileList.slice(0, mode.value === 'seedance-2-6' ? 10 : 3)
   isUploadingSeedance2ReferenceAudios.value = true
   try {
     formData.referenceAudioUrls = await uploadFilesToUrls(files)
@@ -955,9 +991,20 @@ async function handleSeedance2ReferenceAudioFiles(e) {
 
 const canGenerate = computed(() => {
   const p = (formData.prompt || '').trim()
+  if (isSeedance26Mode.value) {
+    // 2.6：prompt 可选（≤20480），但提示词与参考素材至少其一；帧与参考互斥；尾帧须随首帧
+    if (p.length && (p.length < 3 || p.length > 20480)) return false
+    if (formData.durationInt < 4 || formData.durationInt > 30) return false
+    const hasFrames = !!(formData.firstFrameUrl || formData.lastFrameUrl)
+    const hasRefs = (formData.referenceImageUrls?.length || 0) + (formData.referenceVideoUrls?.length || 0) + (formData.referenceAudioUrls?.length || 0) > 0
+    if (hasFrames && hasRefs) return false
+    if (formData.lastFrameUrl && !formData.firstFrameUrl) return false
+    return !!p || hasFrames || hasRefs
+  }
   if (isSeedance2Mode.value) {
     if (p.length < 3 || p.length > 20000) return false
-    if (formData.durationInt < 4 || formData.durationInt > 15) return false
+    const durMax = mode.value === 'seedance-2-5' ? 30 : 15
+    if (formData.durationInt < 4 || formData.durationInt > durMax) return false
     return true
   }
   if (mode.value === 'v1-5-pro') {
@@ -1022,6 +1069,12 @@ function fillFormFromOriginalData(originalData) {
   if ('generate_audio' in o) formData.generateAudioV2 = !!o.generate_audio
   if ('webSearch' in o) formData.webSearch = !!o.webSearch
   if ('web_search' in o) formData.webSearch = !!o.web_search
+  if ('omniReferenceTaskType' in o) formData.omniReferenceTaskType = String(o.omniReferenceTaskType || 'auto')
+  else if ('omni_reference_task_type' in o) formData.omniReferenceTaskType = String(o.omni_reference_task_type || 'auto')
+  if ('returnLastFrame' in o) formData.returnLastFrame = !!o.returnLastFrame
+  else if ('return_last_frame' in o) formData.returnLastFrame = !!o.return_last_frame
+  if (o.outputFormat) formData.outputFormat = String(o.outputFormat) === 'mov' ? 'mov' : 'mp4'
+  else if (o.output_format) formData.outputFormat = String(o.output_format) === 'mov' ? 'mov' : 'mp4'
   if (mode.value === 'v1-5-pro') {
     if ('fixedLens' in o) formData.fixedLens = !!o.fixedLens
     if ('generateAudio' in o) formData.generateAudio = !!o.generateAudio
@@ -1161,6 +1214,35 @@ async function generate() {
         fixedLens: !!formData.fixedLens,
         generateAudio: !!formData.generateAudio
       }
+    } else if (modeVal === 'seedance-2-6') {
+      apiPath = '/api/video/seedance/v2-6'
+      const refImages = Array.isArray(formData.referenceImageUrls) ? formData.referenceImageUrls.slice(0, 30) : []
+      const refVideos = Array.isArray(formData.referenceVideoUrls) ? formData.referenceVideoUrls.slice(0, 10) : []
+      const refAudios = Array.isArray(formData.referenceAudioUrls) ? formData.referenceAudioUrls.slice(0, 10) : []
+      const first = (formData.firstFrameUrl || '').trim()
+      const last = (formData.lastFrameUrl || '').trim()
+      const useFrames = !!(first || last)
+      const hasRefs = refImages.length + refVideos.length + refAudios.length > 0
+      const durStr = String(Math.max(4, Math.min(30, Number(formData.durationInt) || 4)))
+      const uploadDur = refVideos.length > 0 ? String(Math.ceil(referenceVideoUploadDurationSec.value)) : undefined
+      body = {
+        model: 'seedance-2-6',
+        prompt: p || undefined,
+        firstFrameUrl: first || undefined,
+        lastFrameUrl: useFrames ? (last || undefined) : undefined,
+        referenceImageUrls: !useFrames && refImages.length ? refImages : undefined,
+        referenceVideoUrls: !useFrames && refVideos.length ? refVideos : undefined,
+        referenceAudioUrls: !useFrames && refAudios.length ? refAudios : undefined,
+        omniReferenceTaskType: (!useFrames && hasRefs) ? (formData.omniReferenceTaskType || 'auto') : undefined,
+        returnLastFrame: !!formData.returnLastFrame,
+        generateAudio: !!formData.generateAudioV2,
+        resolution: ['720p', '1080p', '4K'].includes(formData.resolution) ? formData.resolution : '720p',
+        aspectRatio: formData.aspectRatio || 'adaptive',
+        duration: durStr,
+        outputFormat: formData.outputFormat === 'mov' ? 'mov' : 'mp4',
+        webSearch: !!formData.webSearch,
+        uploadDuration: uploadDur
+      }
     } else {
       const referenceImageUrls = Array.isArray(formData.referenceImageUrls) ? formData.referenceImageUrls.slice(0, 9) : []
       const maxReferenceVideoCount = modeVal === 'seedance-2' ? 5 : 3
@@ -1199,7 +1281,7 @@ async function generate() {
         resolution: modeVal === 'seedance-2-mini'
           ? (formData.resolution === '480p' ? '480p' : '720p')
           : (modeVal === 'seedance-2-5'
-            ? (['480p', '720p', '1080p'].includes(formData.resolution) ? formData.resolution : '720p')
+            ? (['480p', '720p', '1080p', '4K'].includes(formData.resolution) ? formData.resolution : '720p')
             : (['480p', '720p', '1080p', '4K'].includes(formData.resolution) ? formData.resolution : '720p')),
         aspectRatio: formData.aspectRatio,
         duration: durStr,
@@ -1250,6 +1332,17 @@ watch(mode, (m) => {
     formData.durationInt = 5
     formData.generateAudioV2 = true
     formData.webSearch = false
+    referenceVideoUploadDurationSec.value = 0
+  }
+  if (m === 'seedance-2-6') {
+    formData.aspectRatio = 'adaptive'
+    formData.resolution = '720p'
+    formData.durationInt = 5
+    formData.generateAudioV2 = true
+    formData.webSearch = false
+    formData.omniReferenceTaskType = 'auto'
+    formData.outputFormat = 'mp4'
+    formData.returnLastFrame = false
     referenceVideoUploadDurationSec.value = 0
   }
   const path = modeTabToPath[m]

@@ -9,9 +9,9 @@ export default {
   meta: {
     name: 'Nano Banana Image on FuseAITools',
     category: 'MultimediaApplication',
-    description: 'Nano Banana text-to-image, image-to-image, Pro 4K, and Nano Banana 2 on FuseAITools—Google Gemini Flash Image with credit-based pricing.'
+    description: 'Nano Banana text-to-image, image-to-image, Pro 4K, Nano Banana 2, and the Nano Banana 3 family—generation up to 8K, layer decomposition, segmentation, and upscale—on FuseAITools with credit-based pricing.'
   },
-  badge: '🍌 Nano Banana · Google Gemini Flash Image · v1 (3 workflows) + v2',
+  badge: '🍌 Nano Banana · Google Gemini Flash Image · v1 (3 workflows) + v2 + v3 (4 models)',
   introByPath: {
     '/home/nano-banana/generate': {
       title: '📝 Nano Banana Text to Image',
@@ -36,6 +36,22 @@ export default {
     '/home/nano-banana/nano-banana-2-1': {
       title: '💎 Nano Banana 2.1',
       lead: 'High-resolution generation with <strong>1K, 2K, or 4K</strong> output. Prompts up to <strong>20,000 characters</strong>, optional <strong>0–10 reference images</strong>, and <strong>fifteen aspect ratios</strong> (including <strong>auto</strong>). Credits follow the resolution tier shown on Generate.'
+    },
+    '/home/nano-banana/nano-banana-3': {
+      title: '🚀 Nano Banana 3',
+      lead: 'The newest Nano Banana — one unified entry for <strong>text-to-image, image editing, video-reference generation, and mask editing</strong>. Prompts up to <strong>20,000 characters</strong>, <strong>0–14 reference images</strong>, fifteen aspect ratios, and resolutions from <strong>1K up to 8K</strong>. Credits follow the resolution tier shown on Generate.'
+    },
+    '/home/nano-banana/nano-banana-3-layer-decomposition': {
+      title: '🧩 Nano Banana 3 Layer Decomposition',
+      lead: 'Split <strong>one image</strong> into a reusable <strong>base layer plus 3–6 element layers</strong>—all exported as PNG. Guide the separation with an optional hint, pick a layer count (<strong>auto, 3–6</strong>) and a per-layer resolution up to <strong>8K</strong>. One fixed credit price per job, set by resolution.'
+    },
+    '/home/nano-banana/nano-banana-3-segment': {
+      title: '✂️ Nano Banana 3 Segment',
+      lead: 'Cut <strong>1–6 objects</strong> out of one image as <strong>transparent PNGs</strong>—describe them in text or circle them on an annotated image. Keep each cut-out in its original position or center it, at resolutions up to <strong>8K</strong>.'
+    },
+    '/home/nano-banana/nano-banana-3-upscale': {
+      title: '🔍 Nano Banana 3 Upscale',
+      lead: 'Enlarge any single image to <strong>2K, 4K, or 8K</strong> with <strong>JPEG, PNG, or WebP</strong> output. One flat credit charge per job based on the target resolution—no prompt needed.'
     }
   },
   definitionByPath: {
@@ -62,6 +78,22 @@ export default {
     '/home/nano-banana/nano-banana-2-1': {
       title: 'What is Nano Banana 2.1?',
       body: '<strong>Nano Banana 2.1</strong> on FuseAITools (<code>nano-banana-2-1</code>) is the high-resolution member of the Nano Banana 2 family. Prompts up to <strong>20,000 characters</strong> with <strong>optional 0–10 image inputs</strong>, fifteen aspect ratios (including <strong>auto</strong>), and mandatory <strong>1K / 2K / 4K resolution</strong> as the billing dimension. Export as <strong>JPG or PNG</strong>; credits scale with the resolution tier shown on Generate.'
+    },
+    '/home/nano-banana/nano-banana-3': {
+      title: 'What is Nano Banana 3?',
+      body: '<strong>Nano Banana 3</strong> on FuseAITools (<code>nano-banana-3</code>) is a unified generation and editing entry: a required prompt (max <strong>20,000</strong> chars) plus <strong>optional 0–14 images</strong>, an optional <strong>reference video</strong>, and an optional <strong>mask image</strong> for region edits (the mask locks aspect ratio and background to auto and excludes the video). Choose <strong>1K, 2K, 4K, or 8K</strong>—the billing dimension—fifteen aspect ratios, background handling (<strong>auto / transparent / opaque</strong>), and <strong>PNG, JPEG, JPG, or WebP</strong> output.'
+    },
+    '/home/nano-banana/nano-banana-3-layer-decomposition': {
+      title: 'What is Nano Banana 3 Layer Decomposition?',
+      body: '<strong>Nano Banana 3 Layer Decomposition</strong> on FuseAITools (<code>nano-banana-3-layer-decomposition</code>) separates <strong>one image</strong> into a base layer plus element layers you can reuse in design tools. Required: <strong>one image URL</strong> and a per-layer <strong>resolution (1K–8K)</strong>. Optional: a separation hint (max 2,000 chars), explicit <strong>layer prompts</strong> (3–6 items, first = base image), <strong>numLayers</strong> (auto or 3–6), and aspect ratio. All layers export as <strong>PNG</strong>; billing is one flat job price by resolution, independent of layer count.'
+    },
+    '/home/nano-banana/nano-banana-3-segment': {
+      title: 'What is Nano Banana 3 Segment?',
+      body: '<strong>Nano Banana 3 Segment</strong> on FuseAITools (<code>nano-banana-3-segment</code>) extracts objects from <strong>one image</strong> as <strong>transparent PNGs</strong>. Provide <strong>1–6 object descriptions</strong> (or a <strong>marked image</strong> with red boxes/circles—or both), pick <strong>placement</strong> (<strong>original</strong> position or <strong>centered</strong>), and a per-output <strong>resolution (1K–8K)</strong>—the billing dimension. An extra instruction prompt (max 500 chars) is optional.'
+    },
+    '/home/nano-banana/nano-banana-3-upscale': {
+      title: 'What is Nano Banana 3 Upscale?',
+      body: '<strong>Nano Banana 3 Upscale</strong> on FuseAITools (<code>nano-banana-3-upscale</code>) enlarges <strong>one image</strong> to a target resolution of <strong>2K, 4K, or 8K</strong> (no 1K tier) with <strong>auto, JPEG, PNG, or WebP</strong> output. The target resolution is the only billing dimension—a flat per-job credit cost shown on the button.'
     }
   },
   faqByPath: {
@@ -124,6 +156,46 @@ export default {
         question: 'When should I choose Nano Banana 2.1 over 2 Lite?',
         answer: 'Use <strong>2.1</strong> when you need <strong>high-resolution 1K/2K/4K</strong> output and are fine paying per resolution tier. Choose <strong>2 Lite</strong> for a single fixed price and simpler, cost-predictable generation. Both share the same twenty-thousand-character prompt cap and fifteen aspect ratios.'
       }
+    ],
+    '/home/nano-banana/nano-banana-3': [
+      {
+        question: 'What is new in Nano Banana 3 compared to Nano Banana 2?',
+        answer: '<strong>Nano Banana 3</strong> adds <strong>8K output</strong>, an optional <strong>reference video</strong>, <strong>mask-based region editing</strong>, and <strong>background control</strong> (auto / transparent / opaque) on top of the 2 formula: a 20,000-character prompt with <strong>optional 0–14 images</strong> in one unified entry. Billing stays a flat per-job price by resolution.'
+      },
+      {
+        question: 'What are the rules for the mask image in Nano Banana 3?',
+        answer: 'A mask <strong>requires at least one input image</strong>, forces <strong>aspect ratio auto</strong> and <strong>background auto</strong>, and <strong>cannot be combined with the reference video</strong>. The form enforces these constraints before you submit.'
+      }
+    ],
+    '/home/nano-banana/nano-banana-3-layer-decomposition': [
+      {
+        question: 'How many layers does Nano Banana 3 Layer Decomposition return?',
+        answer: 'Between <strong>3 and 6 total layers including the base image</strong>—set <strong>numLayers</strong> explicitly or leave it on <strong>auto</strong>. You can also supply 3–6 per-layer prompts (the first describes the base image) for precise control.'
+      },
+      {
+        question: 'Is layer decomposition charged per layer?',
+        answer: 'No—billing is a <strong>single flat job price determined by the layer resolution</strong> (1K–8K), regardless of how many layers come back. Every layer exports as <strong>PNG</strong>.'
+      }
+    ],
+    '/home/nano-banana/nano-banana-3-segment': [
+      {
+        question: 'How do I tell Nano Banana 3 Segment which objects to cut out?',
+        answer: 'Either <strong>list 1–6 objects in text</strong> (one per line, e.g. "the red car") or <strong>upload a marked image</strong> with red boxes or circles around the targets—both methods can be combined.'
+      },
+      {
+        question: 'What does the placement option control in segmentation?',
+        answer: '<strong>Original</strong> keeps each extracted object in its source position; <strong>centered</strong> recenters every cut-out. Outputs are <strong>transparent PNGs</strong> at your chosen resolution (1K–8K), billed flat per job.'
+      }
+    ],
+    '/home/nano-banana/nano-banana-3-upscale': [
+      {
+        question: 'How large can Nano Banana 3 Upscale make my image?',
+        answer: 'Target resolutions are <strong>2K, 4K, or 8K</strong>—there is no 1K tier since upscaling below that has little value. Pick <strong>JPEG, PNG, or WebP</strong> output; the format does not change the price.'
+      },
+      {
+        question: 'How is Nano Banana 3 Upscale priced?',
+        answer: 'One <strong>flat credit cost per image</strong> based only on the <strong>target resolution</strong>—shown on the Upscale button before you submit.'
+      }
     ]
   },
   commonFaq: [
@@ -147,7 +219,7 @@ export default {
       type: 'prose',
       id: 'positioning-heading',
       title: '🍌 Nano Banana on FuseAITools',
-      html: 'Nano Banana on <a href="/" class="seo-inline-link">FuseAITools</a> is Google\'s <strong>Gemini Flash Image</strong> suite in two generations: <strong>v1</strong> covers <strong>Text to Image</strong>, <strong>Image to Image</strong>, and <strong>Pro Generate</strong> (5000-char prompts; Pro adds mandatory 1–10 references and 1K/2K/4K). <strong>v2 — Nano Banana 2</strong> raises the prompt cap to <strong>20,000 characters</strong> with <strong>optional 0–14</strong> image inputs. Credits appear on the Generate button before you submit; new users receive <strong>10 free credits</strong> on sign-up.'
+      html: 'Nano Banana on <a href="/" class="seo-inline-link">FuseAITools</a> is Google\'s <strong>Gemini Flash Image</strong> suite in three generations: <strong>v1</strong> covers <strong>Text to Image</strong>, <strong>Image to Image</strong>, and <strong>Pro Generate</strong> (5000-char prompts; Pro adds mandatory 1–10 references and 1K/2K/4K). <strong>v2 — Nano Banana 2</strong> raises the prompt cap to <strong>20,000 characters</strong> with <strong>optional 0–14</strong> image inputs. <strong>v3 — Nano Banana 3</strong> pushes output to <strong>8K</strong> and adds a <strong>reference video</strong>, <strong>mask editing</strong>, <strong>background control</strong>, plus dedicated <strong>layer decomposition</strong>, <strong>object segmentation</strong>, and <strong>upscale</strong> models. Credits appear on the Generate button before you submit; new users receive <strong>10 free credits</strong> on sign-up.'
     },
     {
       type: 'features',
@@ -166,8 +238,13 @@ export default {
         },
         {
           icon: '🖼️',
-          title: 'v1 + v2 Line-up',
-          description: '<strong>v1</strong>: T2I, I2I, and Pro (1K/2K/4K). <strong>v2 — Nano Banana 2</strong>: 20k prompts with optional 0–14 images.'
+          title: 'v1 + v2 + v3 Line-up',
+          description: '<strong>v1</strong>: T2I, I2I, and Pro (1K/2K/4K). <strong>v2 — Nano Banana 2</strong>: 20k prompts with optional 0–14 images. <strong>v3</strong>: 8K generation plus layers, segmentation, and upscale.'
+        },
+        {
+          icon: '🧩',
+          title: 'Nano Banana 3 Production Tools',
+          description: '<strong>Layer decomposition</strong> splits artwork into 3–6 reusable PNG layers, <strong>segment</strong> cuts objects out transparently by description or marked image, and <strong>upscale</strong> enlarges to 2K/4K/8K—each a flat per-job credit price.'
         },
         {
           icon: '☁️',
@@ -257,6 +334,51 @@ export default {
       ]
     },
     {
+      type: 'table',
+      id: 'v3-family-heading',
+      title: '🚀 Nano Banana 3 Family — Four Models',
+      ariaLabel: 'Nano Banana 3 generation vs layer decomposition vs segment vs upscale',
+      headers: ['Dimension', 'Nano Banana 3', '3 Layer Decomposition', '3 Segment', '3 Upscale'],
+      rows: [
+        [
+          'Purpose',
+          '<a href="/home/nano-banana/nano-banana-3" class="seo-inline-link">Unified generation & editing</a>',
+          '<a href="/home/nano-banana/nano-banana-3-layer-decomposition" class="seo-inline-link">Split into editable layers</a>',
+          '<a href="/home/nano-banana/nano-banana-3-segment" class="seo-inline-link">Cut objects out transparently</a>',
+          '<a href="/home/nano-banana/nano-banana-3-upscale" class="seo-inline-link">Enlarge to 2K/4K/8K</a>'
+        ],
+        [
+          'Required input',
+          'Prompt (+ optional 0–14 images, video, or mask)',
+          'One image URL',
+          'One image URL + objects and/or marked image',
+          'One image URL'
+        ],
+        [
+          'Resolution (billing)',
+          '<strong>1K / 2K / 4K / 8K</strong>',
+          '<strong>1K / 2K / 4K / 8K</strong> per layer',
+          '<strong>1K / 2K / 4K / 8K</strong> per output',
+          '<strong>2K / 4K / 8K</strong> target'
+        ],
+        [
+          'Unique controls',
+          'Background, reference video, mask editing',
+          'numLayers auto/3–6, per-layer prompts',
+          'objects list or marked image; placement',
+          'Output format only'
+        ],
+        [
+          'Pricing',
+          '<strong>RULE</strong> flat per job by resolution',
+          '<strong>RULE</strong> flat per job—not per layer',
+          '<strong>RULE</strong> flat per job—not per object',
+          '<strong>RULE</strong> flat per job by target'
+        ]
+      ],
+      lead: 'All four v3 models share one rule: a <strong>flat per-job credit price set by resolution</strong>—aspect ratio, layer count, and object count never multiply the bill.'
+    },
+    {
       type: 'faq',
       id: 'faq-heading',
       title: '❓ FAQ (Nano Banana)'
@@ -309,6 +431,34 @@ export default {
           'Max 20,000 chars',
           '1K / 2K / 4K (billing tier); fifteen aspect ratios (incl. auto)',
           'JPG / PNG'
+        ],
+        [
+          '<strong>Nano Banana 3</strong>',
+          'Prompt (+ 0–14 optional images; optional reference video or mask)',
+          'Max 20,000 chars',
+          '<strong>1K / 2K / 4K / 8K</strong> (billing tier); fifteen aspect ratios (incl. auto); background auto/transparent/opaque',
+          'PNG / JPEG / JPG / WebP / auto'
+        ],
+        [
+          '<strong>NB3 Layer Decomposition</strong>',
+          'One image URL (+ optional hint, layer prompts, numLayers)',
+          'Hint max 2,000 chars',
+          '1K / 2K / 4K / 8K per layer (flat job price)',
+          'PNG layers (3–6 incl. base)'
+        ],
+        [
+          '<strong>NB3 Segment</strong>',
+          'One image URL + objects (1–6) and/or marked image',
+          'Instruction max 500 chars',
+          '1K / 2K / 4K / 8K per output (flat job price)',
+          'Transparent PNG cut-outs'
+        ],
+        [
+          '<strong>NB3 Upscale</strong>',
+          'One image URL',
+          '—',
+          '<strong>2K / 4K / 8K</strong> target (no 1K)',
+          'auto / JPEG / PNG / WebP'
         ]
       ],
       lead: 'Parameters below match the FuseAITools Nano Banana form and API (<code>nano-banana*</code> models).',
@@ -317,8 +467,8 @@ export default {
     {
       type: 'workflows',
       id: 'workflows-heading',
-      title: 'Nano Banana v1 — Three Workflows',
-      lead: 'Three specialized v1 modes—pick the input style that fits your task:',
+      title: 'Nano Banana Workflows',
+      lead: 'Pick the workflow that fits your task—v1 keeps three focused modes, v3 adds four production models:',
       items: [
         {
           name: 'Nano Banana v1 · Text to Image',
@@ -340,6 +490,34 @@ export default {
           description: '1–10 reference images plus prompt—1K, 2K, or 4K resolution for production assets.',
           path: '/home/nano-banana/pro-generate',
           icon: 'fas fa-star'
+        },
+        {
+          name: 'Nano Banana 3 · Generate',
+          title: 'Nano Banana 3',
+          description: 'Unified entry—20k prompts, 0–14 images, optional video reference or mask, up to 8K.',
+          path: '/home/nano-banana/nano-banana-3',
+          icon: 'fas fa-rocket'
+        },
+        {
+          name: 'Nano Banana 3 · Layer Decomposition',
+          title: 'Layer Decomposition',
+          description: 'One image in, base plus 3–6 reusable PNG element layers out.',
+          path: '/home/nano-banana/nano-banana-3-layer-decomposition',
+          icon: 'fas fa-layer-group'
+        },
+        {
+          name: 'Nano Banana 3 · Segment',
+          title: 'Object Segment',
+          description: 'Cut 1–6 objects out as transparent PNGs by description or marked image.',
+          path: '/home/nano-banana/nano-banana-3-segment',
+          icon: 'fas fa-object-ungroup'
+        },
+        {
+          name: 'Nano Banana 3 · Upscale',
+          title: 'Upscale',
+          description: 'Enlarge one image to 2K, 4K, or 8K with JPEG, PNG, or WebP output.',
+          path: '/home/nano-banana/nano-banana-3-upscale',
+          icon: 'fas fa-search-plus'
         }
       ]
     }
@@ -352,7 +530,12 @@ export default {
     {
       pricing: false,
       html: '🍌 Prefer dedicated v1 modes? Start with <a href="/home/nano-banana/generate" class="seo-inline-link" >Text to Image</a> for prompt-only drafts, <a href="/home/nano-banana/edit" class="seo-inline-link" >Image to Image</a> for mandatory-reference edits, or <a href="/home/nano-banana/pro-generate" class="seo-inline-link" >Pro Generate</a> when you need required 1–10 references at 1K/2K/4K.',
-      paths: ['/home/nano-banana/nano-banana-2', '/home/nano-banana/nano-banana-2-lite', '/home/nano-banana/nano-banana-2-1']
+      paths: ['/home/nano-banana/nano-banana-2', '/home/nano-banana/nano-banana-2-lite', '/home/nano-banana/nano-banana-2-1', '/home/nano-banana/nano-banana-3', '/home/nano-banana/nano-banana-3-layer-decomposition', '/home/nano-banana/nano-banana-3-segment', '/home/nano-banana/nano-banana-3-upscale']
+    },
+    {
+      pricing: false,
+      html: '🚀 <strong>Nano Banana 3 is live</strong>—generation up to <strong>8K</strong> with reference video and mask editing in <a href="/home/nano-banana/nano-banana-3" class="seo-inline-link" >Nano Banana 3</a>, plus <a href="/home/nano-banana/nano-banana-3-layer-decomposition" class="seo-inline-link" >Layer Decomposition</a>, <a href="/home/nano-banana/nano-banana-3-segment" class="seo-inline-link" >Object Segment</a>, and <a href="/home/nano-banana/nano-banana-3-upscale" class="seo-inline-link" >Upscale</a>—each a flat per-job price by resolution.',
+      paths: ['/home/nano-banana/generate', '/home/nano-banana/edit', '/home/nano-banana/pro-generate', '/home/nano-banana/nano-banana-2', '/home/nano-banana/nano-banana-2-lite', '/home/nano-banana/nano-banana-2-1']
     },
     {
       pricing: false,

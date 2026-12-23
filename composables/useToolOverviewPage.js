@@ -34,7 +34,8 @@ const OVERVIEW_KEY_TO_LOGO = {
   omnihuman: '/tools-logo/Omnihuman.png',
   'gemini-omni': '/tools-logo/GeminiOmni.svg',
   vidu: '/tools-logo/Vidu.png',
-  pixverse: '/tools-logo/PixVerse.svg'
+  pixverse: '/tools-logo/PixVerse.svg',
+  happywan: '/tools-logo/HappyWan.png'
 }
 
 /**

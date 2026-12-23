@@ -233,6 +233,10 @@ export default {
     {
       pricing: false,
       html: '🔗 Need the other Flash input? Switch between <a href="/home/kling/4-0-flash-keyframe-to-video" class="seo-inline-link">Keyframe to Video</a> and <a href="/home/kling/4-0-flash-reference-to-video" class="seo-inline-link">Reference to Video</a> from the tabs—both share the 3–20s, 720p/1080p per-second model.'
+    },
+    {
+      pricing: false,
+      html: '🎬 Need longer clips or higher fidelity? The full <a href="/home/kling/4-0-keyframe-to-video" class="seo-inline-link">Kling 4.0 Keyframe</a> and <a href="/home/kling/4-0-reference-to-video" class="seo-inline-link">4.0 Reference</a> tiers stretch to 3–30s at 4K with HDR, up to 8 middle keyframes and voice references.'
     }
   ],
   watchPathIncludes: '/home/kling/4-0-flash-'

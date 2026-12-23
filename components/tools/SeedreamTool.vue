@@ -353,11 +353,14 @@ const is55Mode = computed(() => mode.value.startsWith('5-5-'))
 const isNewSeedreamMode = computed(() => isProMode.value || isFlashMode.value || is55Mode.value)
 const isLayerMode = computed(() => mode.value === '5-pro-layer-decomposition' || mode.value === '5-flash-layer-decomposition' || mode.value === '5-5-layer-decomposition')
 const isNewImageToImageMode = computed(() => mode.value === '5-pro-image-to-image' || mode.value === '5-flash-image-to-image' || mode.value === '5-5-image-to-image')
-// Pro 文生图/图生图仅 1K/2K；Pro 图层拆解、Flash 与 5.5 全系支持 1K/1.5K/2K（Flash 三档同价；5.5 按分辨率计价）
-const resolutionOptions = computed(() =>
-  (isProMode.value && !isLayerMode.value) ? ['1K', '2K'] : ['1K', '1.5K', '2K']
-)
+// Pro 文生图/图生图仅 1K/2K；5.5 文/图支持 1K/1.5K/2K/3K（2K/3K 逐级上浮）；Pro 图层拆解、Flash 与 5.5 图层为 1K/1.5K/2K（Flash 三档同价）
+const resolutionOptions = computed(() => {
+  if (isProMode.value && !isLayerMode.value) return ['1K', '2K']
+  if (is55Mode.value && !isLayerMode.value) return ['1K', '1.5K', '2K', '3K']
+  return ['1K', '1.5K', '2K']
+})
 const resolutionHint = computed(() => {
+  if (is55Mode.value && !isLayerMode.value) return '1K / 1.5K / 2K / 3K — pricing is matched by resolution (1K and 1.5K share a price; 2K and 3K step up).'
   if (is55Mode.value) return '1K / 1.5K / 2K — pricing is matched by resolution (2K costs more; 1K and 1.5K share a price).'
   if (isProMode.value && !isLayerMode.value) return '1K / 2K — pricing is matched by resolution.'
   if (isProMode.value) return '1K / 1.5K / 2K — pricing is matched by resolution.'
@@ -671,6 +674,8 @@ watch(mode, (m) => {
   layerUploadRef.value?.clearFiles?.()
   if (isProMode.value && m !== '5-pro-layer-decomposition') {
     if (!['1K', '2K'].includes(formData.resolution)) formData.resolution = '1K'
+  } else if (is55Mode.value && m !== '5-5-layer-decomposition') {
+    if (!['1K', '1.5K', '2K', '3K'].includes(formData.resolution)) formData.resolution = '1K'
   } else if (isProMode.value || isFlashMode.value || is55Mode.value) {
     if (!['1K', '1.5K', '2K'].includes(formData.resolution)) formData.resolution = '1K'
   }

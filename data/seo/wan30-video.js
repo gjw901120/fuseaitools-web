@@ -184,6 +184,10 @@ export default {
     {
       pricing: false,
       html: '🖼️ Still-first pipelines: create keyframes in <a href="/home/wan/2-7-image-pro" class="seo-inline-link" >Wan 2.7 Image Pro (4K)</a> then animate them as first/last frames here.'
+    },
+    {
+      pricing: false,
+      html: '⚡ Another unified-entry lane: <a href="/home/happywan/video" class="seo-inline-link" >HappyWan Video</a> packs text, frames and 50-image references into one form, with <a href="/home/happywan/video-prime" class="seo-inline-link" >HappyWan Prime</a> adding 4K HDR and input-video pricing.'
     }
   ],
   watchPathIncludes: 'v3-0-video'

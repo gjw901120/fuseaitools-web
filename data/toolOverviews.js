@@ -591,14 +591,18 @@ Control: Style—movements (Renaissance, Baroque, Impressionist, Modern), techni
     category: 'Image',
     showCategory: false,
     introFullWidth: true,
-    intro: 'Nano Banana on FuseAITools is Google\'s Gemini Flash Image suite across two generations: v1 (Text to Image, Image to Image, Pro Generate) and the v2 family (Nano Banana 2, 2 Lite, and 2.1) with 20k prompts and optional reference images. Nano Banana 2 Lite unifies text-to-image and image-to-image at a single flat price; 2.1 adds 1K/2K/4K resolution billing. Credits shown before each run. Pair with Seedream for ByteDance image workflows. New users receive 10 free credits on sign-up.',
+    intro: 'Nano Banana on FuseAITools is Google\'s Gemini Flash Image suite across three generations: v1 (Text to Image, Image to Image, Pro Generate), the v2 family (Nano Banana 2, 2 Lite, and 2.1) with 20k prompts and optional reference images, and the v3 family—unified generation up to 8K with reference video and mask editing, plus layer decomposition, object segmentation, and upscale. Nano Banana 2 Lite unifies text-to-image and image-to-image at a single flat price; 2.1 adds 1K/2K/4K resolution billing; every v3 model bills a flat per-job price by resolution. Credits shown before each run. Pair with Seedream for ByteDance image workflows. New users receive 10 free credits on sign-up.',
     features: [
       { name: 'Nano Banana v1 · Text to Image', path: '/home/nano-banana/generate', description: 'Generate from text—prompt up to 5000 chars, eleven aspect ratios including auto, PNG or JPEG output.' },
       { name: 'Nano Banana v1 · Image to Image', path: '/home/nano-banana/edit', description: 'Edit 1–10 images with natural-language prompts—style transfer, detail polish, or batch look unification.' },
       { name: 'Nano Banana v1 · Pro Generate', path: '/home/nano-banana/pro-generate', description: '1–10 reference images plus prompt—1K, 2K, or 4K resolution for production-ready assets.' },
       { name: 'Nano Banana 2 (v2)', path: '/home/nano-banana/nano-banana-2', description: 'Prompts up to 20,000 chars, optional 0–14 image inputs, fifteen aspect ratios, 1K/2K/4K, JPG or PNG output.' },
       { name: 'Nano Banana 2 Lite', path: '/home/nano-banana/nano-banana-2-lite', description: 'Unified text-to-image and image-to-image in one mode—20,000-char prompts, optional 0–10 references, fifteen aspect ratios, single flat credit price (no resolution tier).' },
-      { name: 'Nano Banana 2.1', path: '/home/nano-banana/nano-banana-2-1', description: 'High-resolution v2 tier—20,000-char prompts, optional 0–10 references, fifteen aspect ratios, 1K/2K/4K output billed by resolution, JPG or PNG.' }
+      { name: 'Nano Banana 2.1', path: '/home/nano-banana/nano-banana-2-1', description: 'High-resolution v2 tier—20,000-char prompts, optional 0–10 references, fifteen aspect ratios, 1K/2K/4K output billed by resolution, JPG or PNG.' },
+      { name: 'Nano Banana 3', path: '/home/nano-banana/nano-banana-3', description: 'Unified v3 entry—20,000-char prompts, optional 0–14 images, reference video, mask editing, background control, 1K/2K/4K/8K billed per job.' },
+      { name: 'Nano Banana 3 Layer Decomposition', path: '/home/nano-banana/nano-banana-3-layer-decomposition', description: 'Split one image into a base plus 3–6 reusable PNG element layers—numLayers and per-layer prompts optional; flat price by resolution, not per layer.' },
+      { name: 'Nano Banana 3 Segment', path: '/home/nano-banana/nano-banana-3-segment', description: 'Cut 1–6 objects out of one image as transparent PNGs by text descriptions or a red-marked annotation; placement original or centered.' },
+      { name: 'Nano Banana 3 Upscale', path: '/home/nano-banana/nano-banana-3-upscale', description: 'Enlarge one image to 2K, 4K, or 8K with auto/JPEG/PNG/WebP output—flat credit price by target resolution.' }
     ],
     sections: [
       {
@@ -613,7 +617,15 @@ v2 — Nano Banana 2 (nano-banana-2): Required prompt (max 20,000 chars); option
 
 v2 — Nano Banana 2 Lite (nano-banana-2-lite): Unified text-to-image and image-to-image in a single mode. Required prompt (max 20,000 chars) and aspectRatio (fifteen options including auto); optional 0–10 reference images. Single flat credit price with no resolution tier.
 
-v2 — Nano Banana 2.1 (nano-banana-2-1): Required prompt (max 20,000 chars) and resolution (1K/2K/4K, the billing dimension); optional 0–10 image inputs, fifteen aspect ratios including auto, JPG or PNG output.`
+v2 — Nano Banana 2.1 (nano-banana-2-1): Required prompt (max 20,000 chars) and resolution (1K/2K/4K, the billing dimension); optional 0–10 image inputs, fifteen aspect ratios including auto, JPG or PNG output.
+
+v3 — Nano Banana 3 (nano-banana-3): One unified entry for generation and editing—required prompt (max 20,000 chars), optional 0–14 images, an optional reference video, and an optional mask image (mask requires images, forces aspect ratio and background to auto, and excludes the video). Resolution 1K/2K/4K/8K is the flat per-job billing dimension; fifteen aspect ratios; background auto/transparent/opaque; PNG, JPEG, JPG, or WebP output.
+
+v3 — Layer Decomposition (nano-banana-3-layer-decomposition): Exactly one source image; optional separation hint (max 2,000 chars), numLayers auto or 3–6, and 3–6 per-layer prompts (first = base image). Every layer exports as PNG; billed flat by per-layer resolution regardless of layer count.
+
+v3 — Segment (nano-banana-3-segment): One source image plus at least one of—1–6 object descriptions (each ≤200 chars) or a red-marked annotation image. Placement original or centered; optional 500-char instruction; outputs are transparent PNGs at a flat per-job price by resolution.
+
+v3 — Upscale (nano-banana-3-upscale): One image to a target of 2K, 4K, or 8K (no 1K); auto/JPEG/PNG/WebP output; flat price by target resolution.`
       },
       {
         title: 'Workflow',
@@ -627,13 +639,15 @@ v2 Nano Banana 2: write a long prompt (up to 20k chars) → optionally add 0–1
 
 When to pick v1 vs v2: use v1 for fast prompt-only drafts, dedicated I2I edits, or mandatory-reference Pro 4K; use v2 for 20k-character briefs or optional multi-reference in one workflow.
 
+v3 production pipeline: generate or edit in Nano Banana 3 (up to 8K) → decompose the winning artwork into PNG layers for design tools → segment the objects you need as transparent cut-outs → upscale finals to 8K. Each step is one flat per-job credit price keyed to resolution.
+
 ByteDance creative pipeline: create or refine stills in Seedream, then animate in Seedance (v1 Lite I2V, 1.5 Pro, or Seedance 2).
 
 All workflows run in the browser—no local GPU required.`
       },
       {
         title: 'Try Nano Banana on FuseAITools',
-        content: `Nano Banana on FuseAITools delivers fast Gemini Flash Image generation and editing—whether you need social covers, style transfers, or 4K production assets. Open any workflow above and start creating. New users receive 10 free credits on sign-up.`
+        content: `Nano Banana on FuseAITools delivers fast Gemini Flash Image generation and editing—whether you need social covers, style transfers, 4K or 8K production assets, editable layer decomposition, transparent cut-outs, or upscales. Open any workflow above and start creating. New users receive 10 free credits on sign-up.`
       }
     ]
   },
@@ -708,8 +722,8 @@ Vary: Subtle tweaks or bold new directions; style transfer; composition and view
       { name: 'Seedream 5 Flash Text to Image', path: '/home/seedream/5-flash-text-to-image', description: 'Speed lane—prompts 4–5000 chars, 8 aspect ratios, and 1K/1.5K/2K billed at one flat credit price.' },
       { name: 'Seedream 5 Flash Image to Image', path: '/home/seedream/5-flash-image-to-image', description: 'Fast edits across 1–10 references (each ≤30MB) with a 5000-char prompt; resolution required but priced identically.' },
       { name: 'Seedream 5 Flash Layer Decomposition', path: '/home/seedream/5-flash-layer-decomposition', description: 'Quick layer extraction from one image into PNG layers; auto-detect elements or target regions with <bbox> coordinates.' },
-      { name: 'Seedream 5.5 Text to Image', path: '/home/seedream/5-5-text-to-image', description: 'Latest tier—prompts 5–5000 chars, 8 aspect ratios, background (auto/transparent/opaque) and 1K/1.5K/2K billed by resolution (2K higher).' },
-      { name: 'Seedream 5.5 Image to Image', path: '/home/seedream/5-5-image-to-image', description: 'Composite or restyle 1–10 references (each ≤10MB); aspect ratio optional with auto, resolution required and priced by tier.' },
+      { name: 'Seedream 5.5 Text to Image', path: '/home/seedream/5-5-text-to-image', description: 'Latest tier—prompts 5–5000 chars, 8 aspect ratios, background (auto/transparent/opaque) and 1K/1.5K/2K/3K billed by resolution (2K and 3K step up).' },
+      { name: 'Seedream 5.5 Image to Image', path: '/home/seedream/5-5-image-to-image', description: 'Composite or restyle 1–10 references (each ≤10MB); aspect ratio optional with auto, resolution required and priced by tier (up to 3K).' },
       { name: 'Seedream 5.5 Layer Decomposition', path: '/home/seedream/5-5-layer-decomposition', description: 'Split one source (JPEG/PNG/WebP ≤10MB) into PNG layers; optional prompt ≤2000 with <bbox>, plus Max Images (2–100) and text recognition.' }
     ],
     sections: [
@@ -725,7 +739,7 @@ Both workflows run on FuseAITools with credit-based pricing keyed to aspect rati
 
 5 Flash (three workflows): identical control surface to 5 Pro—4–5000 char prompts, 8 aspect ratios, 1–10 references, layer decomposition—but 1K, 1.5K and 2K share one credit price, so resolution can be raised without a cost penalty. The field remains mandatory (no implicit default).
 
-5.5 (three workflows): ByteDance's latest tier. Text to Image requires a prompt (5–5000), aspectRatio (8 options) and resolution (1K / 1.5K / 2K)—resolution is the billing dimension, with 1K and 1.5K priced equal and 2K higher. Image to Image accepts 1–10 references (JPEG/PNG/WebP, each ≤10MB) with an optional aspectRatio that also supports auto. Both add a background control (auto / transparent / opaque; transparent requires PNG). Layer Decomposition takes one JPEG/PNG/WebP source (≤10MB) with an optional prompt (≤2000, <bbox>-capable) plus Max Images (2–100) and a text-recognition toggle, returning a base image and PNG layers.`,
+5.5 (three workflows): ByteDance's latest tier. Text to Image requires a prompt (5–5000), aspectRatio (8 options) and resolution (1K / 1.5K / 2K / 3K)—resolution is the billing dimension, with 1K and 1.5K priced equal and 2K and 3K stepping up. Image to Image accepts 1–10 references (JPEG/PNG/WebP, each ≤10MB) with an optional aspectRatio that also supports auto, and shares the 1K–3K billing tiers. Both add a background control (auto / transparent / opaque; transparent requires PNG). Layer Decomposition takes one JPEG/PNG/WebP source (≤10MB) with an optional prompt (≤2000, <bbox>-capable) plus Max Images (2–100) and a text-recognition toggle, returning a base image and PNG layers at 1K / 1.5K / 2K (no 3K).`,
       },
       {
         title: 'Workflow',
@@ -1093,6 +1107,39 @@ AI Audio Isolation: Clean vocal and instrument separation (drums, bass, guitar, 
       }
     ]
   },
+  'seed-audio': {
+    title: 'SeedAudio',
+    category: 'Audio',
+    showCategory: false,
+    introFullWidth: true,
+    intro: 'SeedAudio on FuseAITools is the ByteDance Seed Audio 1.5 family—four audio workflows in one entry: Text to Audio turns a quoted script into performed sound with up to 6 voice references or a scene image; Video to Audio scores an uploaded clip; Video Dubbing re-voices a Chinese or English video into 30 languages with original timing; Audio Separation splits a track into dialogue, effects and music. Everything bills a per-second rate multiplied by duration. New users receive 10 free credits on sign-up.',
+    features: [
+      { name: 'Text to Audio', path: '/home/seed-audio/text-to-audio', description: 'Prompt required (≤10000 chars, spoken lines in quotes). Optional ≤6 reference voices OR one scene image (mutually exclusive). MP3/WAV. Billed per second × 1–3600s.' },
+      { name: 'Video to Audio', path: '/home/seed-audio/video-to-audio', description: 'Required prompt + MP4/MOV video (4–360s, ≤200MB); optional ≤6 reference voices. Generates voiceover, dialogue and music against the picture. Billed per second of the clip.' },
+      { name: 'Video Dubbing', path: '/home/seed-audio/video-dubbing', description: 'Required video (source speech Chinese or English, auto-detected) + target language from 30 codes. Re-voiced track keeps original timing. Billed per second, no prompt needed.' },
+      { name: 'Audio Separation', path: '/home/seed-audio/audio-separation', description: 'Required MP3/WAV (2–360s, ≤90MB); optional prompt for custom stems—empty splits into dialogue/vocals, effects and music. Billed per second of the input.' }
+    ],
+    sections: [
+      {
+        title: 'Core capabilities',
+        content: `Text to Audio (seed-audio-1-5-text-to-audio): **prompt required, ≤10000 chars**, with the words to be spoken written **in quotes**; **up to 6 reference voice URLs** or **one scene reference image**—never both. **duration (1–3600s)** is a required billing input; output mp3/wav.
+
+Video to Audio (seed-audio-1-5-video-to-audio): required **prompt + videoUrl** (MP4/MOV, 4–360s, ≤200MB), optional **≤6 reference voices** for the cast. Billed per second of the uploaded clip.
+
+Video Dubbing (seed-audio-1-5-video-dubbing): required **videoUrl** + **targetLanguage** (zh, en, ja, ko, de, fr, it, ru, nl, pl, tr, sv, cs, hu, el, ro, hi, th, id, vi, ms, fil, fi, da, no, ar, es-ES, es-MX, pt-PT, pt-BR). Source speech must be Chinese or English and is auto-detected; no prompt field.
+
+Audio Separation (seed-audio-1-5-audio-separation): required **audioUrl** (MP3/WAV, 2–360s, ≤90MB) + optional **prompt** describing the split; without one you get dialogue/vocals, sound effects and music stems.`
+      },
+      {
+        title: 'Workflow',
+        content: `Pick a tab on the Seed Audio entry. For narration, write the script with lines in quotes, attach voice references (or a scene image), set the expected seconds, and generate. For an existing cut, upload the video and either score it (video-to-audio, prompt-guided) or dub it into one of 30 languages. For post-production, drop a track into audio-separation to pull stems. Every button shows per-second × duration before you submit; failed generations do not consume credits.`
+      },
+      {
+        title: 'Try SeedAudio on FuseAITools',
+        content: `Open Text to Audio, Video to Audio, Video Dubbing or Audio Separation from the tabs—uploads read their own duration into the billing field automatically. MP3 or WAV output, credits billed per second. See pricing for member discounts and top-ups.`
+      }
+    ]
+  },
   veo3: {
     title: 'Veo 3',
     category: 'Video',
@@ -1423,7 +1470,7 @@ Both tiers are **image-to-video only**—for text-to-video use Seedance or Wan.`
     category: 'Video',
     showCategory: false,
     introFullWidth: true,
-    intro: 'Kling is the latest AI video generation model from Kuaishou Kling, designed for text-to-video and image-to-video creation. Compared to earlier versions, it features better prompt adherence, more fluid motion, consistent artistic styles, and realistic physics simulation. A fast Kling V3 Turbo tier delivers 3–15s text/image-to-video at 720p/1080p with simple per-second pricing, while Kling 3.0 Omni adds text/image/reference-to-video with up to 4K, native audio, smart/custom multi-shot, and reusable subject elements. Kling 3.0 Omni Video Transformation restyles one uploaded source clip, billed by its actual length. Kling 4.0 Flash adds keyframe and reference-to-video with prompts up to 8000 characters and 3–20s clips at 720p/1080p on a simple per-second rate.',
+    intro: 'Kling is the latest AI video generation model from Kuaishou Kling, designed for text-to-video and image-to-video creation. Compared to earlier versions, it features better prompt adherence, more fluid motion, consistent artistic styles, and realistic physics simulation. A fast Kling V3 Turbo tier delivers 3–15s text/image-to-video at 720p/1080p with simple per-second pricing, while Kling 3.0 Omni adds text/image/reference-to-video with up to 4K, native audio, smart/custom multi-shot, and reusable subject elements. Kling 3.0 Omni Video Transformation restyles one uploaded source clip, billed by its actual length. Kling 4.0 Flash adds keyframe and reference-to-video with prompts up to 8000 characters and 3–20s clips at 720p/1080p on a simple per-second rate, and the full Kling 4.0 tier extends both workflows to 3–30s, 4K with HDR, up to 8 ordered middle keyframes and voice references. Kling 4.0 Image brings the 4.0 generation to stills—one entry for text-to-image, image-to-image and subject referencing with prompts up to 20000 characters, 2K/4K/8K output and a series mode that renders up to 10 coherent images billed per image.',
     features: [
       { name: 'v2.5 Turbo I2V Pro', path: '/home/kling/v2-5-turbo-image-to-video-pro', description: 'Image-to-video with tail frame option, duration 5/10s, negative prompt, CFG scale. Max prompt 2500 characters.' },
       { name: 'v2.5 Turbo T2V Pro', path: '/home/kling/v2-5-turbo-text-to-video-pro', description: 'Text-to-video with aspect ratio 16:9, 9:16, 1:1; duration 5/10s; negative prompt and CFG scale.' },
@@ -1441,7 +1488,10 @@ Both tiers are **image-to-video only**—for text-to-video use Seedance or Wan.`
       { name: '3.0 Omni Reference to Video', path: '/home/kling/3-0-omni-reference-to-video', description: 'Up to 7 reference images + 3 character videos + prompt; with-video pricing when a video is used; up to 4K.' },
       { name: '3.0 Omni Video Transformation', path: '/home/kling/3-0-omni-transformation', description: 'Transform one uploaded source clip (3–15.5s) with a prompt; optional up to 4 reference images; billed by the actual video length (rounded up); 720p/1080p/4K.' },
       { name: '4.0 Flash Keyframe to Video', path: '/home/kling/4-0-flash-keyframe-to-video', description: 'Fast keyframe-to-video—prompt up to 8000 chars; optional @first_frame image; 3–20s; 720p/1080p; aspect 16:9/9:16/1:1/21:9 when no first frame. Per-second pricing by resolution.' },
-      { name: '4.0 Flash Reference to Video', path: '/home/kling/4-0-flash-reference-to-video', description: 'Fast reference-to-video—prompt up to 8000 chars; up to 10 images, 5 videos and 7 named subjects (@name); 3–20s; 720p/1080p; no_video/with_video per-second pricing.' }
+      { name: '4.0 Flash Reference to Video', path: '/home/kling/4-0-flash-reference-to-video', description: 'Fast reference-to-video—prompt up to 8000 chars; up to 10 images, 5 videos and 7 named subjects (@name); 3–20s; 720p/1080p; no_video/with_video per-second pricing.' },
+      { name: '4.0 Keyframe to Video', path: '/home/kling/4-0-keyframe-to-video', description: 'Flagship keyframe lane—prompt up to 8000 chars; first frame, up to 8 ordered @keyframe_N middle frames and a last frame; 3–30s; 720p/1080p/4K with SDR/HDR. Per-second pricing by resolution.' },
+      { name: '4.0 Reference to Video', path: '/home/kling/4-0-reference-to-video', description: 'Flagship reference lane—up to 10 images, 5 videos, 7 subject elements (each with an optional bound voice) and 3 standalone voices, 15 assets total; 3–30s up to 4K HDR; no_video/with_video per-second pricing.' },
+      { name: '4.0 Image', path: '/home/kling/4-0-image', description: 'Unified text-to-image / image-to-image / subject-referencing entry—prompt up to 20000 chars with @image_N and @subject anchors, ≤10 references or subjects, 2k/4k/8k, default or series mode (2–10 coherent images); billed as per-image rate × count.' }
     ],
     sections: [
       {
@@ -1494,7 +1544,15 @@ Kling 4.0 Flash
 
 Keyframe to Video (kling-4.0-flash-keyframe-to-video): prompt up to 8000 characters; optional single first-frame image referenced as @first_frame; duration 3–20s (default 5); resolution 720p/1080p; aspect 16:9/9:16/1:1/21:9 applies only when no first frame is set (otherwise the output follows the image). Billed per second keyed on resolution—no scene dimension.
 
-Reference to Video (kling-4.0-flash-reference-to-video): prompt up to 8000 characters using @image_N / @video_N / @name references; up to 10 reference images, up to 5 reference videos (with an optional keep-original-sound toggle) and up to 7 subject elements (≤3 video); duration 3–20s; resolution 720p/1080p; aspect auto/16:9/9:16/1:1/21:9. Billed per second keyed on resolution plus a scene dimension—with_video when a reference video is uploaded, otherwise no_video.`
+Reference to Video (kling-4.0-flash-reference-to-video): prompt up to 8000 characters using @image_N / @video_N / @name references; up to 10 reference images, up to 5 reference videos (with an optional keep-original-sound toggle) and up to 7 subject elements (≤3 video); duration 3–20s; resolution 720p/1080p; aspect auto/16:9/9:16/1:1/21:9. Billed per second keyed on resolution plus a scene dimension—with_video when a reference video is uploaded, otherwise no_video.
+
+Kling 4.0
+
+Keyframe to Video (kling-4.0-keyframe-to-video): prompt up to 8000 characters referencing @first_frame, @keyframe_1..N and @last_frame; optional first frame, up to 8 middle keyframes in chronological order and a last frame; duration 3–30s (default 5); resolution 720p/1080p/4k with dynamic range sdr/hdr (HDR only at 1080p/4k); aspect auto/16:9/9:16/1:1/21:9/4:3/3:4 applies only when no first frame is set. Billed per second keyed on resolution—no scene dimension.
+
+Reference to Video (kling-4.0-reference-to-video): prompt up to 8000 characters using @image_N / @video_N / @name references; up to 10 images, 5 videos (keep-original-sound toggle; with_video billing scene), 7 subject elements (≤3 video, each can bind a voice) and 3 standalone voice references—15 assets in total; duration 3–30s; resolution 720p/1080p/4k with sdr/hdr; aspect defaults to auto with references, 16:9 without.
+
+Image (kling-4-0-image): one unified entry for text-to-image, image-to-image and subject referencing—required prompt up to 20000 characters using @image_N references in upload order and @name for subjects created in-task; up to 10 reference images and up to 10 subject elements (10 media total); resolution 2k/4k/8k; mode default (1–9 images) or series (2–10 coherent images); aspect auto plus 16:9/9:16/1:1/4:3/3:2/2:3/3:4/21:9. Billing is the per-image rate keyed on the resolution tier, multiplied by the image count.`
       },
       {
         title: 'Use cases',
@@ -1534,7 +1592,7 @@ Generate: Submit and wait for the result; preview in the result panel and downlo
         title: 'Optimization tips',
         content: `Prompt crafting: Be specific about motion, style, and composition. For avatars, clear speech and consistent tone in the audio improve lip-sync and expression.
 
-Mode choice: Use v2.5 Turbo for fast, high-quality text/image-to-video; 2.6 for sound and motion control; AI Avatar for talking-head; 3.0 for multi-shot and longer clips.
+Mode choice: Use v2.5 Turbo for fast, high-quality text/image-to-video; 2.6 for sound and motion control; AI Avatar for talking-head; 3.0 for multi-shot and longer clips. For stills, 4.0 Image covers text-to-image, image-to-image and series batches in one tab.
 
 Resolution and duration: Match duration to platform (e.g. 5–10s for shorts). Use 1080p when the mode supports it for final deliverables.`
       },
@@ -1549,7 +1607,7 @@ Resolution and duration: Match duration to platform (e.g. 5–10s for shorts). U
     category: 'Video',
     showCategory: false,
     introFullWidth: true,
-    intro: 'Seedance on FuseAITools covers ByteDance video models from v1 Lite/Pro through 1.5 Pro, Seedance 2, Seedance 2 Mini, and Seedance 2.5—ten workflows for text, image, and multimodal generation. Pair with Seedream for 2K/3K stills and image edits. v1 offers 5/10s clips up to 1080p; 1.5 Pro adds 4–12s with optional audio; Seedance 2 supports first/last frame and reference media at 4–15s up to 4K; Seedance 2 Mini provides the same at 480p/720p for cost-effective generation; Seedance 2.5 extends duration to 4–30s at up to 1080p. Credits are shown before each run. New users receive 10 free credits on sign-up.',
+    intro: 'Seedance on FuseAITools covers ByteDance video models from v1 Lite/Pro through 1.5 Pro, Seedance 2, Seedance 2 Mini, Seedance 2.5, and Seedance 2.6—eleven workflows for text, image, and multimodal generation. Pair with Seedream for 2K/3K stills and image edits. v1 offers 5/10s clips up to 1080p; 1.5 Pro adds 4–12s with optional audio; Seedance 2 supports first/last frame and reference media at 4–15s up to 4K; Seedance 2 Mini provides the same at 480p/720p for cost-effective generation; Seedance 2.5 extends duration to 4–30s up to 4K; Seedance 2.6 is the flagship—4K at 4–30s with up to 30 reference images, 10 videos and 10 audios, optional prompt, omni reference/edit/extend tasks, and MP4/MOV export. Credits are shown before each run. New users receive 10 free credits on sign-up.',
     features: [
       { name: 'Seedance v1 Lite Text to Video', path: '/home/seedance/v1-lite-text-to-video', description: 'Prompt-only clips—16:9 through 9:21, 480p/720p/1080p, 5s or 10s. Camera fixed, seed, and safety checker.' },
       { name: 'Seedance v1 Lite Image to Video', path: '/home/seedance/v1-lite-image-to-video', description: 'Animate one image with optional end frame—5/10s at up to 1080p with camera and seed controls.' },
@@ -1560,7 +1618,8 @@ Resolution and duration: Match duration to platform (e.g. 5–10s for shorts). U
       { name: 'Seedance 2 Fast', path: '/home/seedance/v2-fast', description: 'Multimodal generation—first/last frame, up to 3 reference videos, 4–15s at 480p/720p, prompts up to 20k chars.' },
       { name: 'Seedance 2', path: '/home/seedance/v2', description: 'Full multimodal control—up to 5 reference videos plus image/audio refs, 4–15s at 480p/720p/1080p/4K.' },
       { name: 'Seedance 2 Mini', path: '/home/seedance/v2-mini', description: 'Lightweight multimodal—first/last frame, up to 3 reference videos, 4–15s at 480p/720p only. Cost-effective for fast iteration.' },
-      { name: 'Seedance 2.5', path: '/home/seedance/v2-5', description: 'Extended-duration multimodal—first/last frame, up to 3 reference videos, 4–30s at 480p/720p/1080p. Ideal for longer storytelling.' }
+      { name: 'Seedance 2.5', path: '/home/seedance/v2-5', description: 'Extended-duration multimodal—first/last frame, up to 3 reference videos, 4–30s at 480p/720p/1080p/4K. Ideal for longer storytelling.' },
+      { name: 'Seedance 2.6', path: '/home/seedance/v2-6', description: 'Flagship omni multimodal—≤30 images, ≤10 videos, ≤10 audios, optional prompt, reference/edit/extend tasks, 4–30s at 720p/1080p/4K, MP4/MOV out.' }
     ],
     sections: [
       {
@@ -1583,7 +1642,9 @@ Seedance 2 (seedance-2): Same as 2 Fast with up to 5 reference videos. Resolutio
 
 Seedance 2 Mini (seedance-2-mini): Same multimodal inputs as Seedance 2—prompt 3–20,000 chars, first/last frame, ≤9 images, ≤3 reference videos, ≤3 reference audios. Duration 4–15s. Resolution 480p/720p only (no 1080p/4K). Web search flag required. Per-second credits.
 
-Seedance 2.5 (seedance-2-5): Same multimodal inputs as Seedance 2 Mini—prompt 3–20,000 chars, first/last frame, ≤9 images, ≤3 reference videos, ≤3 reference audios. Duration 4–30s. Resolution 480p/720p/1080p (no 4K). Web search flag required. Per-second credits.`
+Seedance 2.5 (seedance-2-5): Same multimodal inputs as Seedance 2 Mini—prompt 3–20,000 chars, first/last frame, ≤9 images, ≤3 reference videos, ≤3 reference audios. Duration 4–30s. Resolution 480p/720p/1080p/4K. Web search flag required. Per-second credits.
+
+Seedance 2.6 (seedance-2-6): Flagship omni tier—prompt optional (≤20,480 chars) when media is attached; first/last frame XOR reference media with ≤30 images, ≤10 videos, ≤10 audios (each 2–30s, ≤30s combined). Omni reference task auto/reference/edit/extend; optional last-frame JPEG return; MP4 or MOV output. Duration 4–30s. Resolution 720p/1080p/4K (no 480p). Per-second credits.`
       },
       {
         title: 'Workflow',
@@ -1595,13 +1656,15 @@ Seedance 2 / 2 Fast: upload first/last frames and optional reference media → s
 
 Seedance 2 Mini: same workflow as Seedance 2 but at 480p/720p only—ideal for quick drafts and cost-effective batch generation.
 
-Seedance 2.5: same multimodal workflow at 480p/720p/1080p with 4–30s duration—ideal for longer storytelling and ads when 4K is not needed.
+Seedance 2.5: same multimodal workflow at 480p/720p/1080p/4K with 4–30s duration—ideal for longer storytelling and ads.
+
+Seedance 2.6: attach first/last frames or a reference board of up to 30 images / 10 videos / 10 audios (the two paths are mutually exclusive), pick the omni task type (auto/reference/edit/extend), set 4–30s at 720p/1080p/4K, and choose MP4 or MOV—optionally receive the last frame to chain the next shot.
 
 All workflows run in the browser on FuseAITools with credit-based pricing—no local GPU required.`
       },
       {
         title: 'Try Seedance on FuseAITools',
-        content: `Seedance on FuseAITools spans ten workflows—from v1 Lite/Pro text and image modes through 1.5 Pro with optional audio, Seedance 2 multimodal generation at up to 4K, Seedance 2 Mini for lightweight 480p/720p output, to Seedance 2.5 for extended 4–30s duration at up to 1080p. Open any workflow above, review credits on the Generate button, and start creating. New users receive 10 free credits on sign-up.`
+        content: `Seedance on FuseAITools spans eleven workflows—from v1 Lite/Pro text and image modes through 1.5 Pro with optional audio, Seedance 2 multimodal generation at up to 4K, Seedance 2 Mini for lightweight 480p/720p output, Seedance 2.5 for extended 4–30s duration at up to 4K, to Seedance 2.6 for flagship omni control with 30/10/10 references, edit/extend tasks and MP4/MOV export. Open any workflow above, review credits on the Generate button, and start creating. New users receive 10 free credits on sign-up.`
       }
     ]
   },
@@ -1753,6 +1816,33 @@ PixVerse V6 Max (pixverse-v6-max-*): a higher tier with **Text to Video** (promp
       {
         title: 'Try PixVerse on FuseAITools',
         content: `Open any of the seven PixVerse tabs, describe your shot, and credits update live with duration, quality and audio before you submit. No local GPU required. See pricing for member discounts and credit top-ups.`
+      }
+    ]
+  },
+  'happywan': {
+    title: 'HappyWan',
+    category: 'Video',
+    showCategory: false,
+    introFullWidth: true,
+    intro: 'HappyWan on FuseAITools is a unified-entry video family. One form covers text-to-video, first/last-frame generation, and full reference workflows with up to 50 images, 10 videos and 10 audio clips—switched between auto, reference, edit and extend task types without changing entry. HappyWan Prime raises the ceiling with 4K output, HDR dynamic range, UHD/DCI ratios and a dedicated input-video price scene. Both lanes render 2–45 seconds with synchronized audio and bill per second of duration multiplied by the output resolution. New users receive 10 free credits on sign-up.',
+    features: [
+      { name: 'HappyWan Video', path: '/home/happywan/video', description: 'Unified entry: text, first/last frame, or up to 50 reference images + 10 videos + 10 audio with auto/reference/edit/extend task types. Duration 2–45s (slider), resolution 480p/720p/1080p, synced audio by default. Per-second × resolution billing.' },
+      { name: 'HappyWan Prime Video', path: '/home/happywan/video-prime', description: 'The premium lane: identical input contract plus 4K resolution, SDR/HDR dynamic range (HDR at 4K, priced as the 4k_hdr tier) and UHD/DCI ratios. Attaching reference videos quotes the input_video scene, otherwise output_video.' }
+    ],
+    sections: [
+      {
+        title: 'Core capabilities',
+        content: `HappyWan Video (happywan-video): one request shape for five jobs—**prompt-only generation (≤20000 chars)**, a **first/last-frame lane** where the last frame can be sent alone or paired with the first, and a **reference lane** accepting up to **50 images, 10 videos and 10 audio clips** cited in the prompt as Image1 / Video1 / Audio1. A **referenceTaskType** selector (auto / reference / edit / extend) redirects the same materials between composition, editing and continuation—edit and extend require at least one reference video and only support adaptive framing. Frame and reference inputs are mutually exclusive. Output runs **2–45s** at **480p/720p/1080p**, with aspect ratios adaptive/21:9/16:9/4:3/1:1/3:4/9:16, an **audio toggle that never moves the price**, mp4/mov output, optional last-frame return and an NSFW checker.
+
+HappyWan Prime Video (happywan-video-prime): the same contract upgraded on the output side—**4K resolution** plus **dynamicRange sdr/hdr** (HDR unlocked at 4K and billed as its own 4k_hdr tier) and **UHD/DCI** cinematic ratios. Pricing gains a scene dimension: a non-empty reference-video set quotes the **input_video** rate, otherwise the **output_video** rate applies. Reference-video duration is billed by the backend on both lanes.`
+      },
+      {
+        title: 'Workflow',
+        content: `Open HappyWan Video or HappyWan Prime, pick the input mode—text for prompt-only shots, first/last frame to bracket a move, reference for material-driven generation, editing or extension. Drop your images, videos or audio in reference mode, choose the task type, then slide the duration anywhere from 2 to 45 seconds and pick a resolution (Prime goes to 4K HDR). The per-second estimate on the Generate button already follows the prime input-video scene and the 4k_hdr tier.`
+      },
+      {
+        title: 'Try HappyWan on FuseAITools',
+        content: `Switch between the Video and Prime tabs on one page and credits update live with duration, resolution, dynamic range and reference footage before you submit. No local GPU required. See pricing for member discounts and credit top-ups.`
       }
     ]
   }

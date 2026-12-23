@@ -1,5 +1,9 @@
 /**
  * Footer 工具导航列（顺序固定）
+ * 排序约定：每列「New 标识项置首」，其余按最新大版本在前、同家族条目相邻（如 Nano Banana / Kling / Wan）。
+ * New 口径：仅保留近 4–6 周内新增的模型/新版本（Seedream 5.5 加 3K、Nano Banana 3、Kling 4.0 Image、
+ * HappyWan、Seed Audio 1.5）；更早批次（GPT Image 2.5 / Qwen 3 / Flux 3 / Wan 3.0 / Kling v4 /
+ * Seedance 2.6 / HappyHorse 1.1 / PixVerse / Vidu / Gemini Omni）已摘除 New，保持标识稀缺可信。
  */
 export const footerNavColumns = [
   {
@@ -17,39 +21,43 @@ export const footerNavColumns = [
     title: 'AI IMAGE',
     links: [
       { label: 'Seedream 5.5', to: '/home/seedream/5-5-text-to-image', badge: 'New' },
-      { label: 'Nano Banana 2.1', to: '/home/nano-banana/nano-banana-2-1', badge: 'New' },
+      { label: 'Nano Banana 3', to: '/home/nano-banana/nano-banana-3', badge: 'New' },
+      { label: 'Kling 4.0 Image', to: '/home/kling/4-0-image', badge: 'New' },
+      { label: 'GPT Image 2.5', to: '/home/gpt-image/v2-5-flare-text-to-image' },
+      { label: 'Flux 3', to: '/home/flux-kontext/flux-3-klein-text-to-image' },
+      { label: 'Qwen 3', to: '/home/qwen/v3-text-to-image' },
       { label: 'Wan 2.7', to: '/home/wan/2-7-image' },
-      { label: 'GPT Image 2.5', to: '/home/gpt-image/v2-5-flare-text-to-image', badge: 'New' },
-      { label: 'Qwen 3', to: '/home/qwen/v3-text-to-image', badge: 'New' },
-      { label: 'Flux 3', to: '/home/flux-kontext/flux-3-klein-text-to-image', badge: 'New' },
+      { label: 'Grok Image 2', to: '/home/grok/image-2-0-text-to-image' },
+      { label: 'Nano Banana 2.1', to: '/home/nano-banana/nano-banana-2-1' },
       { label: 'Ideogram 3', to: '/home/ideogram/v3-text-to-image' },
       { label: 'Imagen4', to: '/home/imagen4/imagen4-generate' },
-      { label: 'Grok Image 2', to: '/home/grok/image-2-0-text-to-image' },
     ],
   },
   {
     title: 'AI VIDEO',
     links: [
-      { label: 'HappyHorse 1.1', to: '/home/happy-horse/v1-1-text-to-video', badge: 'New' },
-      { label: 'Seedance 2.5', to: '/home/seedance/v2-5', badge: 'New' },
+      { label: 'HappyWan', to: '/home/happywan/video', badge: 'New' },
+      { label: 'PixVerse', to: '/home/pixverse/v6-text-to-video' },
+      { label: 'Gemini Omni', to: '/home/gemini-omni/1-2' },
+      { label: 'Vidu', to: '/home/vidu/q4-image-to-video' },
+      { label: 'Wan 3.0', to: '/home/wan/v3-0-video' },
+      { label: 'Kling 4.0', to: '/home/kling/4-0-keyframe-to-video' },
+      { label: 'Seedance 2.6', to: '/home/seedance/v2-6' },
+      { label: 'HappyHorse 1.1', to: '/home/happy-horse/v1-1-text-to-video' },
       { label: 'Sora 2', to: '/home/sora/text-to-video' },
       { label: 'Veo 3.1', to: '/home/veo3/text-to-video' },
-      { label: 'Wan 3.0', to: '/home/wan/v3-0-video', badge: 'New' },
-      { label: 'Kling v4', to: '/home/kling/4-0-flash-keyframe-to-video', badge: 'New' },
-      { label: 'PixVerse', to: '/home/pixverse/v6-text-to-video', badge: 'New' },
-      { label: 'Vidu', to: '/home/vidu/q4-image-to-video', badge: 'New' },
-      { label: 'Gemini Omni', to: '/home/gemini-omni/1-2', badge: 'New' },
+      { label: 'Grok Video 1.5', to: '/home/grok/video-1-5-preview' },
       { label: 'Hailuo', to: '/home/hailuo/image-to-video-pro' },
       { label: 'Runway', to: '/home/runway/generate' },
-      { label: 'Grok Video 1.5', to: '/home/grok/video-1-5-preview' },
       { label: 'Luma', to: '/home/luma/generate' },
     ],
   },
   {
     title: 'AI AUDIO',
     links: [
-      { label: 'Suno', to: '/home/suno/generate' },
+      { label: 'Seed Audio 1.5', to: '/home/seed-audio/text-to-audio', badge: 'New' },
       { label: 'ElevenLabs', to: '/home/elevenlabs/multilingual-v2' },
+      { label: 'Suno', to: '/home/suno/generate' },
     ],
   },
 ]

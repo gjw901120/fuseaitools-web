@@ -155,7 +155,11 @@ export default {
     },
     {
       pricing: false,
-      html: '⏱️ Need longer duration or 1080p? <a href="/home/seedance/v2-5" class="seo-inline-link" >Try Seedance 2.5 →</a> for 4–30s at 480p/720p/1080p.'
+      html: '⏱️ Need longer duration or 1080p? <a href="/home/seedance/v2-5" class="seo-inline-link" >Try Seedance 2.5 →</a> for 4–30s at 480p/720p/1080p/4K.'
+    },
+    {
+      pricing: false,
+      html: '👑 Need 4K, a bigger reference board (≤30 images) or edit/extend tasks? <a href="/home/seedance/v2-6" class="seo-inline-link">Upgrade to Seedance 2.6 →</a>'
     }
   ]
 }

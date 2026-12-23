@@ -8,7 +8,7 @@
         </div>
         <div class="tool-info">
           <h3>Nano Banana</h3>
-          <p class="tool-description">Nano Banana on FuseAITools is Google's Gemini Flash Image suite—v1 (Text to Image, Image to Image, Pro Generate) and v2 (Nano Banana 2 with 20k prompts and optional 0–14 images). Pair with Seedream for ByteDance image workflows.</p>
+          <p class="tool-description">Nano Banana on FuseAITools is Google's Gemini Flash Image suite—v1 (Text to Image, Image to Image, Pro Generate), v2 (Nano Banana 2 with 20k prompts and optional 0–14 images), and <strong>v3</strong> (unified generation up to 8K plus layer decomposition, object segmentation, and upscale). Pair with Seedream for ByteDance image workflows.</p>
         </div>
       </div>
     </div>
@@ -640,6 +640,375 @@
           </button>
           </fieldset>
         </form>
+
+        <!-- Nano Banana 3 Form（统一入口：文生图/图生图/视频参考/蒙版编辑，QUALITY 绝对价 1K/2K/4K/8K） -->
+        <form v-if="activeTab === 'nano-banana-3'" class="config-form" @submit.prevent="generateImageNano3">
+          <fieldset class="config-fieldset" :disabled="isGenerating || isDetailView">
+          <div class="form-group">
+            <label>Prompt *</label>
+            <textarea
+              v-model="nano3FormData.prompt"
+              placeholder="Describe the image to generate, or the edit to apply to your references. Reference images are addressed in order (Image1, Image2...)."
+              rows="6"
+              maxlength="20000"
+              class="form-input"
+              required
+            ></textarea>
+            <div class="char-count">{{ nano3FormData.prompt.length }}/20000</div>
+          </div>
+          <div class="form-group">
+            <label>Input Images (optional, 0-14)</label>
+            <UploadImage :readonly="isDetailView"
+              ref="nano3ImageUploadRef"
+              input-id="nano-banana-3-image-upload"
+              label=""
+              upload-icon="fas fa-cloud-upload-alt"
+              upload-text="Click to upload images"
+              upload-hint="JPEG, PNG, WEBP, max 30MB each"
+              additional-hint="Leave empty for pure text-to-image; up to 14 references for editing"
+              theme-color="#667eea"
+              :max-files="14"
+              :max-file-size="30 * 1024 * 1024"
+              accept="image/jpeg,image/png,image/webp"
+              :multiple="true"
+              @update:files="handleNano3ImageUpdate"
+            />
+            <div v-if="isUploadingNano3" class="uploading-hint">
+              <i class="fas fa-spinner fa-spin"></i> Uploading images...
+            </div>
+            <div v-if="isDetailView && nano3FormData.image_input.length" class="detail-ref-urls">
+              <span class="form-label">Input images (this task)</span>
+              <div class="detail-ref-urls-links">
+                <a
+                  v-for="(u, idx) in nano3FormData.image_input"
+                  :key="'nb3-' + idx"
+                  :href="u"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="detail-ref-link"
+                >Image {{ idx + 1 }}</a>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Reference Video (optional)</label>
+            <div class="tab-group">
+              <div class="tab-option" :class="{ active: !!nano3FormData.video_url }" @click="triggerNano3VideoPick">
+                <i class="fas fa-film"></i><span>{{ nano3FormData.video_url ? 'Video set — replace' : 'Upload video' }}</span>
+              </div>
+              <div v-if="nano3FormData.video_url && !isDetailView" class="tab-option" @click="nano3FormData.video_url = ''">
+                <i class="fas fa-times"></i><span>Clear</span>
+              </div>
+            </div>
+            <input ref="nano3VideoInputRef" type="file" accept="video/*" class="hidden-file-input" @change="handleNano3VideoChange" />
+            <div v-if="isUploadingNano3Video" class="uploading-hint">
+              <i class="fas fa-spinner fa-spin"></i> Uploading video...
+            </div>
+            <div class="form-hint">Optional video reference; mutually exclusive with the mask below.</div>
+            <div v-if="isDetailView && nano3FormData.video_url" class="detail-ref-urls">
+              <a :href="nano3FormData.video_url" target="_blank" rel="noopener noreferrer" class="detail-ref-link">Reference video</a>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Mask Image (optional)</label>
+            <UploadImage :readonly="isDetailView"
+              ref="nano3MaskUploadRef"
+              input-id="nano-banana-3-mask-upload"
+              label=""
+              upload-icon="fas fa-mask"
+              upload-text="Click to upload mask image"
+              upload-hint="Masked region editing"
+              additional-hint="Requires input images; forces aspect ratio auto and background auto"
+              theme-color="#667eea"
+              :max-files="1"
+              :max-file-size="30 * 1024 * 1024"
+              accept="image/jpeg,image/png,image/webp"
+              :multiple="false"
+              @update:files="handleNano3MaskUpdate"
+            />
+          </div>
+          <div class="form-group">
+            <label>Aspect Ratio</label>
+            <div class="tab-group">
+              <div
+                v-for="ratio in nano2AspectRatios"
+                :key="ratio"
+                class="tab-option"
+                :class="{ active: nano3FormData.aspect_ratio === ratio, disabled: nano3FormData.mask_url && ratio !== 'auto' }"
+                @click="setNano3Aspect(ratio)"
+              >
+                <span>{{ ratio }}</span>
+              </div>
+            </div>
+            <div v-if="nano3FormData.mask_url" class="form-hint">Mask is set — aspect ratio is locked to auto.</div>
+          </div>
+          <div class="form-group">
+            <label>Resolution * (billing)</label>
+            <div class="tab-group">
+              <div v-for="r in nano3Resolutions" :key="r" class="tab-option" :class="{ active: nano3FormData.resolution === r }" @click="nano3FormData.resolution = r">
+                <span>{{ r }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Background</label>
+            <div class="tab-group">
+              <div v-for="b in nano3Backgrounds" :key="b" class="tab-option" :class="{ active: nano3FormData.background === b, disabled: nano3FormData.mask_url && b !== 'auto' }" @click="setNano3Background(b)">
+                <span>{{ b }}</span>
+              </div>
+            </div>
+            <div v-if="nano3FormData.mask_url" class="form-hint">Mask is set — background must stay auto.</div>
+          </div>
+          <div class="form-group">
+            <label>Output Format</label>
+            <div class="tab-group">
+              <div v-for="f in nano3OutputFormats" :key="f" class="tab-option" :class="{ active: nano3FormData.output_format === f }" @click="nano3FormData.output_format = f">
+                <i class="fas fa-file-image"></i><span>{{ f.toUpperCase() }}</span>
+              </div>
+            </div>
+          </div>
+          <button type="submit" :disabled="isGenerating || !canGenerateNano3" class="generate-btn">
+            <i v-if="isGenerating" class="fas fa-spinner fa-spin"></i>
+            <i v-else class="fas fa-wand-magic-sparkles"></i>
+            {{ isGenerating ? 'Generating...' : 'Generate Image' }}
+            <span v-if="nanoBanana3PriceText" class="price-tag">{{ nanoBanana3PriceText }}</span>
+          </button>
+          </fieldset>
+        </form>
+
+        <!-- Nano Banana 3 Layer Decomposition（单图拆图层，整单绝对价） -->
+        <form v-if="activeTab === 'nano-banana-3-layer-decomposition'" class="config-form" @submit.prevent="generateImageNano3Layer">
+          <fieldset class="config-fieldset" :disabled="isGenerating || isDetailView">
+          <div class="form-group">
+            <label>Source Image *</label>
+            <UploadImage :readonly="isDetailView"
+              ref="nano3LayerImageUploadRef"
+              input-id="nano-banana-3-layer-image-upload"
+              label=""
+              upload-icon="fas fa-cloud-upload-alt"
+              upload-text="Click to upload image"
+              upload-hint="JPEG, PNG, WEBP, max 30MB"
+              additional-hint="Exactly one image to decompose into base + element layers"
+              theme-color="#667eea"
+              :max-files="1"
+              :max-file-size="30 * 1024 * 1024"
+              accept="image/jpeg,image/png,image/webp"
+              :multiple="false"
+              @update:files="handleNano3LayerImageUpdate"
+            />
+            <div v-if="isUploadingNano3Layer" class="uploading-hint">
+              <i class="fas fa-spinner fa-spin"></i> Uploading image...
+            </div>
+            <div v-if="isDetailView && nano3LayerFormData.image_url" class="detail-ref-urls">
+              <a :href="nano3LayerFormData.image_url" target="_blank" rel="noopener noreferrer" class="detail-ref-link">Source image</a>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Element Separation Hint (optional)</label>
+            <textarea
+              v-model="nano3LayerFormData.prompt"
+              placeholder="Describe which elements to extract; leave empty for automatic layer detection"
+              rows="4"
+              maxlength="2000"
+              class="form-input"
+            ></textarea>
+            <div class="char-count">{{ nano3LayerFormData.prompt.length }}/2000</div>
+          </div>
+          <div class="form-group">
+            <label>Num Layers</label>
+            <div class="tab-group">
+              <div v-for="n in nano3LayerNumOptions" :key="n" class="tab-option" :class="{ active: nano3LayerFormData.num_layers === n }" @click="nano3LayerFormData.num_layers = n">
+                <span>{{ n }}</span>
+              </div>
+            </div>
+            <div class="form-hint">Total output layers including the base image (auto detects automatically).</div>
+          </div>
+          <div class="form-group">
+            <label>Per-Layer Prompts (optional, 3-6 lines)</label>
+            <textarea
+              v-model="nano3LayerFormData.layer_prompts_text"
+              placeholder="One layer description per line; first line describes the base image. 3 to 6 lines, or leave empty."
+              rows="5"
+              class="form-input"
+            ></textarea>
+            <div class="char-count">{{ nano3LayerPromptLines.length }} layer{{ nano3LayerPromptLines.length === 1 ? '' : 's' }}</div>
+          </div>
+          <div class="form-group">
+            <label>Resolution * (billing)</label>
+            <div class="tab-group">
+              <div v-for="r in nano3Resolutions" :key="r" class="tab-option" :class="{ active: nano3LayerFormData.resolution === r }" @click="nano3LayerFormData.resolution = r">
+                <span>{{ r }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Aspect Ratio</label>
+            <div class="tab-group">
+              <div
+                v-for="ratio in nano2AspectRatios"
+                :key="ratio"
+                class="tab-option"
+                :class="{ active: nano3LayerFormData.aspect_ratio === ratio }"
+                @click="nano3LayerFormData.aspect_ratio = ratio"
+              >
+                <span>{{ ratio }}</span>
+              </div>
+            </div>
+          </div>
+          <button type="submit" :disabled="isGenerating || !canGenerateNano3Layer" class="generate-btn">
+            <i v-if="isGenerating" class="fas fa-spinner fa-spin"></i>
+            <i v-else class="fas fa-layer-group"></i>
+            {{ isGenerating ? 'Decomposing...' : 'Decompose Layers' }}
+            <span v-if="nanoBanana3LayerPriceText" class="price-tag">{{ nanoBanana3LayerPriceText }}</span>
+          </button>
+          </fieldset>
+        </form>
+
+        <!-- Nano Banana 3 Segment（物体抠图，objects 与标注图至少其一） -->
+        <form v-if="activeTab === 'nano-banana-3-segment'" class="config-form" @submit.prevent="generateImageNano3Segment">
+          <fieldset class="config-fieldset" :disabled="isGenerating || isDetailView">
+          <div class="form-group">
+            <label>Source Image *</label>
+            <UploadImage :readonly="isDetailView"
+              ref="nano3SegmentImageUploadRef"
+              input-id="nano-banana-3-segment-image-upload"
+              label=""
+              upload-icon="fas fa-cloud-upload-alt"
+              upload-text="Click to upload image"
+              upload-hint="JPEG, PNG, WEBP, max 30MB"
+              additional-hint="Exactly one image to cut objects from (transparent PNG output)"
+              theme-color="#667eea"
+              :max-files="1"
+              :max-file-size="30 * 1024 * 1024"
+              accept="image/jpeg,image/png,image/webp"
+              :multiple="false"
+              @update:files="handleNano3SegmentImageUpdate"
+            />
+            <div v-if="isUploadingNano3Segment" class="uploading-hint">
+              <i class="fas fa-spinner fa-spin"></i> Uploading image...
+            </div>
+            <div v-if="isDetailView && nano3SegmentFormData.image_url" class="detail-ref-urls">
+              <a :href="nano3SegmentFormData.image_url" target="_blank" rel="noopener noreferrer" class="detail-ref-link">Source image</a>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Objects To Extract (1-6 lines)</label>
+            <textarea
+              v-model="nano3SegmentFormData.objects_text"
+              placeholder="One object per line, e.g.&#10;the red car&#10;the woman with sunglasses"
+              rows="4"
+              class="form-input"
+            ></textarea>
+            <div class="char-count">{{ nano3ObjectLines.length }} object{{ nano3ObjectLines.length === 1 ? '' : 's' }} · each up to 200 chars</div>
+            <div class="form-hint">Provide objects and/or a marked image—both may not be empty.</div>
+          </div>
+          <div class="form-group">
+            <label>Marked Image (optional)</label>
+            <UploadImage :readonly="isDetailView"
+              ref="nano3MarkedImageUploadRef"
+              input-id="nano-banana-3-marked-image-upload"
+              label=""
+              upload-icon="fas fa-crosshairs"
+              upload-text="Click to upload annotated image"
+              upload-hint="Red boxes/circles marking the targets"
+              additional-hint="Alternative to the objects list above"
+              theme-color="#667eea"
+              :max-files="1"
+              :max-file-size="30 * 1024 * 1024"
+              accept="image/jpeg,image/png,image/webp"
+              :multiple="false"
+              @update:files="handleNano3MarkedUpdate"
+            />
+          </div>
+          <div class="form-group">
+            <label>Extra Cut Instructions (optional)</label>
+            <textarea
+              v-model="nano3SegmentFormData.prompt"
+              placeholder="Optional additional instructions for the segmentation"
+              rows="3"
+              maxlength="500"
+              class="form-input"
+            ></textarea>
+            <div class="char-count">{{ nano3SegmentFormData.prompt.length }}/500</div>
+          </div>
+          <div class="form-group">
+            <label>Placement</label>
+            <div class="tab-group">
+              <div v-for="p in nano3Placements" :key="p" class="tab-option" :class="{ active: nano3SegmentFormData.placement === p }" @click="nano3SegmentFormData.placement = p">
+                <span>{{ p }}</span>
+              </div>
+            </div>
+            <div class="form-hint">original keeps each object in its source position; centered re-centers cut-outs.</div>
+          </div>
+          <div class="form-group">
+            <label>Resolution * (billing)</label>
+            <div class="tab-group">
+              <div v-for="r in nano3Resolutions" :key="r" class="tab-option" :class="{ active: nano3SegmentFormData.resolution === r }" @click="nano3SegmentFormData.resolution = r">
+                <span>{{ r }}</span>
+              </div>
+            </div>
+          </div>
+          <button type="submit" :disabled="isGenerating || !canGenerateNano3Segment" class="generate-btn">
+            <i v-if="isGenerating" class="fas fa-spinner fa-spin"></i>
+            <i v-else class="fas fa-object-ungroup"></i>
+            {{ isGenerating ? 'Segmenting...' : 'Segment Objects' }}
+            <span v-if="nanoBanana3SegmentPriceText" class="price-tag">{{ nanoBanana3SegmentPriceText }}</span>
+          </button>
+          </fieldset>
+        </form>
+
+        <!-- Nano Banana 3 Upscale（单图放大，目标分辨率 2K/4K/8K） -->
+        <form v-if="activeTab === 'nano-banana-3-upscale'" class="config-form" @submit.prevent="generateImageNano3Upscale">
+          <fieldset class="config-fieldset" :disabled="isGenerating || isDetailView">
+          <div class="form-group">
+            <label>Source Image *</label>
+            <UploadImage :readonly="isDetailView"
+              ref="nano3UpscaleImageUploadRef"
+              input-id="nano-banana-3-upscale-image-upload"
+              label=""
+              upload-icon="fas fa-cloud-upload-alt"
+              upload-text="Click to upload image"
+              upload-hint="JPEG, PNG, WEBP, max 30MB"
+              additional-hint="Exactly one image to upscale"
+              theme-color="#667eea"
+              :max-files="1"
+              :max-file-size="30 * 1024 * 1024"
+              accept="image/jpeg,image/png,image/webp"
+              :multiple="false"
+              @update:files="handleNano3UpscaleImageUpdate"
+            />
+            <div v-if="isUploadingNano3Upscale" class="uploading-hint">
+              <i class="fas fa-spinner fa-spin"></i> Uploading image...
+            </div>
+            <div v-if="isDetailView && nano3UpscaleFormData.image_url" class="detail-ref-urls">
+              <a :href="nano3UpscaleFormData.image_url" target="_blank" rel="noopener noreferrer" class="detail-ref-link">Source image</a>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Target Resolution * (billing)</label>
+            <div class="tab-group">
+              <div v-for="r in nano3UpscaleResolutions" :key="r" class="tab-option" :class="{ active: nano3UpscaleFormData.resolution === r }" @click="nano3UpscaleFormData.resolution = r">
+                <span>{{ r }}</span>
+              </div>
+            </div>
+            <div class="form-hint">No 1K tier for upscale—pick 2K, 4K, or 8K.</div>
+          </div>
+          <div class="form-group">
+            <label>Output Format</label>
+            <div class="tab-group">
+              <div v-for="f in nano3UpscaleFormats" :key="f" class="tab-option" :class="{ active: nano3UpscaleFormData.output_format === f }" @click="nano3UpscaleFormData.output_format = f">
+                <i class="fas fa-file-image"></i><span>{{ f.toUpperCase() }}</span>
+              </div>
+            </div>
+          </div>
+          <button type="submit" :disabled="isGenerating || !canGenerateNano3Upscale" class="generate-btn">
+            <i v-if="isGenerating" class="fas fa-spinner fa-spin"></i>
+            <i v-else class="fas fa-search-plus"></i>
+            {{ isGenerating ? 'Upscaling...' : 'Upscale Image' }}
+            <span v-if="nanoBanana3UpscalePriceText" class="price-tag">{{ nanoBanana3UpscalePriceText }}</span>
+          </button>
+          </fieldset>
+        </form>
       </div>
 
       <!-- Right: Image Display Area -->
@@ -852,7 +1221,11 @@ const nanoBananaTabToPath = {
   'nano-banana-pro': '/home/nano-banana/pro-generate',
   'nano-banana-2': '/home/nano-banana/nano-banana-2',
   'nano-banana-2-lite': '/home/nano-banana/nano-banana-2-lite',
-  'nano-banana-2-1': '/home/nano-banana/nano-banana-2-1'
+  'nano-banana-2-1': '/home/nano-banana/nano-banana-2-1',
+  'nano-banana-3': '/home/nano-banana/nano-banana-3',
+  'nano-banana-3-layer-decomposition': '/home/nano-banana/nano-banana-3-layer-decomposition',
+  'nano-banana-3-segment': '/home/nano-banana/nano-banana-3-segment',
+  'nano-banana-3-upscale': '/home/nano-banana/nano-banana-3-upscale'
 }
 
 const nanoBananaPathToTab = {
@@ -861,7 +1234,11 @@ const nanoBananaPathToTab = {
   '/home/nano-banana/pro-generate': 'nano-banana-pro',
   '/home/nano-banana/nano-banana-2': 'nano-banana-2',
   '/home/nano-banana/nano-banana-2-lite': 'nano-banana-2-lite',
-  '/home/nano-banana/nano-banana-2-1': 'nano-banana-2-1'
+  '/home/nano-banana/nano-banana-2-1': 'nano-banana-2-1',
+  '/home/nano-banana/nano-banana-3': 'nano-banana-3',
+  '/home/nano-banana/nano-banana-3-layer-decomposition': 'nano-banana-3-layer-decomposition',
+  '/home/nano-banana/nano-banana-3-segment': 'nano-banana-3-segment',
+  '/home/nano-banana/nano-banana-3-upscale': 'nano-banana-3-upscale'
 }
 
 function goToNanoBananaTab(tabId) {
@@ -882,7 +1259,11 @@ const functionOptions = ref([
   { id: 'nano-banana-pro', name: 'Nano Banana Pro', description: 'Advanced Image Generation', icon: 'fas fa-star' },
   { id: 'nano-banana-2', name: 'Nano Banana 2', description: 'V2 Generation', icon: 'fas fa-cubes' },
   { id: 'nano-banana-2-lite', name: 'Nano Banana 2 Lite', description: '2 Lite · Unified', icon: 'fas fa-feather' },
-  { id: 'nano-banana-2-1', name: 'Nano Banana 2.1', description: '2.1 · High-Res', icon: 'fas fa-gem' }
+  { id: 'nano-banana-2-1', name: 'Nano Banana 2.1', description: '2.1 · High-Res', icon: 'fas fa-gem' },
+  { id: 'nano-banana-3', name: 'Nano Banana 3', description: '3 · Generate', icon: 'fas fa-rocket' },
+  { id: 'nano-banana-3-layer-decomposition', name: 'Nano Banana 3 Layer Decomposition', description: '3 · Layers', icon: 'fas fa-layer-group' },
+  { id: 'nano-banana-3-segment', name: 'Nano Banana 3 Segment', description: '3 · Segment', icon: 'fas fa-object-ungroup' },
+  { id: 'nano-banana-3-upscale', name: 'Nano Banana 3 Upscale', description: '3 · Upscale', icon: 'fas fa-search-plus' }
 ])
 
 const configHeaderTitle = computed(() => {
@@ -891,6 +1272,10 @@ const configHeaderTitle = computed(() => {
   if (activeTab.value === 'nano-banana-pro') return 'Nano Banana Pro Configuration'
   if (activeTab.value === 'nano-banana-2-lite') return 'Nano Banana 2 Lite Configuration'
   if (activeTab.value === 'nano-banana-2-1') return 'Nano Banana 2.1 Configuration'
+  if (activeTab.value === 'nano-banana-3') return 'Nano Banana 3 Configuration'
+  if (activeTab.value === 'nano-banana-3-layer-decomposition') return 'Nano Banana 3 Layer Decomposition'
+  if (activeTab.value === 'nano-banana-3-segment') return 'Nano Banana 3 Object Segmentation'
+  if (activeTab.value === 'nano-banana-3-upscale') return 'Nano Banana 3 Upscale'
   return 'Nano Banana 2 Configuration'
 })
 
@@ -948,6 +1333,56 @@ const INIT_NANO_BANANA_2_1_FORM = {
 }
 const nano21FormData = reactive({ ...INIT_NANO_BANANA_2_1_FORM })
 
+// Nano Banana 3：统一入口（文生图/图生图/视频参考/蒙版），QUALITY 绝对价 1K/2K/4K/8K（大写 K）
+const INIT_NANO_BANANA_3_FORM = {
+  prompt: '',
+  image_input: [],
+  video_url: '',
+  mask_url: '',
+  aspect_ratio: 'auto',
+  resolution: '1K',
+  background: 'auto',
+  output_format: 'auto'
+}
+const nano3FormData = reactive({ ...INIT_NANO_BANANA_3_FORM })
+const nano3Resolutions = ['1K', '2K', '4K', '8K']
+const nano3Backgrounds = ['auto', 'transparent', 'opaque']
+const nano3OutputFormats = ['auto', 'png', 'jpeg', 'jpg', 'webp']
+
+// Nano Banana 3 图层拆解：单图输入，整单绝对价；numLayers/layerPrompts 不参与计价
+const INIT_NANO_BANANA_3_LAYER_FORM = {
+  image_url: '',
+  prompt: '',
+  resolution: '1K',
+  aspect_ratio: 'auto',
+  num_layers: 'auto',
+  layer_prompts_text: ''
+}
+const nano3LayerFormData = reactive({ ...INIT_NANO_BANANA_3_LAYER_FORM })
+const nano3LayerNumOptions = ['auto', '3', '4', '5', '6']
+
+// Nano Banana 3 物体抠图：objects 与 markedImageUrl 至少其一；透明 PNG 输出
+const INIT_NANO_BANANA_3_SEGMENT_FORM = {
+  image_url: '',
+  objects_text: '',
+  marked_image_url: '',
+  prompt: '',
+  placement: 'original',
+  resolution: '1K'
+}
+const nano3SegmentFormData = reactive({ ...INIT_NANO_BANANA_3_SEGMENT_FORM })
+const nano3Placements = ['original', 'centered']
+
+// Nano Banana 3 超分：目标分辨率三档 2K/4K/8K（无 1K）
+const INIT_NANO_BANANA_3_UPSCALE_FORM = {
+  image_url: '',
+  resolution: '2K',
+  output_format: 'auto'
+}
+const nano3UpscaleFormData = reactive({ ...INIT_NANO_BANANA_3_UPSCALE_FORM })
+const nano3UpscaleResolutions = ['2K', '4K', '8K']
+const nano3UpscaleFormats = ['auto', 'jpeg', 'png', 'webp']
+
 // 切换 Tab 时当前表单恢复为初始状态
 watch(activeTab, (tab) => {
   if (tab === 'nano-banana') Object.assign(formData, INIT_NANO_BANANA_FORM)
@@ -956,6 +1391,10 @@ watch(activeTab, (tab) => {
   else if (tab === 'nano-banana-2') Object.assign(nano2FormData, INIT_NANO_BANANA_2_FORM)
   else if (tab === 'nano-banana-2-lite') Object.assign(nano2LiteFormData, INIT_NANO_BANANA_2_LITE_FORM)
   else if (tab === 'nano-banana-2-1') Object.assign(nano21FormData, INIT_NANO_BANANA_2_1_FORM)
+  else if (tab === 'nano-banana-3') Object.assign(nano3FormData, INIT_NANO_BANANA_3_FORM)
+  else if (tab === 'nano-banana-3-layer-decomposition') Object.assign(nano3LayerFormData, INIT_NANO_BANANA_3_LAYER_FORM)
+  else if (tab === 'nano-banana-3-segment') Object.assign(nano3SegmentFormData, INIT_NANO_BANANA_3_SEGMENT_FORM)
+  else if (tab === 'nano-banana-3-upscale') Object.assign(nano3UpscaleFormData, INIT_NANO_BANANA_3_UPSCALE_FORM)
 })
 
 // Aspect ratios for Pro（与后端 imageSize 一致）
@@ -970,12 +1409,24 @@ const isUploadingPro = ref(false)
 const isUploadingNano2 = ref(false)
 const isUploadingNano2Lite = ref(false)
 const isUploadingNano21 = ref(false)
+const isUploadingNano3 = ref(false)
+const isUploadingNano3Video = ref(false)
+const isUploadingNano3Layer = ref(false)
+const isUploadingNano3Segment = ref(false)
+const isUploadingNano3Upscale = ref(false)
 const generatedImages = ref([])
 const editImageUploadRef = ref(null)
 const proImageUploadRef = ref(null)
 const nano2ImageUploadRef = ref(null)
 const nano2LiteImageUploadRef = ref(null)
 const nano21ImageUploadRef = ref(null)
+const nano3ImageUploadRef = ref(null)
+const nano3MaskUploadRef = ref(null)
+const nano3VideoInputRef = ref(null)
+const nano3LayerImageUploadRef = ref(null)
+const nano3SegmentImageUploadRef = ref(null)
+const nano3MarkedImageUploadRef = ref(null)
+const nano3UpscaleImageUploadRef = ref(null)
 
 // 详情页：仅从 URL 读取 record-id
 const routeRecordId = computed(() => route.query['record-id'] || '')
@@ -987,7 +1438,7 @@ const detailOutputImages = computed(() => {
   if (!detailData.value || !Array.isArray(detailData.value.outputUrls)) return []
   const urls = detailData.value.outputUrls
   const od = detailData.value.originalData || {}
-  const size = od.imageSize || od.image_size || '1:1'
+  const size = od.imageSize || od.image_size || od.aspectRatio || od.aspect_ratio || od.resolution || '1:1'
   const fmt = od.outputFormat || od.output_format || 'png'
   return urls.map((url, i) => ({
     id: `detail-${i}`,
@@ -1001,6 +1452,58 @@ const detailOutputImages = computed(() => {
 function fillFormFromOriginalData(originalData) {
   if (!originalData || typeof originalData !== 'object') return
   const o = originalData
+  if (o.model === 'nano-banana-3') {
+    activeTab.value = 'nano-banana-3'
+    if (o.prompt != null) nano3FormData.prompt = o.prompt
+    if (Array.isArray(o.imageInput)) nano3FormData.image_input = [...o.imageInput]
+    else if (Array.isArray(o.image_input)) nano3FormData.image_input = [...o.image_input]
+    if (o.videoUrl) nano3FormData.video_url = o.videoUrl
+    else if (o.video_url) nano3FormData.video_url = o.video_url
+    if (o.maskUrl) nano3FormData.mask_url = o.maskUrl
+    else if (o.mask_url) nano3FormData.mask_url = o.mask_url
+    if (o.aspectRatio) nano3FormData.aspect_ratio = o.aspectRatio
+    else if (o.aspect_ratio) nano3FormData.aspect_ratio = o.aspect_ratio
+    if (o.resolution) nano3FormData.resolution = o.resolution
+    if (o.background) nano3FormData.background = o.background
+    if (o.outputFormat) nano3FormData.output_format = o.outputFormat
+    else if (o.output_format) nano3FormData.output_format = o.output_format
+    return
+  }
+  if (o.model === 'nano-banana-3-layer-decomposition') {
+    activeTab.value = 'nano-banana-3-layer-decomposition'
+    if (o.imageUrl) nano3LayerFormData.image_url = o.imageUrl
+    else if (o.image_url) nano3LayerFormData.image_url = o.image_url
+    if (o.prompt != null) nano3LayerFormData.prompt = o.prompt
+    if (o.resolution) nano3LayerFormData.resolution = o.resolution
+    if (o.aspectRatio) nano3LayerFormData.aspect_ratio = o.aspectRatio
+    else if (o.aspect_ratio) nano3LayerFormData.aspect_ratio = o.aspect_ratio
+    if (o.numLayers) nano3LayerFormData.num_layers = String(o.numLayers)
+    else if (o.num_layers) nano3LayerFormData.num_layers = String(o.num_layers)
+    if (Array.isArray(o.layerPrompts)) nano3LayerFormData.layer_prompts_text = o.layerPrompts.join('\n')
+    else if (Array.isArray(o.layer_prompts)) nano3LayerFormData.layer_prompts_text = o.layer_prompts.join('\n')
+    return
+  }
+  if (o.model === 'nano-banana-3-segment') {
+    activeTab.value = 'nano-banana-3-segment'
+    if (o.imageUrl) nano3SegmentFormData.image_url = o.imageUrl
+    else if (o.image_url) nano3SegmentFormData.image_url = o.image_url
+    if (Array.isArray(o.objects)) nano3SegmentFormData.objects_text = o.objects.join('\n')
+    if (o.markedImageUrl) nano3SegmentFormData.marked_image_url = o.markedImageUrl
+    else if (o.marked_image_url) nano3SegmentFormData.marked_image_url = o.marked_image_url
+    if (o.placement) nano3SegmentFormData.placement = o.placement
+    if (o.resolution) nano3SegmentFormData.resolution = o.resolution
+    if (o.prompt != null) nano3SegmentFormData.prompt = o.prompt
+    return
+  }
+  if (o.model === 'nano-banana-3-upscale') {
+    activeTab.value = 'nano-banana-3-upscale'
+    if (o.imageUrl) nano3UpscaleFormData.image_url = o.imageUrl
+    else if (o.image_url) nano3UpscaleFormData.image_url = o.image_url
+    if (o.resolution) nano3UpscaleFormData.resolution = o.resolution
+    if (o.outputFormat) nano3UpscaleFormData.output_format = o.outputFormat
+    else if (o.output_format) nano3UpscaleFormData.output_format = o.output_format
+    return
+  }
   if (o.model === 'nano-banana-2-lite') {
     activeTab.value = 'nano-banana-2-lite'
     if (o.prompt != null) nano2LiteFormData.prompt = o.prompt
@@ -1169,6 +1672,32 @@ const nanoBanana21PriceText = computed(() => {
   return `· ${str} credits${discountText.value}`
 })
 
+// Nano Banana 3 家族：QUALITY 整单绝对价，仅传 quality（同 seedream layer 先例，避免多余 key 导致 no-match）
+const nanoBanana3PriceText = computed(() => {
+  const credits = getPrice('nano-banana-3', { quality: nano3FormData.resolution })
+  const str = formatCredits(credits)
+  if (!str) return ''
+  return `· ${str} credits${discountText.value}`
+})
+const nanoBanana3LayerPriceText = computed(() => {
+  const credits = getPrice('nano-banana-3-layer-decomposition', { quality: nano3LayerFormData.resolution })
+  const str = formatCredits(credits)
+  if (!str) return ''
+  return `· ${str} credits${discountText.value}`
+})
+const nanoBanana3SegmentPriceText = computed(() => {
+  const credits = getPrice('nano-banana-3-segment', { quality: nano3SegmentFormData.resolution })
+  const str = formatCredits(credits)
+  if (!str) return ''
+  return `· ${str} credits${discountText.value}`
+})
+const nanoBanana3UpscalePriceText = computed(() => {
+  const credits = getPrice('nano-banana-3-upscale', { quality: nano3UpscaleFormData.resolution })
+  const str = formatCredits(credits)
+  if (!str) return ''
+  return `· ${str} credits${discountText.value}`
+})
+
 const getAuthToken = () => {
   if (!import.meta.client) return null
   try {
@@ -1228,6 +1757,38 @@ const canGenerateNano21 = computed(() => {
   const imagesOk = nano21FormData.image_input.length >= 0 && nano21FormData.image_input.length <= 10
   return promptOk && imagesOk
 })
+
+// Nano Banana 3 家族校验（对齐 DTO validateMediaWithException）
+const nano3LayerPromptLines = computed(() => nano3LayerFormData.layer_prompts_text.split('\n').map(s => s.trim()).filter(Boolean))
+const nano3ObjectLines = computed(() => nano3SegmentFormData.objects_text.split('\n').map(s => s.trim()).filter(Boolean))
+const canGenerateNano3 = computed(() => {
+  const p = nano3FormData.prompt.trim()
+  if (!p.length || p.length > 20000) return false
+  if (nano3FormData.image_input.length > 14) return false
+  if (nano3FormData.mask_url) {
+    if (nano3FormData.aspect_ratio !== 'auto') return false
+    if (nano3FormData.background === 'transparent' || nano3FormData.background === 'opaque') return false
+    if (nano3FormData.video_url) return false
+    if (!nano3FormData.image_input.length) return false
+  }
+  return true
+})
+const canGenerateNano3Layer = computed(() => {
+  if (!nano3LayerFormData.image_url) return false
+  if (nano3LayerFormData.prompt.trim().length > 2000) return false
+  const lines = nano3LayerPromptLines.value
+  if (lines.length && (lines.length < 3 || lines.length > 6)) return false
+  return true
+})
+const canGenerateNano3Segment = computed(() => {
+  if (!nano3SegmentFormData.image_url) return false
+  if (nano3SegmentFormData.prompt.trim().length > 500) return false
+  const objs = nano3ObjectLines.value
+  if (objs.length > 6 || objs.some(l => l.length > 200)) return false
+  // objects 与 marked_image_url 至少其一
+  return objs.length > 0 || !!nano3SegmentFormData.marked_image_url
+})
+const canGenerateNano3Upscale = computed(() => !!nano3UpscaleFormData.image_url)
 
 // 方法
 const getPromptPlaceholder = () => 'Describe the image content you want to generate...'
@@ -1353,6 +1914,145 @@ const handleNano21ImageUpdate = async (files) => {
     nano21ImageUploadRef.value?.clearFiles?.()
   } finally {
     isUploadingNano21.value = false
+  }
+}
+
+// Nano Banana 3：参考图 0-14 → image_input
+const handleNano3ImageUpdate = async (files) => {
+  if (!files || (Array.isArray(files) && files.length === 0)) {
+    nano3FormData.image_input = []
+    nano3ImageUploadRef.value?.clearFiles?.()
+    return
+  }
+  const fileList = Array.isArray(files) ? files : [files]
+  if (fileList.length > 14) {
+    showError('Image files must contain up to 14 images')
+    return
+  }
+  isUploadingNano3.value = true
+  try {
+    nano3FormData.image_input = await getUrlsForFiles(fileList, uploadFilesToUrls)
+  } catch (error) {
+    console.error('Nano Banana 3 images upload error:', error)
+    showError(error.message || 'Failed to upload images')
+    nano3FormData.image_input = []
+    nano3ImageUploadRef.value?.clearFiles?.()
+  } finally {
+    isUploadingNano3.value = false
+  }
+}
+
+// Nano Banana 3：蒙版图（单张）→ mask_url；设定后锁定 aspect auto / background auto，与 video 互斥
+const handleNano3MaskUpdate = async (files) => {
+  if (!files || (Array.isArray(files) && files.length === 0)) {
+    nano3FormData.mask_url = ''
+    nano3MaskUploadRef.value?.clearFiles?.()
+    return
+  }
+  const fileList = Array.isArray(files) ? files : [files]
+  isUploadingNano3.value = true
+  try {
+    const urls = await getUrlsForFiles(fileList.slice(0, 1), uploadFilesToUrls)
+    nano3FormData.mask_url = urls[0] || ''
+    if (nano3FormData.mask_url) {
+      nano3FormData.aspect_ratio = 'auto'
+      nano3FormData.background = 'auto'
+      nano3FormData.video_url = ''
+    }
+  } catch (error) {
+    console.error('Nano Banana 3 mask upload error:', error)
+    showError(error.message || 'Failed to upload mask image')
+    nano3FormData.mask_url = ''
+    nano3MaskUploadRef.value?.clearFiles?.()
+  } finally {
+    isUploadingNano3.value = false
+  }
+}
+
+function triggerNano3VideoPick() {
+  if (isDetailView.value) return
+  nano3VideoInputRef.value?.click()
+}
+
+// Nano Banana 3：参考视频（单个）→ video_url；与 mask 互斥
+async function handleNano3VideoChange(e) {
+  const file = e.target?.files?.[0]
+  e.target.value = ''
+  if (!file) return
+  if (nano3FormData.mask_url) {
+    showError('Reference video cannot be used together with mask image')
+    return
+  }
+  isUploadingNano3Video.value = true
+  try {
+    const urls = await getUrlsForFiles([file], uploadFilesToUrls)
+    nano3FormData.video_url = urls[0] || ''
+  } catch (error) {
+    console.error('Nano Banana 3 video upload error:', error)
+    showError(error.message || 'Failed to upload video')
+  } finally {
+    isUploadingNano3Video.value = false
+  }
+}
+
+function setNano3Aspect(ratio) {
+  if (nano3FormData.mask_url && ratio !== 'auto') {
+    showError('Aspect ratio must stay auto when a mask image is set')
+    return
+  }
+  nano3FormData.aspect_ratio = ratio
+}
+
+function setNano3Background(bg) {
+  if (nano3FormData.mask_url && bg !== 'auto') {
+    showError('Background must stay auto when a mask image is set')
+    return
+  }
+  nano3FormData.background = bg
+}
+
+// 单图上传通用：layer / segment 源图 / upscale
+const handleSingleImageField = (target, uploading) => async (files) => {
+  if (!files || (Array.isArray(files) && files.length === 0)) {
+    target.image_url = ''
+    return
+  }
+  const fileList = Array.isArray(files) ? files : [files]
+  uploading.value = true
+  try {
+    const urls = await getUrlsForFiles(fileList.slice(0, 1), uploadFilesToUrls)
+    target.image_url = urls[0] || ''
+  } catch (error) {
+    console.error('Nano Banana 3 image upload error:', error)
+    showError(error.message || 'Failed to upload image')
+    target.image_url = ''
+  } finally {
+    uploading.value = false
+  }
+}
+const handleNano3LayerImageUpdate = handleSingleImageField(nano3LayerFormData, isUploadingNano3Layer)
+const handleNano3SegmentImageUpdate = handleSingleImageField(nano3SegmentFormData, isUploadingNano3Segment)
+const handleNano3UpscaleImageUpdate = handleSingleImageField(nano3UpscaleFormData, isUploadingNano3Upscale)
+
+// Nano Banana 3 Segment：标注图（单张）→ marked_image_url
+const handleNano3MarkedUpdate = async (files) => {
+  if (!files || (Array.isArray(files) && files.length === 0)) {
+    nano3SegmentFormData.marked_image_url = ''
+    nano3MarkedImageUploadRef.value?.clearFiles?.()
+    return
+  }
+  const fileList = Array.isArray(files) ? files : [files]
+  isUploadingNano3Segment.value = true
+  try {
+    const urls = await getUrlsForFiles(fileList.slice(0, 1), uploadFilesToUrls)
+    nano3SegmentFormData.marked_image_url = urls[0] || ''
+  } catch (error) {
+    console.error('Nano Banana 3 marked image upload error:', error)
+    showError(error.message || 'Failed to upload marked image')
+    nano3SegmentFormData.marked_image_url = ''
+    nano3MarkedImageUploadRef.value?.clearFiles?.()
+  } finally {
+    isUploadingNano3Segment.value = false
   }
 }
 
@@ -1655,6 +2355,169 @@ const generateImageNano21 = async () => {
 
 const clearResults = () => {
   generatedImages.value = []
+}
+
+// Nano Banana 3 家族：提取响应中全部输出图（layer/segment 可能多图）
+const extractNano3Urls = (data) => {
+  const raw = Array.isArray(data?.outputUrls) ? data.outputUrls : null
+  if (raw) {
+    const urls = raw.map(u => (typeof u === 'string' ? u : (u?.url ?? u?.imageUrl ?? ''))).filter(Boolean)
+    if (urls.length) return urls
+  }
+  const single = data?.url ?? data?.imageUrl ?? data?.data?.url ?? data?.data?.imageUrl
+  return single && typeof single === 'string' ? [single] : []
+}
+
+const pushNano3Results = (data, meta) => {
+  const urls = extractNano3Urls(data)
+  if (!urls.length) {
+    showError('No image URL in response')
+    return
+  }
+  urls.forEach((url, i) => {
+    generatedImages.value.unshift({
+      id: Date.now() + i,
+      url,
+      prompt: meta.prompt || '',
+      image_size: meta.image_size,
+      output_format: meta.output_format,
+      timestamp: new Date().toLocaleTimeString()
+    })
+  })
+}
+
+const nano3AfterSubmit = async (data, fallbackPath) => {
+  const recordId = data?.recordId ?? data?.data?.recordId ?? data?.data?.id ?? data?.id
+  if (recordId) {
+    const target = `${nanoBananaTabToPath[activeTab.value] || fallbackPath}?record-id=${encodeURIComponent(recordId)}`
+    detailData.value = null
+    generatedImages.value = []
+    await router.push(target)
+    return true
+  }
+  return false
+}
+
+// Nano Banana 3：统一入口，prompt 必填，imageInput 0-14，mask/video 互斥（canGenerate 已拦）
+const generateImageNano3 = async () => {
+  if (!canGenerateNano3.value) return
+  const promptTrim = nano3FormData.prompt.trim()
+  isGenerating.value = true
+  try {
+    const body = {
+      model: 'nano-banana-3',
+      prompt: promptTrim,
+      aspectRatio: nano3FormData.aspect_ratio,
+      resolution: nano3FormData.resolution,
+      background: nano3FormData.background,
+      outputFormat: nano3FormData.output_format
+    }
+    if (nano3FormData.image_input.length > 0) body.imageInput = nano3FormData.image_input
+    if (nano3FormData.video_url) body.videoUrl = nano3FormData.video_url
+    if (nano3FormData.mask_url) body.maskUrl = nano3FormData.mask_url
+    const data = await post('/api/image/nano-banana-3/generate', body)
+    if (await nano3AfterSubmit(data, '/home/nano-banana/nano-banana-3')) return
+    pushNano3Results(data, {
+      prompt: promptTrim,
+      image_size: nano3FormData.aspect_ratio,
+      output_format: nano3FormData.output_format === 'auto' ? 'png' : nano3FormData.output_format
+    })
+  } catch (error) {
+    console.error('Failed to generate image:', error)
+    if (!error?.__fromApi) showError(error.message || 'Failed to generate image, please try again')
+  } finally {
+    isGenerating.value = false
+  }
+}
+
+// Nano Banana 3 图层拆解：整单绝对价，layers 为 PNG
+const generateImageNano3Layer = async () => {
+  if (!canGenerateNano3Layer.value) return
+  const lines = nano3LayerPromptLines.value
+  if (lines.length && (lines.length < 3 || lines.length > 6)) {
+    showError('Per-layer prompts must contain 3 to 6 non-empty lines, or be left empty')
+    return
+  }
+  isGenerating.value = true
+  try {
+    const body = {
+      model: 'nano-banana-3-layer-decomposition',
+      imageUrl: nano3LayerFormData.image_url,
+      resolution: nano3LayerFormData.resolution,
+      aspectRatio: nano3LayerFormData.aspect_ratio,
+      numLayers: nano3LayerFormData.num_layers
+    }
+    if (nano3LayerFormData.prompt.trim()) body.prompt = nano3LayerFormData.prompt.trim()
+    if (lines.length) body.layerPrompts = lines
+    const data = await post('/api/image/nano-banana-3/layer-decomposition', body)
+    if (await nano3AfterSubmit(data, '/home/nano-banana/nano-banana-3-layer-decomposition')) return
+    pushNano3Results(data, {
+      prompt: nano3LayerFormData.prompt.trim(),
+      image_size: `${nano3LayerFormData.resolution} · ${nano3LayerFormData.num_layers} layers`,
+      output_format: 'png'
+    })
+  } catch (error) {
+    console.error('Failed to decompose layers:', error)
+    if (!error?.__fromApi) showError(error.message || 'Failed to decompose layers, please try again')
+  } finally {
+    isGenerating.value = false
+  }
+}
+
+// Nano Banana 3 物体抠图：objects 与 markedImageUrl 至少其一，透明 PNG
+const generateImageNano3Segment = async () => {
+  if (!canGenerateNano3Segment.value) return
+  const objs = nano3ObjectLines.value
+  isGenerating.value = true
+  try {
+    const body = {
+      model: 'nano-banana-3-segment',
+      imageUrl: nano3SegmentFormData.image_url,
+      placement: nano3SegmentFormData.placement,
+      resolution: nano3SegmentFormData.resolution
+    }
+    if (objs.length) body.objects = objs
+    if (nano3SegmentFormData.marked_image_url) body.markedImageUrl = nano3SegmentFormData.marked_image_url
+    if (nano3SegmentFormData.prompt.trim()) body.prompt = nano3SegmentFormData.prompt.trim()
+    const data = await post('/api/image/nano-banana-3/segment', body)
+    if (await nano3AfterSubmit(data, '/home/nano-banana/nano-banana-3-segment')) return
+    pushNano3Results(data, {
+      prompt: objs.join('; ') || nano3SegmentFormData.prompt.trim(),
+      image_size: nano3SegmentFormData.resolution,
+      output_format: 'png'
+    })
+  } catch (error) {
+    console.error('Failed to segment objects:', error)
+    if (!error?.__fromApi) showError(error.message || 'Failed to segment objects, please try again')
+  } finally {
+    isGenerating.value = false
+  }
+}
+
+// Nano Banana 3 超分：目标分辨率 2K/4K/8K（无 1K）
+const generateImageNano3Upscale = async () => {
+  if (!canGenerateNano3Upscale.value) return
+  isGenerating.value = true
+  try {
+    const body = {
+      model: 'nano-banana-3-upscale',
+      imageUrl: nano3UpscaleFormData.image_url,
+      resolution: nano3UpscaleFormData.resolution,
+      outputFormat: nano3UpscaleFormData.output_format
+    }
+    const data = await post('/api/image/nano-banana-3/upscale', body)
+    if (await nano3AfterSubmit(data, '/home/nano-banana/nano-banana-3-upscale')) return
+    pushNano3Results(data, {
+      prompt: '',
+      image_size: nano3UpscaleFormData.resolution,
+      output_format: nano3UpscaleFormData.output_format === 'auto' ? 'jpeg' : nano3UpscaleFormData.output_format
+    })
+  } catch (error) {
+    console.error('Failed to upscale image:', error)
+    if (!error?.__fromApi) showError(error.message || 'Failed to upscale image, please try again')
+  } finally {
+    isGenerating.value = false
+  }
 }
 </script>
 
@@ -2323,6 +3186,16 @@ const clearResults = () => {
   .image-showcase {
     grid-template-columns: 1fr;
   }
+}
+
+/* Nano Banana 3：隐藏 video 文件选择器与禁用态选项 */
+.hidden-file-input {
+  display: none;
+}
+
+.tab-option.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 </style>
 

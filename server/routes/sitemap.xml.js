@@ -72,6 +72,7 @@ export default defineEventHandler(async (event) => {
     { loc: '/home/grok', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
     { loc: '/home/suno', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
     { loc: '/home/elevenlabs', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
+    { loc: '/home/seed-audio', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
     { loc: '/home/veo3', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
     { loc: '/home/runway', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
     { loc: '/home/luma', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
@@ -85,6 +86,7 @@ export default defineEventHandler(async (event) => {
     { loc: '/home/gemini-omni', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
     { loc: '/home/vidu', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
     { loc: '/home/pixverse', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
+    { loc: '/home/happywan', lastmod: currentDate, changefreq: 'weekly', priority: '0.85' },
 
     { loc: '/home/gpt/generate', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/deepseek/generate', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
@@ -126,6 +128,10 @@ export default defineEventHandler(async (event) => {
     { loc: '/home/nano-banana/nano-banana-2', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/nano-banana/nano-banana-2-lite', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/nano-banana/nano-banana-2-1', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/nano-banana/nano-banana-3', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/nano-banana/nano-banana-3-layer-decomposition', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/nano-banana/nano-banana-3-segment', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/nano-banana/nano-banana-3-upscale', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/elevenlabs/multilingual-v2', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/elevenlabs/turbo-2-5', lastmod: currentDate, changefreq: 'weekly', priority: '0.7' },
     { loc: '/home/elevenlabs/speech-to-text', lastmod: currentDate, changefreq: 'weekly', priority: '0.7' },
@@ -204,6 +210,9 @@ export default defineEventHandler(async (event) => {
     { loc: '/home/kling/3-0-omni-transformation', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/kling/4-0-flash-keyframe-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/kling/4-0-flash-reference-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/kling/4-0-keyframe-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/kling/4-0-reference-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/kling/4-0-image', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/seedream/5-lite-text-to-image', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/seedream/5-lite-image-to-image', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/seedream/5-pro-text-to-image', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
@@ -224,6 +233,7 @@ export default defineEventHandler(async (event) => {
     { loc: '/home/seedance/v2-fast', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/seedance/v2', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/seedance/v2-5', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/seedance/v2-6', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/seedance/v2-mini', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/happy-horse/v1-text-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/happy-horse/v1-image-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
@@ -246,7 +256,13 @@ export default defineEventHandler(async (event) => {
     { loc: '/home/pixverse/v6-extend', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/pixverse/v6-reference-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
     { loc: '/home/pixverse/v6-max-text-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
-    { loc: '/home/pixverse/v6-max-image-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' }
+    { loc: '/home/pixverse/v6-max-image-to-video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/happywan/video', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/happywan/video-prime', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/seed-audio/text-to-audio', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/seed-audio/video-to-audio', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/seed-audio/video-dubbing', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' },
+    { loc: '/home/seed-audio/audio-separation', lastmod: currentDate, changefreq: 'weekly', priority: '0.8' }
   ]
 
   const midjourneyEnabled = Boolean(useRuntimeConfig(event).public.midjourneyEnabled)

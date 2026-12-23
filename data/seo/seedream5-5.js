@@ -9,17 +9,17 @@ export default {
   meta: {
     name: 'Seedream 5.5 on FuseAITools',
     category: 'MultimediaApplication',
-    description: 'Seedream 5.5 text-to-image, image-to-image and layer decomposition on FuseAITools—ByteDance\'s latest image tier with 5000-char prompts, 8 aspect ratios, background control, up to 10 reference images and editable PNG layers. Billed by resolution (1K/1.5K/2K).'
+    description: 'Seedream 5.5 text-to-image, image-to-image and layer decomposition on FuseAITools—ByteDance\'s latest image tier with 5000-char prompts, 8 aspect ratios, background control, up to 10 reference images and editable PNG layers. Billed by resolution (up to 3K on generation, 1K–2K for layers).'
   },
   badge: '🌟 Seedream 5.5 · ByteDance Latest Tier · Three Workflows',
   introByPath: {
     '/home/seedream/5-5-text-to-image': {
       title: '🌟 Seedream 5.5 Text to Image',
-      lead: 'Generate from a <strong>5–5000 character</strong> prompt across <strong>8 aspect ratios</strong>, choose <strong>1K, 1.5K or 2K</strong>—priced by resolution (2K costs more)—and control the <strong>background</strong> (auto / transparent / opaque). Export PNG or JPEG.'
+      lead: 'Generate from a <strong>5–5000 character</strong> prompt across <strong>8 aspect ratios</strong>, choose <strong>1K, 1.5K, 2K or 3K</strong>—priced by resolution (2K and 3K step up)—and control the <strong>background</strong> (auto / transparent / opaque). Export PNG or JPEG.'
     },
     '/home/seedream/5-5-image-to-image': {
       title: '🪄 Seedream 5.5 Image to Image',
-      lead: 'Upload <strong>1 to 10 images</strong> (JPEG, PNG or WebP, each ≤10MB) plus a prompt up to <strong>5000 characters</strong> to restyle, combine or correct them. Aspect ratio is optional here and supports <strong>auto</strong>; resolution still drives the price.'
+      lead: 'Upload <strong>1 to 10 images</strong> (JPEG, PNG or WebP, each ≤10MB) plus a prompt up to <strong>5000 characters</strong> to restyle, combine or correct them. Aspect ratio is optional here and supports <strong>auto</strong>; resolution still drives the price—<strong>up to 3K</strong>.'
     },
     '/home/seedream/5-5-layer-decomposition': {
       title: '🧩 Seedream 5.5 Layer Decomposition',
@@ -29,11 +29,11 @@ export default {
   definitionByPath: {
     '/home/seedream/5-5-text-to-image': {
       title: 'What is Seedream 5.5 Text to Image?',
-      body: '<strong>Seedream 5.5 Text to Image</strong> on FuseAITools (<code>seedream-5-5-text-to-image</code>) is ByteDance\'s latest image generator: required <strong>prompt</strong> (5–5000), <strong>aspectRatio</strong> (1:1, 4:3, 3:4, 16:9, 9:16, 2:3, 3:2, 21:9) and <strong>resolution</strong> (1K / 1.5K / 2K — the billing dimension, 2K priced higher), with optional <strong>outputFormat</strong> (png / jpeg) and <strong>background</strong> (auto / transparent / opaque).'
+      body: '<strong>Seedream 5.5 Text to Image</strong> on FuseAITools (<code>seedream-5-5-text-to-image</code>) is ByteDance\'s latest image generator: required <strong>prompt</strong> (5–5000), <strong>aspectRatio</strong> (1:1, 4:3, 3:4, 16:9, 9:16, 2:3, 3:2, 21:9) and <strong>resolution</strong> (<strong>1K / 1.5K / 2K / 3K</strong> — the billing dimension, 1K and 1.5K equal while 2K and 3K step up), with optional <strong>outputFormat</strong> (png / jpeg) and <strong>background</strong> (auto / transparent / opaque).'
     },
     '/home/seedream/5-5-image-to-image': {
       title: 'What is Seedream 5.5 Image to Image?',
-      body: '<strong>Seedream 5.5 Image to Image</strong> on FuseAITools (<code>seedream-5-5-image-to-image</code>) edits or composes <strong>1–10 uploaded images</strong> (each ≤10MB) with a 5–5000 character prompt. <strong>resolution</strong> is required and drives pricing; <strong>aspectRatio</strong> is optional and additionally accepts <strong>auto</strong>.'
+      body: '<strong>Seedream 5.5 Image to Image</strong> on FuseAITools (<code>seedream-5-5-image-to-image</code>) edits or composes <strong>1–10 uploaded images</strong> (each ≤10MB) with a 5–5000 character prompt. <strong>resolution</strong> is required and drives pricing (<strong>1K–3K</strong>); <strong>aspectRatio</strong> is optional and additionally accepts <strong>auto</strong>.'
     },
     '/home/seedream/5-5-layer-decomposition': {
       title: 'What is Seedream 5.5 Layer Decomposition?',
@@ -44,7 +44,7 @@ export default {
     '/home/seedream/5-5-text-to-image': [
       {
         question: 'How is Seedream 5.5 priced?',
-        answer: 'By <strong>resolution</strong>: <strong>1K and 1.5K share one credit price and 2K is higher</strong>. Resolution is a required field so the billing rule is matched explicitly—FuseAITools never defaults it silently.'
+        answer: 'By <strong>resolution</strong>: <strong>1K and 1.5K share one credit price, and 2K and 3K step up</strong> (3K is available on text-to-image and image-to-image; layer decomposition tops out at 2K). Resolution is a required field so the billing rule is matched explicitly—FuseAITools never defaults it silently.'
       },
       {
         question: 'Can Seedream 5.5 produce transparent backgrounds?',
@@ -79,7 +79,7 @@ export default {
     },
     {
       question: 'How is Seedream 5.5 priced on FuseAITools?',
-      answer: 'Pricing is matched by <strong>resolution</strong> (1K / 1.5K / 2K)—<strong>1K and 1.5K share a price, 2K is higher</strong>—shown on the Generate button. New users get <strong>10 free credits</strong>—see <a href="/pricing" class="seo-pricing-link">pricing</a>.'
+      answer: 'Pricing is matched by <strong>resolution</strong>—<strong>1K and 1.5K share a price, while 2K and 3K cost more</strong> (3K on text-to-image and image-to-image; layers up to 2K)—shown on the Generate button. New users get <strong>10 free credits</strong>—see <a href="/pricing" class="seo-pricing-link">pricing</a>.'
     }
   ],
   sections: [
@@ -93,7 +93,7 @@ export default {
       type: 'prose',
       id: 'positioning-heading',
       title: '🌟 Seedream 5.5 on FuseAITools',
-      html: '<strong>Seedream 5.5</strong> on <a href="/" class="seo-inline-link">FuseAITools</a> is ByteDance\'s newest image tier: <strong>5000-character prompts</strong>, <strong>8 aspect ratios</strong>, a <strong>10-image reference capacity</strong> and <strong>layer decomposition</strong>—now with explicit <strong>background control</strong> (auto / transparent / opaque). Unlike 5 Flash\'s flat rate, 5.5 is <strong>billed by resolution</strong>: 1K and 1.5K share a price while 2K costs more. Three workflows—text to image, image to image and layer decomposition—cover the full pipeline. New users receive <strong>10 free credits</strong> on sign-up.'
+      html: '<strong>Seedream 5.5</strong> on <a href="/" class="seo-inline-link">FuseAITools</a> is ByteDance\'s newest image tier: <strong>5000-character prompts</strong>, <strong>8 aspect ratios</strong>, a <strong>10-image reference capacity</strong> and <strong>layer decomposition</strong>—now with explicit <strong>background control</strong> (auto / transparent / opaque). Unlike 5 Flash\'s flat rate, 5.5 is <strong>billed by resolution</strong>: 1K and 1.5K share a price while 2K and 3K step up—generation and editing reach <strong>3K</strong>. Three workflows—text to image, image to image and layer decomposition—cover the full pipeline. New users receive <strong>10 free credits</strong> on sign-up.'
     },
     {
       type: 'features',
@@ -108,7 +108,7 @@ export default {
         {
           icon: '💸',
           title: 'Resolution-Based Billing',
-          description: '<strong>1K / 1.5K share a price; 2K is higher</strong>—pay precisely for the detail you need.'
+          description: '<strong>1K / 1.5K share a price; 2K and 3K step up</strong>—generation reaches 3K, pay precisely for the detail you need.'
         },
         {
           icon: '✍️',
@@ -137,7 +137,7 @@ export default {
       id: 'scenarios-heading',
       title: '🎯 Built for These Scenarios',
       items: [
-        'Final hero assets at 2K',
+        'Final hero assets at 3K',
         'Cost-controlled 1K/1.5K drafts',
         'Transparent-background cut-outs',
         'Multi-reference compositing',
@@ -154,13 +154,13 @@ export default {
         [
           '<strong>5.5 Text to Image</strong>',
           'Prompt 5–5000 chars',
-          '<strong>1K / 1.5K / 2K — 2K higher</strong>',
+          '<strong>1K / 1.5K / 2K / 3K — stepwise</strong>',
           '8 aspect ratios, background, PNG/JPEG, NSFW filter'
         ],
         [
           '<strong>5.5 Image to Image</strong>',
           '1–10 image URLs + prompt 5–5000',
-          '<strong>1K / 1.5K / 2K — 2K higher</strong>',
+          '<strong>1K / 1.5K / 2K / 3K — stepwise</strong>',
           'Optional aspect (incl. auto), background, PNG/JPEG; each ≤10MB'
         ],
         [
@@ -193,7 +193,7 @@ export default {
           'Basic 2K / High 3K, by ratio + quality',
           '1K / 2K (layers 1K–2K)',
           '1K / 1.5K / 2K at one price',
-          '<strong>1K / 1.5K / 2K, 2K higher</strong>'
+          '<strong>1K / 1.5K / 2K / 3K, stepwise (layers ≤2K)</strong>'
         ],
         [
           '<strong>Reference images</strong>',
@@ -213,7 +213,7 @@ export default {
           '<strong>Latest quality with resolution billing</strong>'
         ]
       ],
-      note: '5.5 is the newest tier: it adds <strong>background control</strong> and richer layer options while billing <strong>by resolution</strong> (1K and 1.5K equal, 2K higher)—reserve 5 Flash for flat-cost volume and 5.5 for the latest-quality finals.'
+      note: '5.5 is the newest tier: it adds <strong>background control</strong> and richer layer options while billing <strong>by resolution</strong> (1K and 1.5K equal, 2K and 3K stepping up on text and image generation)—reserve 5 Flash for flat-cost volume and 5.5 for the latest-quality finals.'
     },
     {
       type: 'faq',
@@ -229,7 +229,7 @@ export default {
         {
           name: 'Seedream 5.5 Text to Image',
           title: '5.5 Text to Image',
-          description: 'Latest prompt-to-image—5000 chars, 8 ratios, background, 1K/1.5K/2K.',
+          description: 'Latest prompt-to-image—5000 chars, 8 ratios, background, 1K–3K.',
           path: '/home/seedream/5-5-text-to-image',
           icon: 'fas fa-star'
         },

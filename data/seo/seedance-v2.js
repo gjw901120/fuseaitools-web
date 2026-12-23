@@ -199,6 +199,10 @@ export default {
     },
     {
       pricing: false,
+      html: '👑 Want the flagship tier—4K plus up to 30 reference images, 10 videos/audios, omni reference/edit/extend tasks and MP4/MOV export? <a href="/home/seedance/v2-6" class="seo-inline-link">Try Seedance 2.6 →</a>'
+    },
+    {
+      pricing: false,
       html: '🖼️ <strong>ByteDance image companion — Seedream</strong> Seedance 2 accepts first/last frames—create or refine them in <a href="/home/seedream/5-lite-image-to-image" class="seo-inline-link" >Seedream 5 Lite Image to Image</a> or generate concepts from text in <a href="/home/seedream/5-lite-text-to-image" class="seo-inline-link" >Seedream Text to Image</a> first.'
     },
     {

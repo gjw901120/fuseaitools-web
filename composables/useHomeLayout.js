@@ -51,16 +51,18 @@ export const useHomeLayout = () => {
     'Omnihuman': '/home/omnihuman/1-5',
     'GeminiOmni': '/home/gemini-omni/1-2',
     'Vidu': '/home/vidu/q4-image-to-video',
-    'PixVerse': '/home/pixverse/v6-text-to-video'
+    'PixVerse': '/home/pixverse/v6-text-to-video',
+    'HappyWan': '/home/happywan/video',
+    'SeedAudio': '/home/seed-audio/text-to-audio'
   }
 
   // API category -> 类型（用于图标）
   const categoryToType = {
     'GPT': 'chat', 'DeepSeek': 'chat', 'Deepseek': 'chat', 'Claude': 'chat', 'Gemini': 'chat',
     'Grok Chat': 'chat', 'Kimi': 'chat',
-    'Veo3': 'video', 'Runway': 'video', 'Luma': 'video', 'Sora': 'video', 'Wan': 'image', 'Wan Image': 'image', 'WanVideo': 'video', 'Seedance': 'video', 'Hailuo': 'video', 'HappyHorse': 'video', 'Happy Horse': 'video', 'Omnihuman': 'video', 'GeminiOmni': 'video', 'Vidu': 'video', 'PixVerse': 'video',
+    'Veo3': 'video', 'Runway': 'video', 'Luma': 'video', 'Sora': 'video', 'Wan': 'image', 'Wan Image': 'image', 'WanVideo': 'video', 'Seedance': 'video', 'Hailuo': 'video', 'HappyHorse': 'video', 'Happy Horse': 'video', 'Omnihuman': 'video', 'GeminiOmni': 'video', 'Vidu': 'video', 'PixVerse': 'video', 'HappyWan': 'video',
     'Midjourney': 'image', 'GPT 4o Image': 'image', 'GPT Image': 'image', 'Ideogram': 'image', 'Flux Kontext': 'image', 'Nano Banana': 'image', 'Seedream': 'image', 'Qwen': 'image', 'Imagen4': 'image', 'Grok': 'image',
-    'Suno': 'audio', 'Elevenlabs': 'audio', 'ElevenLabs': 'audio'
+    'Suno': 'audio', 'Elevenlabs': 'audio', 'ElevenLabs': 'audio', 'SeedAudio': 'audio'
   }
 
   // API category -> public/tools-logo 图标路径（History 下方展示）
@@ -99,7 +101,9 @@ export const useHomeLayout = () => {
     'Omnihuman': '/tools-logo/Omnihuman.png',
     'GeminiOmni': '/tools-logo/GeminiOmni.svg',
     'Vidu': '/tools-logo/Vidu.png',
-    'PixVerse': '/tools-logo/PixVerse.svg'
+    'PixVerse': '/tools-logo/PixVerse.svg',
+    'HappyWan': '/tools-logo/HappyWan.png',
+    'SeedAudio': '/tools-logo/Seed.png'
   }
 
   // 工具名称到路由的映射（导航用）
@@ -132,6 +136,8 @@ export const useHomeLayout = () => {
     'GeminiOmni': '/home/gemini-omni/1-2',
     'Vidu': '/home/vidu/q4-image-to-video',
     'PixVerse': '/home/pixverse/v6-text-to-video',
+    'HappyWan': '/home/happywan/video',
+    'SeedAudio': '/home/seed-audio/text-to-audio',
     // Chat tools
     'GPT': '/home/gpt/generate',
     'Deepseek': '/home/deepseek/generate',
@@ -489,6 +495,24 @@ export const useHomeLayout = () => {
       icon: '/tools-logo/PixVerse.svg',
       rating: 4.6,
       usageCount: 0
+    },
+    {
+      id: 34,
+      name: 'HappyWan',
+      type: 'video',
+      description: 'HappyWan unified-entry video: text, first/last frame and full reference workflows (50 images, 10 videos, 10 audio) with auto/reference/edit/extend task types, plus the Prime lane with 4K HDR. Billed per second by resolution.',
+      icon: '/tools-logo/HappyWan.png',
+      rating: 4.6,
+      usageCount: 0
+    },
+    {
+      id: 35,
+      name: 'SeedAudio',
+      type: 'audio',
+      description: 'ByteDance Seed Audio 1.5: text-to-audio with voice references, video scoring, 30-language dubbing and stem separation. Billed per second.',
+      icon: '/tools-logo/Seed.png',
+      rating: 4.7,
+      usageCount: 0
     }
   ]
 
@@ -518,6 +542,10 @@ export const useHomeLayout = () => {
     'nano-banana-2': '/home/nano-banana/nano-banana-2',
     'nano-banana-2-lite': '/home/nano-banana/nano-banana-2-lite',
     'nano-banana-2-1': '/home/nano-banana/nano-banana-2-1',
+    'nano-banana-3': '/home/nano-banana/nano-banana-3',
+    'nano-banana-3-layer-decomposition': '/home/nano-banana/nano-banana-3-layer-decomposition',
+    'nano-banana-3-segment': '/home/nano-banana/nano-banana-3-segment',
+    'nano-banana-3-upscale': '/home/nano-banana/nano-banana-3-upscale',
     // Suno（三级路由）
     suno_generate: '/home/suno/generate',
     suno_extend: '/home/suno/extend',
@@ -577,6 +605,8 @@ export const useHomeLayout = () => {
     '3-0-omni-transformation': '/home/kling/3-0-omni-transformation',
     '4-0-flash-keyframe-to-video': '/home/kling/4-0-flash-keyframe-to-video',
     '4-0-flash-reference-to-video': '/home/kling/4-0-flash-reference-to-video',
+    '4-0-keyframe-to-video': '/home/kling/4-0-keyframe-to-video',
+    '4-0-reference-to-video': '/home/kling/4-0-reference-to-video',
     // ElevenLabs（三级路由）
     elevenlabs_text_to_speech_multilingual: '/home/elevenlabs/multilingual-v2',
     elevenlabs_text_to_speech_turbo: '/home/elevenlabs/turbo-2-5',
@@ -623,6 +653,9 @@ export const useHomeLayout = () => {
     'kling-3.0-omni-transformation': '/home/kling/3-0-omni-transformation',
     'kling-4.0-flash-keyframe-to-video': '/home/kling/4-0-flash-keyframe-to-video',
     'kling-4.0-flash-reference-to-video': '/home/kling/4-0-flash-reference-to-video',
+    'kling-4.0-keyframe-to-video': '/home/kling/4-0-keyframe-to-video',
+    'kling-4.0-reference-to-video': '/home/kling/4-0-reference-to-video',
+    'kling-4-0-image': '/home/kling/4-0-image',
     // Hailuo：接口/历史常用 hailuo- 前缀（旧 key 仍为 2-3-*）
     'hailuo-2-3-image-to-video-pro': '/home/hailuo/image-to-video-pro',
     'hailuo-2-3-image-to-video-standard': '/home/hailuo/image-to-video-standard',
@@ -657,6 +690,7 @@ export const useHomeLayout = () => {
     'seedance-2': '/home/seedance/v2',
     'seedance-2-mini': '/home/seedance/v2-mini',
     'seedance-2-5': '/home/seedance/v2-5',
+    'seedance-2-6': '/home/seedance/v2-6',
     // Qwen
     'qwen-text-to-image': '/home/qwen/text-to-image',
     'qwen-image-to-image': '/home/qwen/image-to-image',
@@ -717,7 +751,15 @@ export const useHomeLayout = () => {
     'pixverse-v6-extend': '/home/pixverse/v6-extend',
     'pixverse-v6-reference-to-video': '/home/pixverse/v6-reference-to-video',
     'pixverse-v6-max-text-to-video': '/home/pixverse/v6-max-text-to-video',
-    'pixverse-v6-max-image-to-video': '/home/pixverse/v6-max-image-to-video'
+    'pixverse-v6-max-image-to-video': '/home/pixverse/v6-max-image-to-video',
+    // HappyWan（统一入口视频 / 高速版）
+    'happywan-video': '/home/happywan/video',
+    'happywan-video-prime': '/home/happywan/video-prime',
+    // SeedAudio（Seed Audio 1.5 音频家族）
+    'seed-audio-1-5-text-to-audio': '/home/seed-audio/text-to-audio',
+    'seed-audio-1-5-video-to-audio': '/home/seed-audio/video-to-audio',
+    'seed-audio-1-5-video-dubbing': '/home/seed-audio/video-dubbing',
+    'seed-audio-1-5-audio-separation': '/home/seed-audio/audio-separation'
   }
 
   // 分类 -> 路由前缀（用于防止异常 model 导致串路由）
@@ -756,7 +798,9 @@ export const useHomeLayout = () => {
     'Omnihuman': '/home/omnihuman',
     'GeminiOmni': '/home/gemini-omni',
     'Vidu': '/home/vidu',
-    'PixVerse': '/home/pixverse'
+    'PixVerse': '/home/pixverse',
+    'HappyWan': '/home/happywan',
+    'SeedAudio': '/home/seed-audio'
   }
 
   // 根据 category/model 取路由（历史项点击跳转；无 recordId 时只跳工具页）

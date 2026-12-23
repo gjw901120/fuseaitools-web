@@ -20,6 +20,7 @@ export const TOOL_PARENT_LABEL_BY_SLUG = {
   // audio
   suno: 'Suno',
   elevenlabs: 'Elevenlabs',
+  'seed-audio': 'SeedAudio',
   // video
   veo3: 'Veo3',
   runway: 'Runway',
@@ -33,7 +34,8 @@ export const TOOL_PARENT_LABEL_BY_SLUG = {
   omnihuman: 'Omnihuman',
   'gemini-omni': 'GeminiOmni',
   vidu: 'Vidu',
-  pixverse: 'PixVerse'
+  pixverse: 'PixVerse',
+  happywan: 'HappyWan'
 }
 
 export const CHILD_LABEL_OVERRIDES_BY_ROUTE = {
@@ -76,6 +78,10 @@ export const CHILD_LABEL_OVERRIDES_BY_ROUTE = {
   '/home/nano-banana/nano-banana-2': 'Nano Banana 2',
   '/home/nano-banana/nano-banana-2-lite': 'Nano Banana 2 Lite',
   '/home/nano-banana/nano-banana-2-1': 'Nano Banana 2.1',
+  '/home/nano-banana/nano-banana-3': 'Nano Banana 3',
+  '/home/nano-banana/nano-banana-3-layer-decomposition': '3 Layer Decomposition',
+  '/home/nano-banana/nano-banana-3-segment': '3 Segment',
+  '/home/nano-banana/nano-banana-3-upscale': '3 Upscale',
   '/home/midjourney/imagine': 'Imagine',
   '/home/midjourney/upscale': 'Upscale',
   '/home/midjourney/vary': 'Vary',
@@ -163,6 +169,7 @@ export const CHILD_LABEL_OVERRIDES_BY_ROUTE = {
   '/home/seedance/v2-fast': 'Seedance 2 Fast',
   '/home/seedance/v2': 'Seedance 2',
   '/home/seedance/v2-5': 'Seedance 2.5',
+  '/home/seedance/v2-6': 'Seedance 2.6',
   '/home/seedance/v2-mini': 'Seedance 2 Mini',
   '/home/happy-horse/v1-text-to-video': 'V1 Text to Video',
   '/home/happy-horse/v1-image-to-video': 'V1 Image to Video',
@@ -190,6 +197,9 @@ export const CHILD_LABEL_OVERRIDES_BY_ROUTE = {
   '/home/kling/3-0-omni-transformation': '3.0 Omni Transformation',
   '/home/kling/4-0-flash-keyframe-to-video': '4.0 Flash Keyframe to Video',
   '/home/kling/4-0-flash-reference-to-video': '4.0 Flash Reference to Video',
+  '/home/kling/4-0-keyframe-to-video': '4.0 Keyframe to Video',
+  '/home/kling/4-0-reference-to-video': '4.0 Reference to Video',
+  '/home/kling/4-0-image': '4.0 Image',
   '/home/omnihuman/1-5': '1.5 Portrait Animation',
   '/home/omnihuman/2-0': '2.0 Audio to Video',
   '/home/gemini-omni/1-2': '1.2 Video',
@@ -202,7 +212,13 @@ export const CHILD_LABEL_OVERRIDES_BY_ROUTE = {
   '/home/pixverse/v6-extend': 'V6 Extend',
   '/home/pixverse/v6-reference-to-video': 'V6 Reference to Video',
   '/home/pixverse/v6-max-text-to-video': 'V6 Max Text to Video',
-  '/home/pixverse/v6-max-image-to-video': 'V6 Max Image to Video'
+  '/home/pixverse/v6-max-image-to-video': 'V6 Max Image to Video',
+  '/home/happywan/video': 'Video',
+  '/home/happywan/video-prime': 'Video Prime',
+  '/home/seed-audio/text-to-audio': 'Text to Audio',
+  '/home/seed-audio/video-to-audio': 'Video to Audio',
+  '/home/seed-audio/video-dubbing': 'Video Dubbing',
+  '/home/seed-audio/audio-separation': 'Audio Separation'
 }
 
 const PARENT_TO_OVERRIDES_BY_ROUTE = {
